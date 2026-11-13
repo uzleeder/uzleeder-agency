@@ -81,6 +81,7 @@ function serveStatic(req, res, url) {
   if (p === "/workspace" || p === "/workspace/") p = "/workspace.html";
   if (p === "/agi" || p === "/agi/" || p === "/agi.html") { res.writeHead(301, { Location: "/vision" }); return res.end(); }   // as on Vercel/Netlify
   if (p === "/vision" || p === "/vision/") p = "/vision.html";
+  if (p === "/card" || p === "/card/") p = "/card/index.html";
   if (p === '/partners/apply' || p === '/partners/apply/') p = '/partner-apply.html';
   if (p === '/partners/policy' || p === '/partners/policy/') p = '/partner-policy.html';
   if (p === '/partners' || p === '/partners/') p = '/partners.html';
