@@ -1195,3 +1195,10 @@ svg [fill="#f0384e"]{fill:var(--brand)} svg [stroke="#f0384e"]{stroke:var(--bran
 }
 /* dark theme: small white labels sit on a deeper shade of the accent so they stay readable (follows any Control Center palette) */
 :root:not([data-theme="light"]) :is(.plan-badge,.tm-badge-human,.su-filters button[aria-pressed="true"]){background:color-mix(in srgb,var(--accent) 78%,#000);border-color:color-mix(in srgb,var(--accent) 78%,#000)}
+/* hero title scales with its own column, so the longest word ("Superintelligence", "суперинтеллекту") always fits beside the showcase */
+.hero-copy{container-type:inline-size;min-width:0}
+@supports (font-size:1cqi){
+  .hero-title{font-size:clamp(2.1rem,11.2cqi,5.4rem)}
+  :root[data-ds-hero="text"] .hero-title{font-size:clamp(2.4rem,11.2cqi,6.4rem)}
+  :root[data-ds-heads="upper"]:not([dir="rtl"]) .hero-title{font-size:clamp(2rem,9.4cqi,4.6rem)}
+}
