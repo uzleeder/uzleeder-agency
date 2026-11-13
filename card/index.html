@@ -8,7 +8,16 @@
 <meta name="description" content="Connect with Max, founder of UzLeeder, working on AI-assisted software development and modern digital products in Uzbekistan."/>
 <meta name="author" content="Max"/>
 <meta name="theme-color" content="#07090d"/>
-<meta name="color-scheme" content="dark"/>
+<meta name="color-scheme" content="dark light"/>
+<script>
+  /* Same theme as the rest of uzleeder.uz: the visitor's saved choice, else the system setting. Runs before paint. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('uzleeder_theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 
 <!-- Open Graph -->
 <meta property="og:type" content="profile"/>
@@ -133,6 +142,62 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   main { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 24px; align-items: start; }
   .card-side { margin-top: 0; gap: 18px; position: sticky; top: 24px; }   /* stays in view beside the tall card */
 }
+
+/* ====================================================================
+   Light theme (same switch as the main site). Dark stays the default above.
+   ==================================================================== */
+:root[data-theme="light"] {
+  --accent:       #d0182f;
+  --accent-soft:  #e5243b;
+  --bg:           #f4f5f8;
+  --surface:      #ffffff;
+  --surface-2:    #f3f4f7;
+  --text:         #10141f;
+  --muted:        #596175;
+  --muted-dim:    #626a7c;
+  --border:       rgba(28, 34, 51, .10);
+  --border-strong:rgba(28, 34, 51, .18);
+  --mark-inner:   #1c2233;
+  --tile:         rgba(28, 34, 51, .035);
+  --tile-hover:   rgba(28, 34, 51, .06);
+  color-scheme: light;
+}
+:root { --tile: rgba(255,255,255,.02); --tile-hover: rgba(255,255,255,.06); }
+:root[data-theme="light"] .card__watermark path { stroke: #1c2233; }
+:root[data-theme="light"] .card__watermark { opacity: .05; }
+:root[data-theme="light"] body::after { filter: invert(1); opacity: .03; }
+:root[data-theme="light"] .btn--ghost,
+:root[data-theme="light"] .contact,
+:root[data-theme="light"] .company { background: var(--tile); }
+:root[data-theme="light"] .btn--ghost:hover,
+:root[data-theme="light"] .contact:hover { background: var(--tile-hover); border-color: var(--border-strong); }
+:root[data-theme="light"] #toast { background: rgba(255,255,255,.96); color: var(--text); box-shadow: 0 18px 44px -18px rgba(28,34,51,.35); }
+:root[data-theme="light"] #toast[data-tone="error"] { color: #b3122a; }
+
+/* theme switch: a small glass button in the top corner of the screen */
+.theme-switch {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border-strong));
+  background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.02) 60%), color-mix(in srgb, var(--surface) 40%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: 0 10px 26px -12px rgba(0,0,0,.6);
+}
+.theme-switch svg { width: 19px; height: 19px; }
+.theme-switch .ic-sun { display: none; }
+:root[data-theme="light"] .theme-switch .ic-sun { display: block; }
+:root[data-theme="light"] .theme-switch .ic-moon { display: none; }
+.theme-switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ====================================================================
    Panels
@@ -581,6 +646,24 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
 .disclosure__panel[data-open="true"] .disclosure__inner { visibility: visible; }
 .disclosure__inner p { margin-top: 14px; }
 
+/* --- Company --- */
+.co-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0 0; }
+.co-facts div { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--tile); min-width: 0; }
+.co-facts dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-dim); }
+.co-facts dd { margin: 3px 0 0; font-weight: 700; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+.section .co-label { margin-top: 18px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted-dim); }
+.co-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; }
+.co-tags li { padding: 6px 11px; border: 1px solid var(--border-strong); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text); background: var(--tile); }
+.co-path { list-style: none; display: grid; gap: 6px; margin: 8px 0 0; padding: 0; counter-reset: co; }
+.co-path li { counter-increment: co; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: var(--text); }
+.co-path li::before { content: "0" counter(co); font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent); }
+.section .co-note { font-size: 13.5px; }
+.co-note b { color: var(--text); }
+.co-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.co-links .btn { flex: 1 1 calc(33.333% - 8px); min-width: 0; padding-inline: 10px; }
+.section .co-era { margin-top: 14px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .32em; color: var(--accent); }
+@media (max-width: 359px) { .co-facts { grid-template-columns: 1fr; } .co-links .btn { flex-basis: calc(50% - 8px); } }
+
 /* ====================================================================
    Footer + toast
    ==================================================================== */
@@ -708,6 +791,18 @@ body::before {
   backdrop-filter: blur(22px) saturate(180%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px -28px color-mix(in srgb, var(--accent) 20%, rgba(0,0,0,.9));
 }
+:root[data-theme="light"] .panel {
+  background: linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.16) 45%, rgba(255,255,255,.05) 75%),
+    color-mix(in srgb, color-mix(in srgb, var(--surface) 92%, var(--accent)) 34%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 10%, rgba(255,255,255,.85));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px color-mix(in srgb, var(--accent) 10%, rgba(28,34,51,.07)), 0 24px 60px -30px rgba(28,34,51,.35);
+}
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(60% 42% at 50% -4%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 68%),
+    radial-gradient(40% 32% at 92% 30%, color-mix(in srgb, var(--accent-soft) 10%, transparent), transparent 70%),
+    radial-gradient(46% 36% at 6% 88%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%);
+}
 @media (prefers-reduced-transparency: reduce) {
   .panel { background: linear-gradient(176deg, var(--surface-2), var(--surface) 62%); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
@@ -715,6 +810,10 @@ body::before {
 </head>
 
 <body>
+<button type="button" class="theme-switch" id="themeSwitch" aria-label="Switch between light and dark theme">
+  <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
 
 <main>
 
@@ -958,6 +1057,64 @@ body::before {
         <!-- The "Watch Founder Introduction" link appears here only when
              CONFIG.videoUrl is set to a real video address. -->
         <div id="founderVideoSlot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================================
+       COMPANY — only facts already published on uzleeder.uz
+       ============================================================== -->
+  <section class="panel section reveal reveal--4" aria-labelledby="companyHeading">
+    <p class="kicker"><b>03</b><i aria-hidden="true"></i>Company</p>
+
+    <h2 class="disclosure__heading" id="companyHeading">
+      <button type="button" class="disclosure__btn" id="companyToggle" aria-expanded="false" aria-controls="companyPanel">
+        About UzLeeder
+        <span class="disclosure__chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </span>
+      </button>
+    </h2>
+
+    <div class="disclosure__panel" id="companyPanel" data-open="false">
+      <div class="disclosure__inner" id="companyInner" inert>
+        <p>UzLeeder is an AI-first technology and digital product company, founded by Max in Tashkent, Uzbekistan. We build working software and AI systems for leaders who want real tools, not decoration — with scope, price and delivery plan agreed before development begins.</p>
+
+        <dl class="co-facts">
+          <div><dt>Founded</dt><dd>2026</dd></div>
+          <div><dt>Based in</dt><dd>Tashkent, Uzbekistan</dd></div>
+          <div><dt>Focus</dt><dd>AI systems &amp; software</dd></div>
+          <div><dt>Motto</dt><dd>For Leaders</dd></div>
+        </dl>
+
+        <p class="co-label">What we build</p>
+        <ul class="co-tags">
+          <li>AI systems &amp; automation</li>
+          <li>Websites &amp; web products</li>
+          <li>Business systems</li>
+          <li>Learning platforms</li>
+          <li>Digital experiences</li>
+        </ul>
+
+        <p class="co-label">Vision</p>
+        <ol class="co-path">
+          <li>Start from Uzbekistan</li>
+          <li>Build across Central Asia</li>
+          <li>Scale globally</li>
+        </ol>
+        <p class="co-note">Long term: <b>Beyond AI. Toward Superintelligence.</b> — a direction we learn toward, not a product we claim.</p>
+
+        <div class="co-links">
+          <a class="btn btn--ghost" href="/">Website</a>
+          <a class="btn btn--ghost" href="/#services">Services</a>
+          <a class="btn btn--ghost" href="/startups">Startups</a>
+          <a class="btn btn--ghost" href="/partners">Partners</a>
+          <a class="btn btn--ghost" href="/vision">Vision</a>
+          <a class="btn btn--ghost" href="/maxcode">Max’s Code</a>
+        </div>
+        <p class="co-era" lang="en">SALAAM NEW ERA.</p>
       </div>
     </div>
   </section>
@@ -1670,16 +1827,17 @@ body::before {
      Founder disclosure
      ================================================================== */
 
-  const founderToggle = $('founderToggle');
-  const founderPanel = $('founderPanel');
-  const founderInner = $('founderInner');
-  founderToggle.addEventListener('click', function () {
-    const open = founderToggle.getAttribute('aria-expanded') === 'true';
-    founderToggle.setAttribute('aria-expanded', String(!open));
-    founderPanel.dataset.open = String(!open);
-    // Keep the collapsed text out of the tab order and the a11y tree.
-    if (open) founderInner.setAttribute('inert', '');
-    else founderInner.removeAttribute('inert');
+  [['founderToggle', 'founderPanel', 'founderInner'], ['companyToggle', 'companyPanel', 'companyInner']].forEach(function (ids) {
+    const toggle = $(ids[0]), panel = $(ids[1]), inner = $(ids[2]);
+    if (!toggle) return;
+    toggle.addEventListener('click', function () {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      panel.dataset.open = String(!open);
+      // Keep the collapsed text out of the tab order and the a11y tree.
+      if (open) inner.setAttribute('inert', '');
+      else inner.removeAttribute('inert');
+    });
   });
 
   /* ==================================================================
@@ -1881,31 +2039,57 @@ body::before {
   }
 
   /* A template chosen on the Design page repaints the card too. */
+  let savedDesign = null;
+  const PALETTE_VARS = ['--accent', '--accent-soft', '--brand', '--ink', '--bg', '--surface', '--surface-2', '--text', '--muted',
+    '--muted-dim', '--on-brand', '--border', '--border-strong', '--mark-inner'];
+  // palettes saved before the 2026-11 legibility pass carry a too-faint grey / pale light accents: read them as the current values (same as the main site)
+  const FAINT_UP = { '#5d6574': '#8a92a2', '#7f8797': '#8a92a2', '#8b92a1': '#626a7c', '#6a7184': '#626a7c' };
+  const ACCENT_UP = { '#059669': '#047857', '#a47f12': '#8a6a0e', '#e01e37': '#d0182f', '#ea580c': '#c2410c' };
+  const up = (map, v) => map[String(v || '').toLowerCase()] || v;
+
   function applyPalette(design) {
-    const pal = design && design.palette;
-    if (!pal || !pal.dark) return false;
-    const d = pal.dark;
+    if (design !== undefined) savedDesign = design;
+    const pal = savedDesign && savedDesign.palette;
     const root = document.documentElement.style;
+    PALETTE_VARS.forEach(function (n) { root.removeProperty(n); });      // back to this page's own theme tokens
+    if (!pal || !pal.dark) return false;
+    const light = document.documentElement.getAttribute('data-theme') === 'light' && pal.light;
+    const m = light ? pal.light : pal.dark;
     const set = (name, value) => { if (value) root.setProperty(name, value); };
-    set('--accent', d.accent);
-    set('--accent-soft', pal.brand2);
-    set('--brand', pal.brand);
+    set('--accent', light ? up(ACCENT_UP, m.accent) : m.accent);
+    set('--accent-soft', light ? pal.brandDeep || m.accent : pal.brand2);
+    set('--brand', light ? up(ACCENT_UP, m.accent) : pal.brand);
     set('--ink', pal.ink);
-    set('--bg', d.bg);
-    set('--surface', d.surface);
-    set('--surface-2', d.surface2);
-    set('--text', d.text);
-    set('--muted', d.muted);
-    // palettes saved before the 2026-11 legibility pass carry a too-faint grey: read it as the current value (same as the main site)
-    const FAINT_UP = { '#5d6574': '#8a92a2', '#7f8797': '#8a92a2' };
-    set('--muted-dim', FAINT_UP[String(d.faint || '').toLowerCase()] || d.faint);
-    set('--on-brand', d.onAccent);
-    set('--border', d.line);
-    set('--border-strong', d.line2);
-    set('--mark-inner', d.markInner);
+    set('--bg', m.bg);
+    set('--surface', m.surface);
+    set('--surface-2', m.surface2);
+    set('--text', m.text);
+    set('--muted', m.muted);
+    set('--muted-dim', up(FAINT_UP, m.faint));
+    set('--on-brand', m.onAccent);
+    set('--border', m.line);
+    set('--border-strong', m.line2);
+    set('--mark-inner', m.markInner);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta && d.bg) meta.setAttribute('content', d.bg);
+    if (meta && m.bg) meta.setAttribute('content', m.bg);
     return true;
+  }
+
+  /* Light / dark: the switch saves the same choice the main site uses, so the whole of uzleeder.uz follows it. */
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('uzleeder_theme', t); } catch (e) {}
+    applyPalette();
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && !(savedDesign && savedDesign.palette)) meta.setAttribute('content', t === 'light' ? '#f4f5f8' : '#07090d');
+    if (qrMatrix) initQR();                 // the code's colours follow the theme's ink
+  }
+  $('themeSwitch').addEventListener('click', function () {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  });
+  if (document.documentElement.getAttribute('data-theme') === 'light') {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', '#f4f5f8');
   }
 
   async function applyRemoteContent() {
