@@ -810,6 +810,47 @@ body::before {
 @media (prefers-reduced-transparency: reduce) {
   .panel { background: linear-gradient(176deg, var(--surface-2), var(--surface) 62%); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* ====================================================================
+   Glass tiles: every small card inside the panels (contacts, link buttons,
+   company facts and tags, the UZLEEDER chip, the open/close buttons) is clear
+   glass too — a reflection, a light tint in the template colour, a bright rim
+   and a soft shadow. Tokens per theme; [data-theme] keeps these above the
+   older per-theme tile rules.
+   ==================================================================== */
+:root {
+  --g-sheen: linear-gradient(135deg, rgba(255,255,255,.085), rgba(255,255,255,.015) 55%, rgba(255,255,255,0));
+  --g-tint: color-mix(in srgb, color-mix(in srgb, var(--surface) 88%, var(--accent)) 32%, transparent);
+  --g-tint-hover: color-mix(in srgb, color-mix(in srgb, var(--surface) 80%, var(--accent)) 46%, transparent);
+  --g-line: color-mix(in srgb, var(--accent) 18%, rgba(255,255,255,.13));
+  --g-line-hover: color-mix(in srgb, var(--accent) 34%, rgba(255,255,255,.2));
+  --g-hi: rgba(255,255,255,.12);
+  --g-shadow: 0 8px 22px -12px color-mix(in srgb, var(--accent) 18%, rgba(0,0,0,.75));
+}
+:root[data-theme="light"] {
+  --g-sheen: linear-gradient(135deg, rgba(255,255,255,.75), rgba(255,255,255,.22) 55%, rgba(255,255,255,.06));
+  --g-tint: color-mix(in srgb, color-mix(in srgb, var(--surface) 94%, var(--accent)) 46%, transparent);
+  --g-tint-hover: color-mix(in srgb, color-mix(in srgb, var(--surface) 88%, var(--accent)) 62%, transparent);
+  --g-line: color-mix(in srgb, var(--accent) 10%, rgba(255,255,255,.92));
+  --g-line-hover: color-mix(in srgb, var(--accent) 28%, rgba(255,255,255,.9));
+  --g-hi: rgba(255,255,255,.95);
+  --g-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 8%, rgba(28,34,51,.07)), 0 8px 20px -12px color-mix(in srgb, var(--accent) 14%, rgba(28,34,51,.28));
+}
+:root[data-theme] :is(.btn--ghost, .btn--quiet, .contact, .company, .co-facts div, .co-tags li, .disclosure__chev, .theme-switch) {
+  background: var(--g-sheen), var(--g-tint);
+  border-color: var(--g-line);
+  box-shadow: inset 0 1px 0 var(--g-hi), var(--g-shadow);
+}
+:root[data-theme] .btn--quiet { color: var(--text); }
+:root[data-theme] :is(.btn--ghost, .btn--quiet, .contact):hover,
+:root[data-theme] .disclosure__btn:hover .disclosure__chev {
+  background: var(--g-sheen), var(--g-tint-hover);
+  border-color: var(--g-line-hover);
+}
+:root[data-theme] :is(.btn--ghost, .btn--quiet, .contact):active { background: var(--g-sheen), var(--g-tint-hover); }
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme] :is(.btn--ghost, .btn--quiet, .contact, .company, .co-facts div, .co-tags li, .disclosure__chev) { background: var(--surface-2); }
+}
 </style>
 </head>
 
