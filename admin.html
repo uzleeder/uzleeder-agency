@@ -449,13 +449,16 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 .popover{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
 .login{background:radial-gradient(60% 50% at 50% 0%,rgba(var(--gold-rgb),.14),transparent 70%)}
 @media (max-width:640px){:root{--glass-filter:blur(12px) saturate(140%)}}
+/* every inner card is glass too (alert colours still tint their own variants); dialogs use the stronger glass so text stays easy to read */
+:is(.qa,.alert,.ed,.grp,.mcard,.asset,.choice,.popt,.up-panel,.pipe-cell,.preset,.fontc){background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+:is(.dialog,.palette,.toast){background:var(--glass-sheen) var(--glass-strong);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line)}
 /* white text on the primary button: one shade deeper in dark theme so it stays readable */
 :root[data-theme="dark"] .btn-gold{background:color-mix(in srgb,var(--gold) 80%,#000)}
 /* the mobile drawer opens over the page: nearly opaque so its links stay readable */
 @media (max-width:980px){.side{background:var(--glass-strong)}}
 @media (prefers-reduced-transparency:reduce){:root[data-theme]{--glass-bg:var(--panel);--glass-strong:var(--panel);--glass-filter:none}body::before{display:none}}
 </style>
-<link rel="stylesheet" href="/partner.css?v=5"><script src="/partner-ui.js?v=3"></script>
+<link rel="stylesheet" href="/partner.css?v=6"><script src="/partner-ui.js?v=3"></script>
 <script src="/maxcode-md.js?v=2"></script><script src="/maxcode-admin.js?v=3"></script>
 </head>
 <body>

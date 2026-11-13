@@ -216,3 +216,6 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 /* the header logo now sits on a glass card, so the sticky section bar starts just below the (slightly taller) header */
 .mc-sub{top:66px;margin-top:88px}
 @media (max-width:640px){.mc-sub{top:64px;margin-top:84px}}
+/* code blocks are glass cards too; the code colours follow the theme (light code on dark glass, dark code on light glass) */
+.mc-code{background:var(--glass-sheen) color-mix(in srgb,var(--mc-code-bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}

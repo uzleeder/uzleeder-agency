@@ -54,7 +54,7 @@
   --surface-2:    #151a24;
   --text:         #f6f7f9;
   --muted:        #9aa3b2;
-  --muted-dim:    #6b7483;
+  --muted-dim:    #8a92a2;  /* small labels — readable on the glass panels */
   --border:       rgba(255, 255, 255, .09);
   --border-strong:rgba(255, 255, 255, .16);
   --mark-inner:   #ffffff;  /* inner chevron of the mark, on dark */
@@ -344,7 +344,7 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
 
 .btn--primary {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand, #fff);         /* a palette with a light brand colour supplies dark text */
   box-shadow: 0 10px 28px -12px rgba(229,36,59,.9);
 }
 .btn--primary:hover { background: var(--accent); }
@@ -659,6 +659,28 @@ footer span { display: block; margin-top: 5px; font-family: var(--font-mono); fo
 
 @media (max-width: 359px) {
   .actions--split { grid-template-columns: 1fr; }
+}
+
+/* ====================================================================
+   Glass (2026-11): the panels are clear glass over a soft light; the QR tile
+   stays solid white so it always scans
+   ==================================================================== */
+body::before {
+  background:
+    radial-gradient(60% 42% at 50% -4%, rgba(229, 36, 59, .26), transparent 68%),
+    radial-gradient(40% 32% at 92% 30%, rgba(59, 130, 246, .16), transparent 70%),
+    radial-gradient(46% 36% at 6% 88%, rgba(139, 92, 246, .14), transparent 70%),
+    radial-gradient(44% 34% at 88% 8%, rgba(28, 34, 51, .55), transparent 70%);
+}
+.panel {
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 42%, rgba(255,255,255,0) 70%), color-mix(in srgb, var(--surface) 24%, transparent);
+  border-color: rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px -28px rgba(0,0,0,.9);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel { background: linear-gradient(176deg, var(--surface-2), var(--surface) 62%); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 </style>
 </head>
@@ -1838,7 +1860,10 @@ footer span { display: block; margin-top: 5px; font-family: var(--font-mono); fo
     set('--surface-2', d.surface2);
     set('--text', d.text);
     set('--muted', d.muted);
-    set('--muted-dim', d.faint);
+    // palettes saved before the 2026-11 legibility pass carry a too-faint grey: read it as the current value (same as the main site)
+    const FAINT_UP = { '#5d6574': '#8a92a2', '#7f8797': '#8a92a2' };
+    set('--muted-dim', FAINT_UP[String(d.faint || '').toLowerCase()] || d.faint);
+    set('--on-brand', d.onAccent);
     set('--border', d.line);
     set('--border-strong', d.line2);
     set('--mark-inner', d.markInner);

@@ -1281,3 +1281,12 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 .nav.scrolled .logo{padding-block:2px}                                   /* keeps the scrolled header as slim as before */
 @media (max-width:640px){.nav .logo{padding:5px 10px 5px 8px;border-radius:12px}}
 @media (prefers-reduced-motion:reduce){.nav .logo{transition:none}.nav .logo:hover{transform:none}}
+
+/* every remaining card joins the glass system (:root raises priority over page-level <style> blocks: startups, policy) */
+:root :is(.brief-more,.su-d-cta,.su-page-head,.pol-meta,.pol-toc,.pol-close){
+  background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+:root .su-note{background:var(--glass-sheen),linear-gradient(rgba(var(--accent-rgb),.08),rgba(var(--accent-rgb),.08)) var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+/* photos and videos keep their picture; the frame gets the same glass rim and shadow */
+.media-frame{border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
