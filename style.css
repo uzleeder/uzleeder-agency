@@ -1270,3 +1270,14 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
   :root[data-theme]{--glass-bg:var(--surface);--glass-strong:var(--surface);--glass-filter:none}
   body::before{display:none}
 }
+
+/* header logo on its own small glass card (header only — the footer logo stays plain) */
+.nav .logo{padding:7px 14px 7px 10px;border-radius:14px;border:1px solid var(--glass-line);background:var(--glass-sheen) var(--glass-bg);
+  -webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 24px rgba(0,0,0,.22);
+  transition:transform .25s var(--ease),box-shadow .25s,padding .3s}
+:root[data-theme="light"] .nav .logo{box-shadow:inset 0 1px 0 var(--glass-hi),0 0 0 1px rgba(28,34,51,.07),0 8px 22px rgba(28,34,51,.10)}
+.nav .logo:hover{transform:translateY(-1px)}
+.nav .logo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.nav.scrolled .logo{padding-block:2px}                                   /* keeps the scrolled header as slim as before */
+@media (max-width:640px){.nav .logo{padding:5px 10px 5px 8px;border-radius:12px}}
+@media (prefers-reduced-motion:reduce){.nav .logo{transition:none}.nav .logo:hover{transform:none}}

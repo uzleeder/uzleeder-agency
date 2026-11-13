@@ -213,3 +213,6 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 .mc-f input,.mc-f select,.mc-tagbtn{background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
 .mc-cover-ph{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--surface-2) 60%,transparent) 0 10px,transparent 10px 20px)}
 .mc-card:hover{box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 50px rgba(0,0,0,.18)}
+/* the header logo now sits on a glass card, so the sticky section bar starts just below the (slightly taller) header */
+.mc-sub{top:66px;margin-top:88px}
+@media (max-width:640px){.mc-sub{top:64px;margin-top:84px}}
