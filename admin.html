@@ -345,6 +345,7 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 .preset .mock .mk{width:26px;height:24px}
 .preset .mock i{display:block;height:6px;border-radius:4px;opacity:.9}
 .preset .mock .b{position:absolute;inset-inline-end:14px;bottom:14px;padding:5px 11px;border-radius:7px;font-size:.66rem;font-weight:800}
+.preset .mock .gl{display:flex;flex-direction:column;gap:5px;width:58%;padding:9px 10px;border-radius:9px;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px rgba(0,0,0,.25)}
 .preset .mock .lt{position:absolute;inset-inline-end:0;top:0;bottom:0;width:36%;display:flex;flex-direction:column;gap:6px;padding:14px 10px}
 .preset .nm{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;font-weight:800;font-size:.86rem}
 .preset .dots{display:flex;gap:4px}.preset .dots b{width:12px;height:12px;border-radius:50%;border:1px solid rgba(128,128,128,.3)}
@@ -2195,7 +2196,7 @@ function pal(o) {
 }
 const NEUTRAL = { bg: "#07090d", bg2: "#0b0e14", surf: "#10141c", surf2: "#151a24", panel: "#10141d", panelDark: "#0c0f16", media: "#0c0f15" };
 const PRESETS = [
-  { id: "bold-red", name: "Bold Red", note: "UzLeeder original", o: Object.assign({ brand: "#f0384e", brand2: "#ff5468", brandDeep: "#b3122a", brandSoft: "#ffd0d6", light: "#e01e37", ink: "#1c2233" }, NEUTRAL) },
+  { id: "bold-red", name: "Bold Red", note: "UzLeeder original", o: Object.assign({ brand: "#f0384e", brand2: "#ff5468", brandDeep: "#b3122a", brandSoft: "#ffd0d6", light: "#d0182f", ink: "#1c2233" }, NEUTRAL) },
   { id: "navy-gold", name: "Navy + Gold", note: "premium, classic", o: { brand: "#c9a227", brand2: "#e2c15a", brandDeep: "#8f6e12", brandSoft: "#fff3c4", light: "#8a6a0e", ink: "#0b1f3a", onDark: "#05070b",
       bg: "#05070b", bg2: "#08101c", surf: "#0b1422", surf2: "#10203a", panel: "#0b1f3a", panelDark: "#081528", media: "#08101c", line: "rgba(201,162,39,.10)", line2: "rgba(226,193,90,.20)", text: "#f3f1ea", lbg: "#f7f5ef", ltext: "#0b1f3a" } },
   { id: "emerald", name: "Emerald", note: "calm, growth", o: { brand: "#10b981", brand2: "#34d399", brandDeep: "#047857", brandSoft: "#d1fae5", light: "#047857", ink: "#0f2a24", onDark: "#04120d",
@@ -2204,7 +2205,7 @@ const PRESETS = [
       bg: "#07060d", bg2: "#0c0a16", surf: "#13101f", surf2: "#1a1629", panel: "#14112a", panelDark: "#0f0c1f", media: "#0f0c1f", lbg: "#f7f6fb" } },
   { id: "ocean", name: "Ocean Blue", note: "trust, tech", o: { brand: "#3b82f6", brand2: "#60a5fa", brandDeep: "#1d4ed8", brandSoft: "#dbeafe", light: "#2563eb", ink: "#0f1d33",
       bg: "#05080d", bg2: "#091019", surf: "#0e1624", surf2: "#131d2f", panel: "#0f1a2c", panelDark: "#0b1321", media: "#0b1321", lbg: "#f5f7fb" } },
-  { id: "sunset", name: "Sunset Orange", note: "energy, bold", o: { brand: "#f97316", brand2: "#fb923c", brandDeep: "#c2410c", brandSoft: "#ffedd5", light: "#ea580c", ink: "#2a1a10", onDark: "#1a0d03",
+  { id: "sunset", name: "Sunset Orange", note: "energy, bold", o: { brand: "#f97316", brand2: "#fb923c", brandDeep: "#c2410c", brandSoft: "#ffedd5", light: "#c2410c", ink: "#2a1a10", onDark: "#1a0d03",
       bg: "#0a0705", bg2: "#120d09", surf: "#1a130e", surf2: "#221912", panel: "#1c140e", panelDark: "#140e0a", media: "#140e0a", lbg: "#faf7f4" } },
   { id: "mono", name: "Monochrome", note: "minimal", o: Object.assign({ brand: "#f2f4f8", brand2: "#ffffff", brandDeep: "#8b92a1", brandSoft: "#ffffff", light: "#10141f", ink: "#10141f", onDark: "#07090d", markInnerDark: "#8b92a1" }, NEUTRAL) }
 ];
@@ -2240,10 +2241,13 @@ function setPreset(id, hex) {
 }
 function mock(o) {
   const lightBg = o.lbg || "#f6f7f9";
-  return '<div class="mock" style="background:' + o.bg + '"><svg class="mk" viewBox="0 0 48 44"><path d="M4 41 24 5l20 36" fill="none" stroke="' + o.brand + '" stroke-width="7"/><path d="M14 41 24 23l10 18" fill="none" stroke="' + (o.markInnerDark || "#fff") + '" stroke-width="5.5"/></svg>' +
-    '<i style="width:46%;background:' + (o.text || "#f2f4f8") + '"></i><i style="width:30%;background:' + o.brand + '"></i><i style="width:38%;background:' + (o.surf2 || "#151a24") + '"></i>' +
+  // the preview shows this template's glass: its own background lights and a clear glass card tinted with its colours
+  const lights = "radial-gradient(70% 90% at 12% 0%,color-mix(in srgb," + o.brand + " 34%,transparent),transparent 70%),radial-gradient(60% 80% at 62% 100%,color-mix(in srgb," + (o.brand2 || o.brand) + " 22%,transparent),transparent 70%)," + o.bg;
+  const glass = "background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 50%,rgba(255,255,255,0)),color-mix(in srgb,color-mix(in srgb," + (o.surf || "#10141c") + " 84%," + o.brand + ") 24%,transparent);border:1px solid color-mix(in srgb," + o.brand + " 26%,rgba(255,255,255,.16))";
+  return '<div class="mock" style="background:' + lights + '"><svg class="mk" viewBox="0 0 48 44"><path d="M4 41 24 5l20 36" fill="none" stroke="' + o.brand + '" stroke-width="7"/><path d="M14 41 24 23l10 18" fill="none" stroke="' + (o.markInnerDark || "#fff") + '" stroke-width="5.5"/></svg>' +
+    '<span class="gl" style="' + glass + '"><i style="width:78%;background:' + (o.text || "#f2f4f8") + '"></i><i style="width:50%;background:' + o.brand + '"></i><i style="width:64%;background:' + (o.muted || "#9098a8") + ';opacity:.6"></i></span>' +
     '<span class="lt" style="background:' + lightBg + '"><i style="width:80%;background:' + o.ink + '"></i><i style="width:55%;background:' + o.light + '"></i></span>' +
-    '<span class="b" style="background:' + o.brand + ";color:" + (o.onDark || "#fff") + ';inset-inline-end:calc(36% + 10px)">Button</span></div>';
+    '<span class="b" style="background:' + o.brand + ";color:" + (o.onDark || "#fff") + ';inset-inline-end:calc(36% + 10px);top:14px;bottom:auto">Button</span></div>';
 }
 // every part of the site and its ready-made options (first = UzLeeder default)
 const PARTS = [

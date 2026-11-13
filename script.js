@@ -4313,7 +4313,7 @@ function designToCSS(d) {
   const MODE = { accent: ["--accent"], accentRgb: ["--accent-rgb", 1], onAccent: ["--on-accent"], bg: ["--bg"], bg2: ["--bg-2"], surface: ["--surface"], surface2: ["--surface-2"], line: ["--line"], line2: ["--line-2"], text: ["--text"], muted: ["--muted"], faint: ["--faint"], markInner: ["--mark-inner"], inkText: ["--ink-text"] };
   // palettes saved before the 2026-11 legibility pass carry the old, too-faint grey: read them as the current value
   // and two light-mode accents (Emerald, Navy + Gold) that were too pale for small text on white
-  const FAINT_UP = { "#5d6574": "#8a92a2", "#7f8797": "#8a92a2", "#8b92a1": "#626a7c", "#6a7184": "#626a7c" }, ACCENT_UP = { "#059669": "#047857", "#a47f12": "#8a6a0e" };
+  const FAINT_UP = { "#5d6574": "#8a92a2", "#7f8797": "#8a92a2", "#8b92a1": "#626a7c", "#6a7184": "#626a7c" }, ACCENT_UP = { "#059669": "#047857", "#a47f12": "#8a6a0e", "#e01e37": "#d0182f", "#ea580c": "#c2410c" };
   const up = o => {
     if (!o) return o;
     const f = FAINT_UP[String(o.faint || "").toLowerCase()], a = ACCENT_UP[String(o.accent || "").toLowerCase()];

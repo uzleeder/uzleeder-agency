@@ -125,6 +125,15 @@ body::after {
 
 main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--maxw); }
 
+/* Layout: phones and tablets — one column (card, then the sections). Wide screens — the card on the left and
+   the sections (Scan, Meet the Founder…) in a column on its right. */
+.card-side { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; min-width: 0; }
+@media (min-width: 920px) {
+  main, footer { max-width: 980px; }
+  main { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 24px; align-items: start; }
+  .card-side { margin-top: 0; gap: 18px; position: sticky; top: 24px; }   /* stays in view beside the tall card */
+}
+
 /* ====================================================================
    Panels
    ==================================================================== */
@@ -462,9 +471,12 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
 .section p { color: var(--muted); font-size: 14.5px; margin: 8px 0 0; }
 
 /* --- QR --- */
-.qr-wrap { display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
+/* text on the left, the code on the right; very narrow phones stack them so the code stays large enough to scan */
+.qr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; margin-top: 14px; }
+.qr-text h2 { margin-top: 0; }
+.qr-wrap { display: flex; flex-direction: column; align-items: center; }
 .qr-tile {
-  width: min(216px, 62vw);
+  width: 156px;
   aspect-ratio: 1;
   padding: 14px;
   background: #fff;
@@ -481,12 +493,18 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   text-align: center;
 }
 .qr-url {
-  margin-top: 6px;
+  margin-top: 12px;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted-dim);
   word-break: break-all;
-  text-align: center;
+  text-align: start;
+}
+@media (max-width: 359px) {
+  .qr-row { grid-template-columns: 1fr; }
+  .qr-tile { width: min(216px, 70vw); }
+  .qr-text { text-align: center; }
+  .qr-url { text-align: center; }
 }
 .qr-fallback {
   display: none;
@@ -665,19 +683,30 @@ footer span { display: block; margin-top: 5px; font-family: var(--font-mono); fo
    Glass (2026-11): the panels are clear glass over a soft light; the QR tile
    stays solid white so it always scans
    ==================================================================== */
+/* the lights and the glass are mixed from the template colours (Control Center → Design repaints --accent/--brand) */
 body::before {
   background:
-    radial-gradient(60% 42% at 50% -4%, rgba(229, 36, 59, .26), transparent 68%),
-    radial-gradient(40% 32% at 92% 30%, rgba(59, 130, 246, .16), transparent 70%),
-    radial-gradient(46% 36% at 6% 88%, rgba(139, 92, 246, .14), transparent 70%),
+    radial-gradient(60% 42% at 50% -4%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 68%),
+    radial-gradient(40% 32% at 92% 30%, color-mix(in srgb, var(--accent-soft) 16%, transparent), transparent 70%),
+    radial-gradient(46% 36% at 6% 88%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
     radial-gradient(44% 34% at 88% 8%, rgba(28, 34, 51, .55), transparent 70%);
 }
+@supports (color: hsl(from red h s l)) {
+  body::before {
+    background:
+      radial-gradient(60% 42% at 50% -4%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 68%),
+      radial-gradient(40% 32% at 92% 30%, color-mix(in srgb, var(--accent-soft) 16%, transparent), transparent 70%),
+      radial-gradient(46% 36% at 6% 88%, color-mix(in srgb, hsl(from var(--accent) calc(h + 150) s l) 14%, transparent), transparent 70%),
+      radial-gradient(44% 34% at 88% 8%, rgba(28, 34, 51, .55), transparent 70%);
+  }
+}
 .panel {
-  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 42%, rgba(255,255,255,0) 70%), color-mix(in srgb, var(--surface) 24%, transparent);
-  border-color: rgba(255,255,255,.16);
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.025) 42%, rgba(255,255,255,0) 70%),
+    color-mix(in srgb, color-mix(in srgb, var(--surface) 84%, var(--accent)) 24%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 22%, rgba(255,255,255,.15));
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   backdrop-filter: blur(22px) saturate(180%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px -28px rgba(0,0,0,.9);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px -28px color-mix(in srgb, var(--accent) 20%, rgba(0,0,0,.9));
 }
 @media (prefers-reduced-transparency: reduce) {
   .panel { background: linear-gradient(176deg, var(--surface-2), var(--surface) 62%); -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -859,13 +888,27 @@ body::before {
     </div>
   </article>
 
+  <!-- Right-hand column on wide screens (stacked under the card on phones) -->
+  <div class="card-side">
+
   <!-- ==============================================================
        QR CODE
        ============================================================== -->
   <section class="panel section reveal reveal--2" aria-labelledby="qrHeading">
     <p class="kicker"><b>01</b><i aria-hidden="true"></i>Scan</p>
-    <h2 id="qrHeading">Scan to connect with Max</h2>
-    <p>Point any camera at the code to open this card.</p>
+    <div class="qr-row">
+      <div class="qr-text">
+        <h2 id="qrHeading">Scan to connect with Max</h2>
+        <p>Point any camera at the code to open this card.</p>
+        <p class="qr-url" id="cardUrlText"></p>
+      </div>
+      <div class="qr-wrap">
+        <div class="qr-tile" id="qrTile">
+          <canvas id="qrCanvas" role="img" aria-label="QR code linking to this digital business card"></canvas>
+        </div>
+        <p class="qr-fallback" id="qrFallback">The QR code could not be generated in this browser. Use the link below instead.</p>
+      </div>
+    </div>
 
     <!-- Shown automatically while CARD_URL is still the placeholder. -->
     <div class="notice" id="urlNotice">
@@ -873,15 +916,6 @@ body::before {
         <path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/>
       </svg>
       <span>Set <code>CARD_URL</code> near the top of the script to the published address of this page. Until then the code below encodes the placeholder.</span>
-    </div>
-
-    <div class="qr-wrap">
-      <div class="qr-tile" id="qrTile">
-        <canvas id="qrCanvas" role="img" aria-label="QR code linking to this digital business card"></canvas>
-      </div>
-      <p class="qr-fallback" id="qrFallback">The QR code could not be generated in this browser. Use the link below instead.</p>
-      <p class="qr-note">Scan to connect with Max.</p>
-      <p class="qr-url" id="cardUrlText"></p>
     </div>
 
     <div class="actions actions--split">
@@ -927,6 +961,8 @@ body::before {
       </div>
     </div>
   </section>
+
+  </div><!-- /.card-side -->
 
 </main>
 

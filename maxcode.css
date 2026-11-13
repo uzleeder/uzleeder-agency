@@ -200,7 +200,7 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
   .mc-all::before,.mc-more::before{content:"";position:absolute;inset:-10px -6px}
   .mc-tagcloud .mc-chip,.mc-tagbtn{min-height:36px;padding-inline:12px}
 }
-:root:not([data-theme="light"]) .mc-lang button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 78%,#000)}
+:root:not([data-theme="light"]) .mc-lang button[aria-pressed="true"]{background:var(--accent-deep,color-mix(in srgb,var(--accent) 78%,#000))}
 
 /* glassmorphism (2026-11): Max's Code panels use the site's glass tokens (style.css); code itself stays on solid dark */
 .mc-sub{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
