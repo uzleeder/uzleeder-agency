@@ -215,19 +215,19 @@ dialog.drawer .dlg-b{max-height:calc(100vh - 120px)}
 .sig-era{font-size:11px;letter-spacing:.3em;font-weight:700}
 
 /* ---------- glassmorphism (2026-11): frosted sidebar, header and cards over soft light ---------- */
-:root{--glass-filter:blur(18px) saturate(160%);--glass-bg:color-mix(in srgb,var(--surface) 60%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 84%,transparent);--glass-line:rgba(255,255,255,.11);--glass-hi:rgba(255,255,255,.06);--glass-shadow:0 12px 36px rgba(0,0,0,.28);--glass-orb:.20}
-[data-theme="light"]{--glass-bg:color-mix(in srgb,var(--surface) 64%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 86%,transparent);--glass-line:rgba(28,34,51,.10);--glass-hi:rgba(255,255,255,.85);--glass-shadow:0 12px 32px rgba(28,34,51,.07);--glass-orb:.12}
+:root{--glass-filter:blur(22px) saturate(180%);--glass-bg:color-mix(in srgb,var(--surface) 26%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 80%,transparent);--glass-sheen:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 42%,rgba(255,255,255,0) 70%);--glass-line:rgba(255,255,255,.16);--glass-hi:rgba(255,255,255,.14);--glass-shadow:0 12px 36px rgba(0,0,0,.28);--glass-orb:.20}
+[data-theme="light"]{--glass-bg:color-mix(in srgb,var(--surface) 34%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 84%,transparent);--glass-sheen:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 45%,rgba(255,255,255,.04) 75%);--glass-line:rgba(255,255,255,.8);--glass-hi:rgba(255,255,255,.95);--glass-shadow:0 0 0 1px rgba(28,34,51,.07),0 12px 32px rgba(28,34,51,.08);--glass-orb:.12}
 body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;background:radial-gradient(36vmax 36vmax at 18% 8%,rgba(224,30,55,var(--glass-orb)),transparent 62%),radial-gradient(34vmax 34vmax at 90% 28%,rgba(59,130,246,calc(var(--glass-orb) * .7)),transparent 62%),radial-gradient(40vmax 40vmax at 60% 98%,rgba(139,92,246,calc(var(--glass-orb) * .55)),transparent 64%)}
 .side{background:color-mix(in srgb,var(--surface) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
 .top{background:color-mix(in srgb,var(--background) 58%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
-.card{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+.card{background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
 .toast{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
 @media (max-width:640px){:root{--glass-filter:blur(12px) saturate(140%)}}
 /* the mobile drawer opens over the page: nearly opaque so its links stay readable */
 @media (max-width:860px){.side{background:var(--glass-strong)}}
 @media (prefers-reduced-transparency:reduce){:root,[data-theme]{--glass-bg:var(--surface);--glass-strong:var(--surface);--glass-filter:none}body::before{display:none}}
 </style>
-<link rel="stylesheet" href="/partner.css?v=4"><script src="/partner-ui.js?v=3"></script>
+<link rel="stylesheet" href="/partner.css?v=5"><script src="/partner-ui.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">

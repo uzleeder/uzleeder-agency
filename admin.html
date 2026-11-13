@@ -30,14 +30,14 @@
 :root[data-theme="dark"]{
   --bg:#07090d; --bg-2:#0b0e14; --panel:#10141c; --panel-2:#151a24; --panel-3:#1c2230;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
-  --text:#f2f4f8; --muted:#9098a8; --faint:#7f8797;
+  --text:#f2f4f8; --muted:#9098a8; --faint:#8a92a2;
   --gold:#f0384e; --gold-2:#ff5468; --gold-rgb:240,56,78; --on-gold:#fff; --inner:#fff;
   --shadow:0 24px 60px rgba(0,0,0,.5); color-scheme:dark;
 }
 :root[data-theme="light"]{
   --bg:#f6f7f9; --bg-2:#eef0f4; --panel:#ffffff; --panel-2:#f6f7f9; --panel-3:#e9ecf1;
   --line:rgba(28,34,51,.10); --line-2:rgba(28,34,51,.18);
-  --text:#10141f; --muted:#596175; --faint:#6a7184;
+  --text:#10141f; --muted:#596175; --faint:#626a7c;
   --gold:#e01e37; --gold-2:#b3122a; --gold-rgb:224,30,55; --on-gold:#fff; --inner:#1c2233;
   --shadow:0 20px 50px rgba(11,31,58,.12); color-scheme:light;
 }
@@ -439,21 +439,23 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- glassmorphism (2026-11): frosted sidebar, header and cards over soft light. Same tokens as the site. ---------- */
-:root{--glass-filter:blur(18px) saturate(160%)}
-:root[data-theme="dark"]{--glass-bg:color-mix(in srgb,var(--panel) 60%,transparent);--glass-strong:color-mix(in srgb,var(--panel) 84%,transparent);--glass-line:rgba(255,255,255,.11);--glass-hi:rgba(255,255,255,.06);--glass-shadow:0 12px 36px rgba(0,0,0,.28);--glass-orb:.20;--glass-orb-2:.13;--glass-orb-3:.11}
-:root[data-theme="light"]{--glass-bg:color-mix(in srgb,var(--panel) 64%,transparent);--glass-strong:color-mix(in srgb,var(--panel) 86%,transparent);--glass-line:rgba(28,34,51,.10);--glass-hi:rgba(255,255,255,.85);--glass-shadow:0 12px 32px rgba(28,34,51,.07);--glass-orb:.12;--glass-orb-2:.11;--glass-orb-3:.09}
+:root{--glass-filter:blur(22px) saturate(180%)}
+:root[data-theme="dark"]{--glass-bg:color-mix(in srgb,var(--panel) 26%,transparent);--glass-strong:color-mix(in srgb,var(--panel) 80%,transparent);--glass-sheen:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 42%,rgba(255,255,255,0) 70%);--glass-line:rgba(255,255,255,.16);--glass-hi:rgba(255,255,255,.14);--glass-shadow:0 12px 36px rgba(0,0,0,.28);--glass-orb:.20;--glass-orb-2:.13;--glass-orb-3:.11}
+:root[data-theme="light"]{--glass-bg:color-mix(in srgb,var(--panel) 34%,transparent);--glass-strong:color-mix(in srgb,var(--panel) 84%,transparent);--glass-sheen:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 45%,rgba(255,255,255,.04) 75%);--glass-line:rgba(255,255,255,.8);--glass-hi:rgba(255,255,255,.95);--glass-shadow:0 0 0 1px rgba(28,34,51,.07),0 12px 32px rgba(28,34,51,.08);--glass-orb:.12;--glass-orb-2:.11;--glass-orb-3:.09}
 body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;background:radial-gradient(36vmax 36vmax at 18% 8%,rgba(var(--gold-rgb),var(--glass-orb)),transparent 62%),radial-gradient(34vmax 34vmax at 90% 28%,rgba(59,130,246,var(--glass-orb-2)),transparent 62%),radial-gradient(40vmax 40vmax at 60% 98%,rgba(139,92,246,var(--glass-orb-3)),transparent 64%)}
 .side{background:color-mix(in srgb,var(--bg-2) 62%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
 .top{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
-.card,.login-card{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+.card,.login-card{background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
 .popover{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
 .login{background:radial-gradient(60% 50% at 50% 0%,rgba(var(--gold-rgb),.14),transparent 70%)}
 @media (max-width:640px){:root{--glass-filter:blur(12px) saturate(140%)}}
+/* white text on the primary button: one shade deeper in dark theme so it stays readable */
+:root[data-theme="dark"] .btn-gold{background:color-mix(in srgb,var(--gold) 80%,#000)}
 /* the mobile drawer opens over the page: nearly opaque so its links stay readable */
 @media (max-width:980px){.side{background:var(--glass-strong)}}
 @media (prefers-reduced-transparency:reduce){:root[data-theme]{--glass-bg:var(--panel);--glass-strong:var(--panel);--glass-filter:none}body::before{display:none}}
 </style>
-<link rel="stylesheet" href="/partner.css?v=4"><script src="/partner-ui.js?v=3"></script>
+<link rel="stylesheet" href="/partner.css?v=5"><script src="/partner-ui.js?v=3"></script>
 <script src="/maxcode-md.js?v=2"></script><script src="/maxcode-admin.js?v=3"></script>
 </head>
 <body>
@@ -2181,10 +2183,10 @@ function pal(o) {
     brand: o.brand, brandRgb: rgbStr(o.brand), brand2: o.brand2, brandDeep: o.brandDeep, brandSoft: o.brandSoft, ink: o.ink, deep: o.bg,
     panel: o.panel, panelDark: o.panelDark, media: o.media,
     dark: { accent: o.brand, accentRgb: rgbStr(o.brand), onAccent: o.onDark || "#ffffff", bg: o.bg, bg2: o.bg2, surface: o.surf, surface2: o.surf2,
-      line: o.line || "rgba(255,255,255,.08)", line2: o.line2 || "rgba(255,255,255,.16)", text: o.text || "#f2f4f8", muted: o.muted || "#9098a8", faint: o.faint || "#7f8797",
+      line: o.line || "rgba(255,255,255,.08)", line2: o.line2 || "rgba(255,255,255,.16)", text: o.text || "#f2f4f8", muted: o.muted || "#9098a8", faint: o.faint || "#8a92a2",
       markInner: o.markInnerDark || "#ffffff", inkText: "#ffffff" },
     light: { accent: o.light, accentRgb: rgbStr(o.light), onAccent: o.onLight || "#ffffff", bg: o.lbg || "#f6f7f9", bg2: "#ffffff", surface: "#ffffff", surface2: o.lsurf2 || "#eef0f4",
-      line: "rgba(" + inkRgb + ",.1)", line2: "rgba(" + inkRgb + ",.2)", text: o.ltext || "#10141f", muted: o.lmuted || "#596175", faint: "#6a7184",
+      line: "rgba(" + inkRgb + ",.1)", line2: "rgba(" + inkRgb + ",.2)", text: o.ltext || "#10141f", muted: o.lmuted || "#596175", faint: "#626a7c",
       markInner: o.ink, inkText: o.ink }
   };
 }

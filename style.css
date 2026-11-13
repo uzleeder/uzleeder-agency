@@ -26,7 +26,7 @@
 :root[data-theme="dark"]{
   --bg:#07090d; --bg-2:#0b0e14; --surface:#10141c; --surface-2:#151a24;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
-  --text:#f2f4f8; --muted:#9098a8; --faint:#7f8797;
+  --text:#f2f4f8; --muted:#9098a8; --faint:#8a92a2;
   --accent:#f0384e; --accent-rgb:240,56,78; --on-accent:#ffffff; --mark-inner:#ffffff; --ink-text:#ffffff;
   --shadow:0 30px 80px rgba(0,0,0,.5);
   color-scheme:dark;
@@ -34,7 +34,7 @@
 :root[data-theme="light"]{
   --bg:#f6f7f9; --bg-2:#ffffff; --surface:#ffffff; --surface-2:#eef0f4;
   --line:rgba(28,34,51,.1); --line-2:rgba(28,34,51,.2);
-  --text:#10141f; --muted:#596175; --faint:#6a7184;
+  --text:#10141f; --muted:#596175; --faint:#626a7c;
   --accent:#d0182f; --accent-rgb:208,24,47; --on-accent:#ffffff; --mark-inner:#1c2233; --ink-text:#1c2233;
   --color-success:#15803d; --color-warning:#b45309;
   --shadow:0 24px 60px rgba(28,34,51,.12);
@@ -1209,15 +1209,18 @@ svg [fill="#f0384e"]{fill:var(--brand)} svg [stroke="#f0384e"]{stroke:var(--bran
    Control Center palette still applies; its "filled"/"elevated" card styles still win (higher specificity).
    Falls back to solid panels with prefers-reduced-transparency or where backdrop-filter is unsupported.
    ===================================================================================================== */
-:root{--glass-filter:blur(18px) saturate(160%);--glass-c2:59,130,246;--glass-c3:139,92,246}
+:root{--glass-filter:blur(22px) saturate(180%);--glass-c2:59,130,246;--glass-c3:139,92,246}
+/* clear glass: the card is mostly see-through; a soft reflection (sheen) and a bright rim make it read as glass */
 :root[data-theme="dark"]{
-  --glass-bg:color-mix(in srgb,var(--surface) 58%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 80%,transparent);
-  --glass-line:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.07);--glass-shadow:0 14px 44px rgba(0,0,0,.32);
-  --glass-orb:.24;--glass-orb-2:.16;--glass-orb-3:.13}
+  --glass-bg:color-mix(in srgb,var(--surface) 22%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 72%,transparent);
+  --glass-sheen:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025) 42%,rgba(255,255,255,0) 70%);
+  --glass-line:rgba(255,255,255,.17);--glass-hi:rgba(255,255,255,.16);--glass-shadow:0 16px 48px rgba(0,0,0,.30);
+  --glass-orb:.21;--glass-orb-2:.16;--glass-orb-3:.13}
 :root[data-theme="light"]{
-  --glass-bg:color-mix(in srgb,var(--surface) 60%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 82%,transparent);
-  --glass-line:rgba(28,34,51,.10);--glass-hi:rgba(255,255,255,.85);--glass-shadow:0 14px 40px rgba(28,34,51,.08);
-  --glass-orb:.12;--glass-orb-2:.11;--glass-orb-3:.09}
+  --glass-bg:color-mix(in srgb,var(--surface) 30%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 80%,transparent);
+  --glass-sheen:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 45%,rgba(255,255,255,.04) 75%);
+  --glass-line:rgba(255,255,255,.8);--glass-hi:rgba(255,255,255,.95);--glass-shadow:0 0 0 1px rgba(28,34,51,.07),0 16px 44px rgba(28,34,51,.09);
+  --glass-orb:.17;--glass-orb-2:.15;--glass-orb-3:.12}
 
 /* the light behind the glass: three slow colour fields, fixed to the viewport */
 body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;
@@ -1229,22 +1232,25 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 
 /* page bands become see-through so the light reaches every section */
 .section-alt,.proof-strip{background:color-mix(in srgb,var(--bg-2) 45%,transparent)}
-.section-brand{background:color-mix(in srgb,var(--brand-panel) 84%,transparent)}
+.section-brand{background:color-mix(in srgb,var(--brand-panel) 95%,transparent)}   /* stays a dark band in both themes */
 .footer,.su-foot{background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
 
 /* frosted panels — single classes only inside :is(), so the exceptions below (code terminal, menus) can still override */
-.process li{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+.process li{background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
   border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
 :is(.showcase,.service,.method-step,.bw-group,.review,.pipeline,.pipe-panel,.founder-card,.tm-card,.cert-card,.plan,.contact-form,.arch-node,
   .scope,.price-more,.su-card,.su-detail,.vis-step,.vis-foot,.mcs-term,.lang-menu,.toast){
-  background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
   border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
-.mcs-term{background:color-mix(in srgb,#0d1117 96%,transparent)}           /* code stays dark and readable */
+/* the terminal card is glass too; its code colours follow the theme so they stay readable on clear glass */
+.mcs-term{color:var(--text)}
+.mcs-bar{color:var(--muted);border-bottom-color:var(--glass-line)}.mcs-bar i{background:var(--line-2)}
+:root[data-theme="light"] .mcs-term .c{color:#57606a}:root[data-theme="light"] .mcs-term .k{color:#cf222e}:root[data-theme="light"] .mcs-term .s{color:#0a3069}:root[data-theme="light"] .mcs-tag{color:#1a7f37}
 .vis-foot{background:color-mix(in srgb,rgba(var(--accent-rgb),.10) 100%,transparent)}
 .lang-menu,.toast{background:var(--glass-strong)}
 
 /* grids drawn with 1px gaps become one glass slab with hairlines between the cells */
-:is(.ai-grid,.principles,.su-principles){gap:0;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+:is(.ai-grid,.principles,.su-principles){gap:0;background:var(--glass-sheen) var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
   border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
 :is(.ai-grid,.principles,.su-principles)>*,.section-ai .ai-cap{background:transparent;box-shadow:1px 1px 0 var(--line)}
 .ai-cap:hover,.ai-cap:focus-visible{background:color-mix(in srgb,var(--surface) 55%,transparent)}
