@@ -1202,3 +1202,65 @@ svg [fill="#f0384e"]{fill:var(--brand)} svg [stroke="#f0384e"]{stroke:var(--bran
   :root[data-ds-hero="text"] .hero-title{font-size:clamp(2.4rem,11.2cqi,6.4rem)}
   :root[data-ds-heads="upper"]:not([dir="rtl"]) .hero-title{font-size:clamp(2rem,9.4cqi,4.6rem)}
 }
+
+/* =====================================================================================================
+   GLASSMORPHISM (2026-11) — one layer over the existing design. Soft light sits behind the page
+   (body::before); panels are frosted and translucent on top of it. Tints follow the theme tokens, so a
+   Control Center palette still applies; its "filled"/"elevated" card styles still win (higher specificity).
+   Falls back to solid panels with prefers-reduced-transparency or where backdrop-filter is unsupported.
+   ===================================================================================================== */
+:root{--glass-filter:blur(18px) saturate(160%);--glass-c2:59,130,246;--glass-c3:139,92,246}
+:root[data-theme="dark"]{
+  --glass-bg:color-mix(in srgb,var(--surface) 58%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 80%,transparent);
+  --glass-line:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.07);--glass-shadow:0 14px 44px rgba(0,0,0,.32);
+  --glass-orb:.24;--glass-orb-2:.16;--glass-orb-3:.13}
+:root[data-theme="light"]{
+  --glass-bg:color-mix(in srgb,var(--surface) 60%,transparent);--glass-strong:color-mix(in srgb,var(--surface) 82%,transparent);
+  --glass-line:rgba(28,34,51,.10);--glass-hi:rgba(255,255,255,.85);--glass-shadow:0 14px 40px rgba(28,34,51,.08);
+  --glass-orb:.12;--glass-orb-2:.11;--glass-orb-3:.09}
+
+/* the light behind the glass: three slow colour fields, fixed to the viewport */
+body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(36vmax 36vmax at 14% 10%,rgba(var(--accent-rgb),var(--glass-orb)),transparent 62%),
+    radial-gradient(34vmax 34vmax at 88% 24%,rgba(var(--glass-c2),var(--glass-orb-2)),transparent 62%),
+    radial-gradient(42vmax 42vmax at 64% 96%,rgba(var(--glass-c3),var(--glass-orb-3)),transparent 64%);
+  animation:glassDrift 38s ease-in-out infinite alternate}
+@keyframes glassDrift{to{transform:translate3d(-2.5vmax,2vmax,0) scale(1.05)}}
+
+/* page bands become see-through so the light reaches every section */
+.section-alt,.proof-strip{background:color-mix(in srgb,var(--bg-2) 45%,transparent)}
+.section-brand{background:color-mix(in srgb,var(--brand-panel) 84%,transparent)}
+.footer,.su-foot{background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
+
+/* frosted panels — single classes only inside :is(), so the exceptions below (code terminal, menus) can still override */
+.process li{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+:is(.showcase,.service,.method-step,.bw-group,.review,.pipeline,.pipe-panel,.founder-card,.tm-card,.cert-card,.plan,.contact-form,.arch-node,
+  .scope,.price-more,.su-card,.su-detail,.vis-step,.vis-foot,.mcs-term,.lang-menu,.toast){
+  background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+.mcs-term{background:color-mix(in srgb,#0d1117 96%,transparent)}           /* code stays dark and readable */
+.vis-foot{background:color-mix(in srgb,rgba(var(--accent-rgb),.10) 100%,transparent)}
+.lang-menu,.toast{background:var(--glass-strong)}
+
+/* grids drawn with 1px gaps become one glass slab with hairlines between the cells */
+:is(.ai-grid,.principles,.su-principles){gap:0;background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+:is(.ai-grid,.principles,.su-principles)>*,.section-ai .ai-cap{background:transparent;box-shadow:1px 1px 0 var(--line)}
+.ai-cap:hover,.ai-cap:focus-visible{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+
+/* header, mobile menu, case-study window, form fields */
+.nav.scrolled{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
+.case{background:var(--glass-strong);-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%)}
+.field input,.field textarea,.contact-form select{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+@media (max-width:1100px){.nav-menu{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}}
+
+/* phones: lighter blur (cheaper to draw); reduced motion: the light stays still */
+@media (max-width:640px){:root{--glass-filter:blur(12px) saturate(140%)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+/* no glass where it can't be drawn or isn't wanted */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root[data-theme]{--glass-bg:var(--surface);--glass-strong:var(--surface)}}
+@media (prefers-reduced-transparency:reduce){
+  :root[data-theme]{--glass-bg:var(--surface);--glass-strong:var(--surface);--glass-filter:none}
+  body::before{display:none}
+}

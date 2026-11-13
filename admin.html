@@ -437,8 +437,23 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
   .savebar .msg{width:100%;justify-content:center;margin:0}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- glassmorphism (2026-11): frosted sidebar, header and cards over soft light. Same tokens as the site. ---------- */
+:root{--glass-filter:blur(18px) saturate(160%)}
+:root[data-theme="dark"]{--glass-bg:color-mix(in srgb,var(--panel) 60%,transparent);--glass-strong:color-mix(in srgb,var(--panel) 84%,transparent);--glass-line:rgba(255,255,255,.11);--glass-hi:rgba(255,255,255,.06);--glass-shadow:0 12px 36px rgba(0,0,0,.28);--glass-orb:.20;--glass-orb-2:.13;--glass-orb-3:.11}
+:root[data-theme="light"]{--glass-bg:color-mix(in srgb,var(--panel) 64%,transparent);--glass-strong:color-mix(in srgb,var(--panel) 86%,transparent);--glass-line:rgba(28,34,51,.10);--glass-hi:rgba(255,255,255,.85);--glass-shadow:0 12px 32px rgba(28,34,51,.07);--glass-orb:.12;--glass-orb-2:.11;--glass-orb-3:.09}
+body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:none;background:radial-gradient(36vmax 36vmax at 18% 8%,rgba(var(--gold-rgb),var(--glass-orb)),transparent 62%),radial-gradient(34vmax 34vmax at 90% 28%,rgba(59,130,246,var(--glass-orb-2)),transparent 62%),radial-gradient(40vmax 40vmax at 60% 98%,rgba(139,92,246,var(--glass-orb-3)),transparent 64%)}
+.side{background:color-mix(in srgb,var(--bg-2) 62%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
+.top{background:color-mix(in srgb,var(--bg) 58%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
+.card,.login-card{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+.popover{background:var(--glass-strong);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
+.login{background:radial-gradient(60% 50% at 50% 0%,rgba(var(--gold-rgb),.14),transparent 70%)}
+@media (max-width:640px){:root{--glass-filter:blur(12px) saturate(140%)}}
+/* the mobile drawer opens over the page: nearly opaque so its links stay readable */
+@media (max-width:980px){.side{background:var(--glass-strong)}}
+@media (prefers-reduced-transparency:reduce){:root[data-theme]{--glass-bg:var(--panel);--glass-strong:var(--panel);--glass-filter:none}body::before{display:none}}
 </style>
-<link rel="stylesheet" href="/partner.css?v=3"><script src="/partner-ui.js?v=3"></script>
+<link rel="stylesheet" href="/partner.css?v=4"><script src="/partner-ui.js?v=3"></script>
 <script src="/maxcode-md.js?v=2"></script><script src="/maxcode-admin.js?v=3"></script>
 </head>
 <body>
@@ -2176,9 +2191,9 @@ function pal(o) {
 const NEUTRAL = { bg: "#07090d", bg2: "#0b0e14", surf: "#10141c", surf2: "#151a24", panel: "#10141d", panelDark: "#0c0f16", media: "#0c0f15" };
 const PRESETS = [
   { id: "bold-red", name: "Bold Red", note: "UzLeeder original", o: Object.assign({ brand: "#f0384e", brand2: "#ff5468", brandDeep: "#b3122a", brandSoft: "#ffd0d6", light: "#e01e37", ink: "#1c2233" }, NEUTRAL) },
-  { id: "navy-gold", name: "Navy + Gold", note: "premium, classic", o: { brand: "#c9a227", brand2: "#e2c15a", brandDeep: "#8f6e12", brandSoft: "#fff3c4", light: "#a47f12", ink: "#0b1f3a", onDark: "#05070b",
+  { id: "navy-gold", name: "Navy + Gold", note: "premium, classic", o: { brand: "#c9a227", brand2: "#e2c15a", brandDeep: "#8f6e12", brandSoft: "#fff3c4", light: "#8a6a0e", ink: "#0b1f3a", onDark: "#05070b",
       bg: "#05070b", bg2: "#08101c", surf: "#0b1422", surf2: "#10203a", panel: "#0b1f3a", panelDark: "#081528", media: "#08101c", line: "rgba(201,162,39,.10)", line2: "rgba(226,193,90,.20)", text: "#f3f1ea", lbg: "#f7f5ef", ltext: "#0b1f3a" } },
-  { id: "emerald", name: "Emerald", note: "calm, growth", o: { brand: "#10b981", brand2: "#34d399", brandDeep: "#047857", brandSoft: "#d1fae5", light: "#059669", ink: "#0f2a24", onDark: "#04120d",
+  { id: "emerald", name: "Emerald", note: "calm, growth", o: { brand: "#10b981", brand2: "#34d399", brandDeep: "#047857", brandSoft: "#d1fae5", light: "#047857", ink: "#0f2a24", onDark: "#04120d",
       bg: "#050a09", bg2: "#09110f", surf: "#0e1816", surf2: "#13211e", panel: "#0f1d1a", panelDark: "#0b1513", media: "#0b1513", lbg: "#f4f8f6" } },
   { id: "royal", name: "Royal Purple", note: "creative, AI", o: { brand: "#8b5cf6", brand2: "#a78bfa", brandDeep: "#5b21b6", brandSoft: "#ede9fe", light: "#7c3aed", ink: "#1e1b3a",
       bg: "#07060d", bg2: "#0c0a16", surf: "#13101f", surf2: "#1a1629", panel: "#14112a", panelDark: "#0f0c1f", media: "#0f0c1f", lbg: "#f7f6fb" } },

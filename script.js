@@ -4311,9 +4311,18 @@ function designToCSS(d) {
   const vars = (o, map) => Object.keys(map).filter(k => o && (map[k][1] ? okRgb(o[k]) : okColor(o[k]))).map(k => map[k][0] + ":" + o[k].trim()).join(";");
   const ROOT = { brand: ["--brand"], brandRgb: ["--brand-rgb", 1], brand2: ["--brand-2"], brandDeep: ["--brand-deep"], brandSoft: ["--brand-soft"], ink: ["--ink"], deep: ["--deep"], panel: ["--brand-panel"], panelDark: ["--brand-panel-dark"], media: ["--media-bg"] };
   const MODE = { accent: ["--accent"], accentRgb: ["--accent-rgb", 1], onAccent: ["--on-accent"], bg: ["--bg"], bg2: ["--bg-2"], surface: ["--surface"], surface2: ["--surface-2"], line: ["--line"], line2: ["--line-2"], text: ["--text"], muted: ["--muted"], faint: ["--faint"], markInner: ["--mark-inner"], inkText: ["--ink-text"] };
+  // palettes saved before the 2026-11 legibility pass carry the old, too-faint grey: read them as the current value
+  // and two light-mode accents (Emerald, Navy + Gold) that were too pale for small text on white
+  const FAINT_UP = { "#5d6574": "#7f8797", "#8b92a1": "#6a7184" }, ACCENT_UP = { "#059669": "#047857", "#a47f12": "#8a6a0e" };
+  const up = o => {
+    if (!o) return o;
+    const f = FAINT_UP[String(o.faint || "").toLowerCase()], a = ACCENT_UP[String(o.accent || "").toLowerCase()];
+    return f || a ? Object.assign({}, o, f ? { faint: f } : {}, a ? { accent: a, accentRgb: hexRgb(a) } : {}) : o;
+  };
+  const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(",");
   let css = ":root{" + vars(p, ROOT) + "}" +
-    ':root[data-theme="dark"]{' + vars(p.dark, MODE) + "}" +
-    ':root[data-theme="light"]{' + vars(p.light, MODE) + "}";
+    ':root[data-theme="dark"]{' + vars(up(p.dark), MODE) + "}" +
+    ':root[data-theme="light"]{' + vars(up(p.light), MODE) + "}";
   const dk = p.dark || {}, lt = p.light || {};
   if (okColor(dk.accent) && okColor(lt.accent) && okColor(p.ink) && okColor(p.deep)) {
     const dIn = okColor(dk.markInner) ? dk.markInner : "#ffffff", lIn = okColor(lt.markInner) ? lt.markInner : p.ink;
