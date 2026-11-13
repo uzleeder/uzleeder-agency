@@ -123,7 +123,7 @@ body::after {
 }
 body::before {
   background:
-    radial-gradient(60% 42% at 50% -4%, rgba(229, 36, 59, .20), transparent 68%),
+    radial-gradient(60% 42% at 50% -4%, color-mix(in srgb, var(--brand) 20%, transparent), transparent 68%),
     radial-gradient(44% 34% at 88% 8%, rgba(28, 34, 51, .78), transparent 70%);
 }
 body::after {
@@ -162,7 +162,10 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   --tile-hover:   rgba(28, 34, 51, .06);
   color-scheme: light;
 }
-:root { --tile: rgba(255,255,255,.02); --tile-hover: rgba(255,255,255,.06); }
+:root { --tile: rgba(255,255,255,.02); --tile-hover: rgba(255,255,255,.06);
+  --sh-deep: rgba(0,0,0,.92); --sh-soft: rgba(0,0,0,.6); --sh-rim: rgba(255,255,255,.08); }
+/* light theme: shadows are soft navy instead of black, and the button glow is lighter */
+:root[data-theme="light"] { --sh-deep: rgba(28,34,51,.30); --sh-soft: rgba(28,34,51,.20); --sh-rim: rgba(255,255,255,.9); --btn-glow: 55%; }
 :root[data-theme="light"] .card__watermark path { stroke: #1c2233; }
 :root[data-theme="light"] .card__watermark { opacity: .05; }
 :root[data-theme="light"] body::after { filter: invert(1); opacity: .03; }
@@ -191,7 +194,7 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   backdrop-filter: blur(16px) saturate(170%);
   color: var(--text);
   cursor: pointer;
-  box-shadow: 0 10px 26px -12px rgba(0,0,0,.6);
+  box-shadow: 0 10px 26px -12px var(--sh-soft);
 }
 .theme-switch svg { width: 19px; height: 19px; }
 .theme-switch .ic-sun { display: none; }
@@ -268,7 +271,7 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   margin: 0 auto clamp(16px, 4vw, 20px);
   padding: 3px;                       /* the ring shows through this gap */
   border-radius: 50%;
-  background: linear-gradient(150deg, var(--accent), rgba(240, 56, 78, .18) 52%, rgba(255, 255, 255, .16));
+  background: linear-gradient(150deg, var(--accent), color-mix(in srgb, var(--accent) 18%, transparent) 52%, rgba(255, 255, 255, .16));
 }
 .portrait img {
   display: block;
@@ -277,7 +280,7 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   border-radius: 50%;
   object-fit: cover;
   background: var(--ink);             /* holds the shape if the image is missing */
-  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, .95);
+  box-shadow: 0 12px 32px -14px color-mix(in srgb, var(--accent) 22%, var(--sh-deep));
 }
 
 .rule {
@@ -368,9 +371,9 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   gap: 8px;
   margin-top: 16px;
   padding: 6px 14px;
-  border: 1px solid rgba(240,56,78,.3);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   border-radius: 999px;
-  background: rgba(240,56,78,.08);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   font-size: 12.5px;
   color: var(--text);
 }
@@ -419,7 +422,7 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
 .btn--primary {
   background: var(--brand);
   color: var(--on-brand, #fff);         /* a palette with a light brand colour supplies dark text */
-  box-shadow: 0 10px 28px -12px rgba(229,36,59,.9);
+  box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--brand) var(--btn-glow, 90%), transparent);   /* glow in the template's own colour */
 }
 .btn--primary:hover { background: var(--accent); }
 
@@ -481,7 +484,8 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   width: 30px; height: 30px; flex: none;
   display: grid; place-items: center;
   border-radius: 9px;
-  background: rgba(240,56,78,.1);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--accent);
 }
 .contact__icon svg { width: 15px; height: 15px; }
@@ -546,7 +550,7 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   padding: 14px;
   background: #fff;
   border-radius: var(--r-md);
-  box-shadow: 0 16px 40px -20px rgba(0,0,0,.9);
+  box-shadow: 0 16px 40px -20px var(--sh-deep);
   display: grid;
   place-items: center;
 }
@@ -587,9 +591,9 @@ main, footer { position: relative; z-index: 1; width: 100%; max-width: var(--max
   gap: 10px;
   margin-top: 16px;
   padding: 11px 13px;
-  border: 1px solid rgba(240,56,78,.32);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   border-radius: var(--r-sm);
-  background: rgba(240,56,78,.07);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--text);
@@ -688,7 +692,7 @@ footer span { display: block; margin-top: 5px; font-family: var(--font-mono); fo
   border-radius: 999px;
   background: rgba(16, 20, 28, .96);
   backdrop-filter: blur(10px);
-  box-shadow: 0 18px 44px -18px rgba(0,0,0,1);
+  box-shadow: 0 18px 44px -18px var(--sh-deep);
   font-size: 13.5px;
   font-weight: 600;
   opacity: 0;
@@ -711,7 +715,7 @@ footer span { display: block; margin-top: 5px; font-family: var(--font-mono); fo
   .card { transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease); }
   .card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 34px 70px -30px rgba(0,0,0,1);
+    box-shadow: inset 0 1px 0 var(--sh-rim), 0 34px 70px -30px color-mix(in srgb, var(--accent) 22%, var(--sh-deep));
   }
   .btn:hover { transform: translateY(-1px); }
   .contact:hover { transform: translateY(-2px); }
