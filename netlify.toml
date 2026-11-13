@@ -20,7 +20,25 @@
   # Include installed dependencies explicitly: Windows CLI tracing drops external CJS packages from ESM functions.
   included_files = ["api/**", "node_modules/**"]
 
+# ---------- code.uzleeder.uz → the canonical /maxcode (only once the domain is attached to this site) ----------
+[[redirects]]
+  from = "https://code.uzleeder.uz/*"
+  to = "https://uzleeder.uz/maxcode/:splat"
+  status = 301
+  force = true
+
 # ---------- old addresses ----------
+# /agi became /vision (Superintelligence Era, 2026-11)
+[[redirects]]
+  from = "/agi"
+  to = "/vision"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/agi.html"
+  to = "/vision"
+  status = 301
+  force = true
 [[redirects]]
   from = "/startups/uzport"
   to = "/startups/t-port"
@@ -55,6 +73,22 @@
   from = "/partners/apply/"
   to = "/partner-apply.html"
   status = 200
+# Max’s Code: every page through the content function (per-page title, canonical, Open Graph, JSON-LD)
+[[redirects]]
+  from = "/maxcode"
+  to = "/.netlify/functions/content?mcpage="
+  status = 200
+  force = true
+[[redirects]]
+  from = "/maxcode/*"
+  to = "/.netlify/functions/content?mcpage=:splat"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/sitemap-maxcode.xml"
+  to = "/.netlify/functions/content?mcsitemap=1"
+  status = 200
+  force = true
 [[redirects]]
   from = "/partners/policy"
   to = "/partner-policy.html"
@@ -120,8 +154,12 @@
   to = "/certified.html"
   status = 200
 [[redirects]]
-  from = "/agi"
-  to = "/agi.html"
+  from = "/vision"
+  to = "/vision.html"
+  status = 200
+[[redirects]]
+  from = "/vision/"
+  to = "/vision.html"
   status = 200
 [[redirects]]
   from = "/card"
@@ -147,15 +185,15 @@
   from = "/startups/"
   to = "/startups.html"
   status = 200
-# per-startup link previews: card image + the page with that startup's Open Graph tags (api/og.js)
+# per-startup link previews: card image + the page with that startup's Open Graph tags (api/_lib/og-handler.js via the startups function)
 [[redirects]]
   from = "/startups/:slug/card.png"
-  to = "/.netlify/functions/og?s=:slug"
+  to = "/.netlify/functions/startups?card=:slug"
   status = 200
   force = true
 [[redirects]]
   from = "/startups/:slug"
-  to = "/.netlify/functions/og?page=:slug"
+  to = "/.netlify/functions/startups?page=:slug"
   status = 200
 [[redirects]]
   from = "/startups/*"

@@ -55,8 +55,8 @@ const today = new Date().toISOString().slice(0, 10);
 const alts = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${DOMAIN}/${l}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/"/>`;
 const urls = ["", ...LANGS].map(l => `  <url>\n    <loc>${DOMAIN}/${l}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${l ? "0.9" : "1.0"}</priority>\n${alts}\n  </url>`).join("\n") +
   // the Startups page and each venture's own page (built-in ventures with a full description)
-  ["/partners", "/startups"].concat(require("./startups-data.js").filter(v => v.detail !== false && !v.archived).map(v => "/startups/" + v.slug))
+  ["/vision", "/partners", "/partners/policy", "/startups"].concat(require("./startups-data.js").filter(v => v.detail !== false && !v.archived).map(v => "/startups/" + v.slug))
     .map(u => `\n  <url>\n    <loc>${DOMAIN}${u}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${u === "/startups" ? "0.8" : "0.7"}</priority>\n  </url>`).join("");
 fs.writeFileSync(path.join(PROJECT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
-fs.writeFileSync(path.join(PROJECT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /api/\n\nSitemap: ${DOMAIN}/sitemap.xml\n`);
+fs.writeFileSync(path.join(PROJECT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /maxcode/*?preview=\n\nSitemap: ${DOMAIN}/sitemap.xml\nSitemap: ${DOMAIN}/sitemap-maxcode.xml\n`);
 console.log("locale pages:", LANGS.map(l => l + ".html").join(" "), "· sitemap.xml · robots.txt");

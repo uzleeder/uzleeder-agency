@@ -10,6 +10,7 @@ const tg = require("./_lib/tg");
 const { gh, vc, yt } = require("./_lib/integrations");
 const su = require("./_lib/startups");
 const certs = require("./_lib/certs");
+const mc = require("./_lib/maxcode");
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const pick = (v, list, dflt) => (list.includes(v) ? v : dflt);
@@ -796,6 +797,31 @@ A["certs.templatePreview"] = async (p, res, req, who) => {
 A["certs.prepareAll"] = async (p, res, req, who) => ({ created: (await certs.prepareAll(p, who)).map(certs.row) });
 A["certs.stats"] = async (p, res, req, who) => ({ stats: await certs.stats(str(p.id, 40), who) });
 
+/* Max’s Code — the founder’s coding journal (api/_lib/maxcode.js). Owner only: mc.* is in no other role's scope below,
+   so editors, reviewers and auditors get 403 before any of these run. */
+const mcKind = p => { const k = str(p.kind, 20); if (!mc.KINDS[k]) throw new Bad("Unknown Max’s Code content type."); return k; };
+const mcRow = r => Object.assign({}, r, { content: undefined, code: r.code ? r.code.slice(0, 200) : undefined });
+A["mc.meta"] = async () => ({ languages: mc.LANGUAGES, stages: mc.STAGES, stageLabels: mc.STAGE_LABEL, learn: mc.LEARN, learnLabels: mc.LEARN_LABEL, levels: mc.LEVELS, template: mc.TEMPLATE, topics: mc.ROADMAP_TOPICS,
+  roadmapStages: mc.ROADMAP_STAGES, categories: mc.CATEGORIES, videoTemplate: mc.VIDEO_TEMPLATE, telegramReady: tg.configured("publish"), cronReady: !!process.env.CRON_SECRET });
+// everything that can be connected, in one light list (kind, id, title, status) for the “Connected content” picker
+A["mc.relOptions"] = async () => ({ options: (await Promise.all(Object.keys(mc.KINDS).map(async k => (await mc.all(k)).map(r => ({ kind: k, id: r.id, title: r.title, status: r.status }))))).flat() });
+// YouTube: paste a link (→ draft), sync the channel feed, re-check one video, start a companion journal draft
+A["mc.videoAdd"] = async (p, res, req, who) => ({ item: await mc.addVideo(str(p.url, 300), actor(who)) });
+A["mc.videoSync"] = async (p, res, req, who) => ({ log: await mc.syncYouTube(actor(who)) });
+A["mc.videoCheck"] = async p => ({ item: await mc.checkVideo(str(p.id, 40)) });
+A["mc.videoDraft"] = async (p, res, req, who) => ({ item: await mc.draftFromVideo(str(p.id, 40), actor(who)) });
+A["mc.overview"] = async () => ({ overview: await mc.overview() });
+A["mc.list"] = async p => ({ items: (await mc.all(mcKind(p))).map(mcRow) });
+A["mc.get"] = async p => ({ item: await mc.getRec(mcKind(p), str(p.id, 40)) });
+A["mc.save"] = async (p, res, req, who) => ({ item: await mc.save(mcKind(p), p, actor(who)) });
+A["mc.publish"] = async (p, res, req, who) => ({ item: await mc.setStatus(mcKind(p), str(p.id, 40), "published", actor(who)) });
+A["mc.unpublish"] = async (p, res, req, who) => ({ item: await mc.setStatus(mcKind(p), str(p.id, 40), "draft", actor(who)) });
+A["mc.delete"] = async (p, res, req, who) => { await mc.remove(mcKind(p), str(p.id, 40), p.confirm, actor(who)); return {}; };
+A["mc.preview"] = async p => ({ item: await mc.previewItem(mcKind(p), str(p.id, 40)) });
+A["mc.settings"] = async () => ({ settings: await mc.settings() });
+A["mc.saveSettings"] = async (p, res, req, who) => ({ settings: await mc.saveSettings(p, actor(who)) });
+A["mc.telegram"] = async (p, res, req, who) => ({ item: await mc.telegram(str(p.id, 40), p, actor(who), tg) });
+
 // which Workspace areas a non-owner role may call at all (each action then checks its own permission)
 const ROLE_SCOPE = {
   editor: /^(startups\.|certs\.|tasks\.|files\.(list|get|link|text|uploadSmall|create|update|saveText|compare)$|activity\.|search$)/,
@@ -819,7 +845,7 @@ module.exports = async (req, res) => {
     if (out === undefined) return;                                // streamed a file
     return json(res, 200, Object.assign({ ok: true }, out));
   } catch (e) {
-    if (e instanceof Bad || e instanceof su.Bad || e instanceof certs.Bad) return json(res, e.status, { ok: false, error: e.message });
+    if (e instanceof Bad || e instanceof su.Bad || e instanceof certs.Bad || e instanceof mc.Bad) return json(res, e.status, { ok: false, error: e.message });
     console.error("workspace", p.action, e);
     return json(res, 500, { ok: false, error: "Server error" });
   }

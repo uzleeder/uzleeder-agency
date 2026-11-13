@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
 <style>
 /* /verify — the public check for UzLeeder venture record certificates (data: GET /api/startups?verify=…) */
-:root{--bg:#f4f1ea;--paper:#fbf9f4;--ink:#14213d;--soft:#4a5468;--faint:#6f7686;--gold:#9a7642;--line:#e4ded2;--red:#e01e37;
+:root{--bg:#f4f1ea;--paper:#fbf9f4;--ink:#14213d;--soft:#4a5468;--faint:#5b6272;--gold:#7a5a2a;--line:#e4ded2;--red:#e01e37;
   --ok:#1d7a46;--ok-bg:#e6f4ec;--warn:#9a5b00;--warn-bg:#fff2dc;--bad:#b4232f;--bad-bg:#fbe8ea;--gray:#4a5468;--gray-bg:#eceae4}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--paper:#121826;--ink:#eef0f5;--soft:#b6bdcc;--faint:#8e96a8;--gold:#d2b07a;--line:#273044;
   --ok:#5fd394;--ok-bg:#12301f;--warn:#f3b45a;--warn-bg:#33240c;--bad:#ff7a85;--bad-bg:#3a1418;--gray:#b6bdcc;--gray-bg:#1d2433}}
@@ -60,6 +60,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .err{color:var(--bad);font-weight:700}
 footer{padding:22px 0;color:var(--faint);font-size:.82rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{display:inline-block;padding:8px 0}
 [hidden]{display:none!important}
 @media (max-width:520px){dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:0}}
 </style>
@@ -90,14 +91,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </section>
 </div></main>
 
-<footer><div class="wrap"><span data-t="foot">UzLeeder issues internal venture records. They are not government registrations, licences or accreditations.</span><a href="/" data-t="home">uzleeder.vercel.app</a></div></footer>
+<footer><div class="wrap"><span data-t="foot">UzLeeder issues internal venture records. They are not government registrations, licences or accreditations.</span><a href="/" data-t="home">uzleeder.uz</a></div></footer>
 
 <script>
 (function () {
   "use strict";
   var T = {
     en: { eco: "VENTURE ECOSYSTEM", kicker: "Record verification", title: "Verify a UzLeeder record", lead: "Check whether a venture record certificate was issued by UzLeeder and whether it is still valid. The result comes from UzLeeder's records — the QR code on a document is only a link to this page.",
-      numLbl: "Certificate number", codeLbl: "Verification code", codeHint: "Printed next to the QR code on the certificate.", check: "Check record", home: "uzleeder.vercel.app",
+      numLbl: "Certificate number", codeLbl: "Verification code", codeHint: "Printed next to the QR code on the certificate.", check: "Check record", home: "uzleeder.uz",
       foot: "UzLeeder issues internal venture records. They are not government registrations, licences or accreditations.", checking: "Checking…",
       valid: "Valid", validP: "This record was issued by UzLeeder and is currently valid.", suspended: "Suspended", suspendedP: "This record was issued by UzLeeder but is suspended. Do not rely on it until it is reinstated.",
       revoked: "Revoked", revokedP: "This record was issued by UzLeeder and has been revoked. It is no longer valid.", superseded: "Superseded", supersededP: "This record was replaced by a newer one. Check the replacement instead.",
@@ -108,7 +109,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       note: "Internal UzLeeder venture record. It does not replace government business registration, licences, permits or other official credentials.",
       badNum: "Enter the certificate number, for example UZL-VRC-2026-000001.", badCode: "Enter the 10-character verification code.", busy: "Too many checks — try again in a minute.", fail: "Verification is unavailable right now. Try again later." },
     uz: { eco: "VENCHUR EKOTIZIMI", kicker: "Qaydni tekshirish", title: "UzLeeder qaydini tekshirish", lead: "Loyiha qaydi sertifikati UzLeeder tomonidan berilganini va hozir ham haqiqiyligini tekshiring. Natija UzLeeder ma'lumotlaridan olinadi — hujjatdagi QR kod faqat shu sahifaga havola.",
-      numLbl: "Sertifikat raqami", codeLbl: "Tekshiruv kodi", codeHint: "Sertifikatda QR kod yonida yozilgan.", check: "Tekshirish", home: "uzleeder.vercel.app",
+      numLbl: "Sertifikat raqami", codeLbl: "Tekshiruv kodi", codeHint: "Sertifikatda QR kod yonida yozilgan.", check: "Tekshirish", home: "uzleeder.uz",
       foot: "UzLeeder ichki loyiha qaydlarini beradi. Ular davlat ro'yxati, litsenziya yoki akkreditatsiya emas.", checking: "Tekshirilmoqda…",
       valid: "Haqiqiy", validP: "Bu qayd UzLeeder tomonidan berilgan va hozir haqiqiy.", suspended: "To'xtatilgan", suspendedP: "Bu qayd UzLeeder tomonidan berilgan, lekin to'xtatilgan. Qayta tiklanmaguncha unga tayanmang.",
       revoked: "Bekor qilingan", revokedP: "Bu qayd UzLeeder tomonidan berilgan va bekor qilingan. U endi haqiqiy emas.", superseded: "Almashtirilgan", supersededP: "Bu qayd yangisi bilan almashtirilgan. Yangisini tekshiring.",
@@ -119,7 +120,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       note: "UzLeeder tomonidan berilgan ichki loyiha qaydi. U davlat ro'yxatidan o'tkazish, litsenziya, ruxsatnoma yoki boshqa rasmiy hujjatlar o'rnini bosmaydi.",
       badNum: "Sertifikat raqamini kiriting, masalan UZL-VRC-2026-000001.", badCode: "10 belgili tekshiruv kodini kiriting.", busy: "Juda ko'p tekshiruv — bir daqiqadan keyin urinib ko'ring.", fail: "Tekshiruv hozir ishlamayapti. Keyinroq urinib ko'ring." },
     ru: { eco: "ВЕНЧУРНАЯ ЭКОСИСТЕМА", kicker: "Проверка записи", title: "Проверить запись UzLeeder", lead: "Проверьте, выдан ли сертификат записи о проекте компанией UzLeeder и действителен ли он сейчас. Результат берётся из записей UzLeeder — QR-код на документе лишь ссылка на эту страницу.",
-      numLbl: "Номер сертификата", codeLbl: "Код проверки", codeHint: "Напечатан рядом с QR-кодом на сертификате.", check: "Проверить", home: "uzleeder.vercel.app",
+      numLbl: "Номер сертификата", codeLbl: "Код проверки", codeHint: "Напечатан рядом с QR-кодом на сертификате.", check: "Проверить", home: "uzleeder.uz",
       foot: "UzLeeder выдаёт внутренние записи о проектах. Это не государственная регистрация, лицензия или аккредитация.", checking: "Проверяем…",
       valid: "Действителен", validP: "Запись выдана UzLeeder и сейчас действительна.", suspended: "Приостановлен", suspendedP: "Запись выдана UzLeeder, но приостановлена. Не полагайтесь на неё до восстановления.",
       revoked: "Отозван", revokedP: "Запись выдана UzLeeder и отозвана. Она больше не действительна.", superseded: "Заменён", supersededP: "Запись заменена более новой. Проверьте новую запись.",

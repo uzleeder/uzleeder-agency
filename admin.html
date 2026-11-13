@@ -30,14 +30,14 @@
 :root[data-theme="dark"]{
   --bg:#07090d; --bg-2:#0b0e14; --panel:#10141c; --panel-2:#151a24; --panel-3:#1c2230;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.16);
-  --text:#f2f4f8; --muted:#9098a8; --faint:#5d6574;
+  --text:#f2f4f8; --muted:#9098a8; --faint:#7f8797;
   --gold:#f0384e; --gold-2:#ff5468; --gold-rgb:240,56,78; --on-gold:#fff; --inner:#fff;
   --shadow:0 24px 60px rgba(0,0,0,.5); color-scheme:dark;
 }
 :root[data-theme="light"]{
   --bg:#f6f7f9; --bg-2:#eef0f4; --panel:#ffffff; --panel-2:#f6f7f9; --panel-3:#e9ecf1;
   --line:rgba(28,34,51,.10); --line-2:rgba(28,34,51,.18);
-  --text:#10141f; --muted:#596175; --faint:#8b92a1;
+  --text:#10141f; --muted:#596175; --faint:#6a7184;
   --gold:#e01e37; --gold-2:#b3122a; --gold-rgb:224,30,55; --on-gold:#fff; --inner:#1c2233;
   --shadow:0 20px 50px rgba(11,31,58,.12); color-scheme:light;
 }
@@ -439,6 +439,7 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="/partner.css?v=3"><script src="/partner-ui.js?v=3"></script>
+<script src="/maxcode-md.js?v=2"></script><script src="/maxcode-admin.js?v=3"></script>
 </head>
 <body>
 
@@ -487,6 +488,7 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
   <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
   <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5.5A1.5 1.5 0 0 0 4 8.5V12h5v5H4M20 7h-3.5A1.5 1.5 0 0 0 15 8.5V12h5v5h-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></symbol>
   <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -779,7 +781,7 @@ async function logout() {
 const NAV = [
   { g: "Overview", solo: true, items: [["dashboard", "Dashboard", "home"]] },
   { g: "Business", items: [["partners", "Partners", "users"], ["leads", "Leads", "bolt"], ["messages", "Messages", "inbox"], ["analytics", "Analytics", "chart"], ["pricing", "Services & pricing", "tag"]] },
-  { g: "Content", items: [["projects", "Projects", "folder"], ["startups", "Startups", "rocket"], ["vcerts", "Startup certificates", "shield"], ["documents", "Documents", "file"], ["certificates", "Certificates", "award"], ["reviews", "Testimonials", "quote"], ["team", "AI Team", "users"], ["texts", "Texts", "text"], ["media", "Media library", "image"]] },
+  { g: "Content", items: [["projects", "Projects", "folder"], ["startups", "Startups", "rocket"], ["maxcode", "Max’s Code", "code"], ["vcerts", "Startup certificates", "shield"], ["documents", "Documents", "file"], ["certificates", "Certificates", "award"], ["reviews", "Testimonials", "quote"], ["team", "AI Team", "users"], ["texts", "Texts", "text"], ["media", "Media library", "image"]] },
   { g: "Brand", items: [["design", "Design", "palette"], ["brand", "Brand kit", "brand"], ["contact", "Contact", "mail"], ["localization", "Localization", "globe"]] },
   { g: "System", items: [["activity", "Activity", "list"], ["system", "Security", "shield"], ["settings", "Settings", "server"], ["help", "Help", "help"]] }
 ];
@@ -1088,6 +1090,7 @@ async function uploadFileLegacy(file) {
 
 /* ================= views ================= */
 const VIEWS = {};
+VIEWS.maxcode = () => window.MaxCodeAdmin ? window.MaxCodeAdmin.mount(document.getElementById("view"), { token: S.token }) : ($("#view").innerHTML = '<div class="alert err"><div><b>Max’s Code editor did not load</b>Refresh the page.</div></div>');
 VIEWS.partners = async () => window.PartnerUI.mount(document.getElementById('view'), { token: S.token, mode: "admin" });
 
 /* ---- Dashboard ---- */
@@ -1814,7 +1817,7 @@ async function vcTemplates() {
     Object.keys(VC_LANG).map(l => '<div class="full"><label class="lbl">Statement — ' + VC_LANG[l] + ' <span class="faint">(empty = standard statement)</span></label><textarea class="inp" rows="2" data-stm="' + l + '" maxlength="400"' + dis + ">" + esc((t.statement || {})[l] || "") + "</textarea></div>").join("") +
     '<div><label class="lbl">Authorised signatory <span class="faint">(optional — a real, authorised person)</span></label><input class="inp" data-t="sigName" value="' + esc((t.signatory || {}).name || "") + '" maxlength="80"' + dis + "/></div>" +
     '<div><label class="lbl">Signatory role</label><input class="inp" data-t="sigRole" value="' + esc((t.signatory || {}).role || "") + '" maxlength="80"' + dis + "/></div>" +
-    '<div><label class="lbl"><input type="checkbox" data-t="sigSign"' + ((t.signatory || {}).sign ? " checked" : "") + dis + '/> Founder's handwritten signature <span class="faint">(only when the signatory above is the founder — the image is the founder's own signature)</span></label></div>' +
+    '<div><label class="lbl"><input type="checkbox" data-t="sigSign"' + ((t.signatory || {}).sign ? " checked" : "") + dis + '/> Founder’s handwritten signature <span class="faint">(only when the signatory above is the founder — the image is the founder’s own signature)</span></label></div>' +
     '<div class="full"><label class="lbl"><input type="checkbox" data-t="enabled"' + (t.enabled !== false ? " checked" : "") + dis + ' style="accent-color:var(--gold)"/> Available for new certificates</label></div></div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' + (edit ? '<button class="btn btn-gold btn-sm" type="button" data-tsave="' + t.type + '">' + ico("check") + "Save as new version</button>" : "") +
     Object.keys(VC_LANG).map(l => '<button class="btn btn-ghost btn-sm" type="button" data-tprev="' + t.type + '" data-l="' + l + '">' + ico("eye") + "Preview " + l.toUpperCase() + "</button>").join("") + "</div>" +
@@ -2163,10 +2166,10 @@ function pal(o) {
     brand: o.brand, brandRgb: rgbStr(o.brand), brand2: o.brand2, brandDeep: o.brandDeep, brandSoft: o.brandSoft, ink: o.ink, deep: o.bg,
     panel: o.panel, panelDark: o.panelDark, media: o.media,
     dark: { accent: o.brand, accentRgb: rgbStr(o.brand), onAccent: o.onDark || "#ffffff", bg: o.bg, bg2: o.bg2, surface: o.surf, surface2: o.surf2,
-      line: o.line || "rgba(255,255,255,.08)", line2: o.line2 || "rgba(255,255,255,.16)", text: o.text || "#f2f4f8", muted: o.muted || "#9098a8", faint: o.faint || "#5d6574",
+      line: o.line || "rgba(255,255,255,.08)", line2: o.line2 || "rgba(255,255,255,.16)", text: o.text || "#f2f4f8", muted: o.muted || "#9098a8", faint: o.faint || "#7f8797",
       markInner: o.markInnerDark || "#ffffff", inkText: "#ffffff" },
     light: { accent: o.light, accentRgb: rgbStr(o.light), onAccent: o.onLight || "#ffffff", bg: o.lbg || "#f6f7f9", bg2: "#ffffff", surface: "#ffffff", surface2: o.lsurf2 || "#eef0f4",
-      line: "rgba(" + inkRgb + ",.1)", line2: "rgba(" + inkRgb + ",.2)", text: o.ltext || "#10141f", muted: o.lmuted || "#596175", faint: "#8b92a1",
+      line: "rgba(" + inkRgb + ",.1)", line2: "rgba(" + inkRgb + ",.2)", text: o.ltext || "#10141f", muted: o.lmuted || "#596175", faint: "#6a7184",
       markInner: o.ink, inkText: o.ink }
   };
 }
@@ -2567,7 +2570,7 @@ function analyticsHTML(a) {
   h += '<div class="grid g2"><div class="card"><div class="card-h"><h3>Visits by hour</h3><span class="k">Tashkent time</span></div><div class="daychart hours">' +
     Array.from({ length: 24 }, (_, i) => '<div class="dc" title="' + i + ':00 — ' + (hours[i] || 0) + ' visits"><i style="height:' + ((hours[i] || 0) / maxH * 100) + '%"></i><span>' + (i % 3 ? "" : i) + "</span></div>").join("") + "</div></div>" +
     '<div class="card"><div class="card-h"><h3>Pages & campaigns</h3></div>' + barsHTML(Object.assign({}, sumMaps(days, "pages")), { limit: 6 }) +
-    (Object.keys(sumMaps(days, "utm")).length ? '<p class="lbl" style="margin-top:14px">UTM campaigns</p>' + barsHTML(sumMaps(days, "utm"), { limit: 6 }) : '<p class="hint" style="margin-top:10px">Tip: share links like uzleeder.vercel.app/?utm_source=instagram to see campaigns here.</p>') + "</div></div>";
+    (Object.keys(sumMaps(days, "utm")).length ? '<p class="lbl" style="margin-top:14px">UTM campaigns</p>' + barsHTML(sumMaps(days, "utm"), { limit: 6 }) : '<p class="hint" style="margin-top:10px">Tip: share links like uzleeder.uz/?utm_source=instagram to see campaigns here.</p>') + "</div></div>";
   h += '<p class="hint" style="margin-top:14px">Google Analytics (GA4) also runs on the site — open <a href="https://analytics.google.com/" target="_blank" rel="noopener">analytics.google.com</a> for its own reports. Finished days are stored as daily summaries; individual visits are deleted after the day ends.</p>';
   return h;
 }

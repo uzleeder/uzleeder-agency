@@ -12,6 +12,7 @@ const store = require("./_lib/store");
 const su = require("./_lib/startups");
 const seed = require("./_lib/startups-seed.json");
 const certs = require("./_lib/certs");
+const og = require("./_lib/og-handler");
 const { client } = require("./_lib/http");
 
 // best-effort per-instance limit for verification lookups (no visitor data is stored)
@@ -26,6 +27,11 @@ function limited(req) {
 const seedList = () => seed.filter(s => s && !s.archived && s.name).map(s => Object.assign({ slug: s.slug, aliases: s.aliases || [], order: 0 }, su.cleanPublic(s)));
 
 module.exports = async (req, res) => {
+  // link previews live here (not a separate function — Vercel Hobby allows 12 per deployment): card PNG + page meta
+  if (req.query && (req.query.card !== undefined || req.query.page !== undefined)) {
+    if (req.query.card !== undefined) req.query.s = req.query.card;
+    return og(req, res);
+  }
   if (req.method !== "GET") return json(res, 405, { ok: false, error: "Method not allowed" });
   const preview = req.query && req.query.preview === "1";
   try {

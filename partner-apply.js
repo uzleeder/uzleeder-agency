@@ -10,7 +10,7 @@
 
   var STEPS = [["you", "About you"], ["contact", "How we reply"], ["work", "Experience & evidence"], ["give", "Your contribution"], ["review", "Review & submit"]];
   var info = null, open = false, step = 0, maxStep = 0;
-  var d = { applicantType: "individual", name: "", organization: "", authority: "", role: "", location: "", email: "", contactMethod: "email", contactDetail: "", skills: "", previousWork: "", links: [""], areas: [], motivation: "", collabKind: "", collaboration: "", availability: "", additional: "" };
+  var d = { applicantType: "individual", name: "", organization: "", authority: "", role: "", location: "", email: "", phone: "", contactMethod: "email", contactDetail: "", skills: "", previousWork: "", links: [""], areas: [], motivation: "", collabKind: "", collaboration: "", availability: "", additional: "" };
   try { var saved = JSON.parse(sessionStorage.getItem("uz_partner_draft") || "null"); if (saved && typeof saved === "object") Object.assign(d, saved.d || {}), step = maxStep = Math.min(saved.step || 0, 4); } catch (e) {}
   var persist = function () { try { sessionStorage.setItem("uz_partner_draft", JSON.stringify({ d: d, step: step })); } catch (e) {} };
 
@@ -51,8 +51,9 @@
     },
     function () {
       return field("email", "Email address", { req: true, type: "email", auto: "email", ph: "you@example.com", err: "Enter a valid email address.", hint: "Needed for your application record, even if you prefer another channel." }) +
+        field("phone", "Phone number", { req: true, type: "tel", auto: "tel", max: 30, ph: "+998 90 123 45 67", err: "Enter a phone number with at least 7 digits.", hint: "Required for every application — whichever channel you choose below." }) +
         choices("contactMethod", "Where should we reply?", [["email", "Email", "We write to your email", ICON.email], ["telegram", "Telegram", "Message on Telegram", ICON.telegram], ["phone", "Phone", "Call or WhatsApp", ICON.phone]]) +
-        '<div class="pa-contact"' + (d.contactMethod === "email" ? " hidden" : "") + ">" + field("contactDetail", d.contactMethod === "phone" ? "Phone number" : "Telegram username or phone", { req: true, max: 120, ph: d.contactMethod === "phone" ? "+998 90 123 45 67" : "@username" }) + "</div>" +
+        '<div class="pa-contact"' + (d.contactMethod === "telegram" ? "" : " hidden") + ">" + field("contactDetail", "Telegram username", { req: true, max: 120, ph: "@username" }) + "</div>" +
         '<p class="pa-note">We reply through this channel. No email is sent automatically — every update also appears on your private application page.</p>';
     },
     function () {
@@ -78,7 +79,7 @@
       var v = info.notices.version;
       return '<p class="pa-note">Check everything below. Nothing has been sent yet.</p>' +
         grp(0, row("applicantType", "Applying as") + row("name", "Name") + row("organization", "Team / organization") + row("authority", "Authority") + row("role", "Role") + row("location", "Location")) +
-        grp(1, row("email", "Email") + row("contactMethod", "Reply by") + row("contactDetail", "Telegram / phone")) +
+        grp(1, row("email", "Email") + row("phone", "Phone") + row("contactMethod", "Reply by") + row("contactDetail", "Telegram")) +
         grp(2, row("skills", "Skills") + row("previousWork", "Previous work") + row("links", "Links")) +
         grp(3, row("areas", "Areas") + row("motivation", "Motivation") + row("collaboration", "Collaboration") + row("availability", "Availability") + row("additional", "Additional")) +
         '<fieldset class="pa-acks"><legend>Required</legend>' +
@@ -92,12 +93,14 @@
   function linkRow(v, i) { return '<div class="pa-link-row"><label class="pp-vh" for="pa-link-' + i + '">Link ' + (i + 1) + '</label><input id="pa-link-' + i + '" type="url" inputmode="url" data-link="' + i + '" value="' + esc(v) + '" placeholder="https://" maxlength="300"/>' + (i ? '<button type="button" class="pa-x" data-rm="' + i + '" aria-label="Remove link ' + (i + 1) + '">×</button>' : "") + "</div>"; }
 
   /* ---------- validation per step ---------- */
+  /* a phone number is required for every application: 7–15 digits, spaces, dashes, brackets and a leading + allowed */
+  var PHONE = function (v) { var s = String(v || "").trim(), n = s.replace(/\D/g, "").length; return /^\+?[\d\s()-]+$/.test(s) && n >= 7 && n <= 15; };
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, HTTPS = /^https:\/\/[^\s@/]+\.[^\s]+$/;
   function checks() {
     var org = d.applicantType !== "individual";
     return [
       [["name", d.name.length >= 2], ["organization", !org || d.organization.length >= 2], ["authority", !org || d.authority.length >= 3], ["role", d.role.length >= 3]],
-      [["email", EMAIL.test(d.email)], ["contactDetail", d.contactMethod === "email" || d.contactDetail.length >= 3]],
+      [["email", EMAIL.test(d.email)], ["phone", PHONE(d.phone)], ["contactDetail", d.contactMethod !== "telegram" || d.contactDetail.length >= 3]],
       [["skills", d.skills.length >= 3], ["previousWork", d.previousWork.length >= 3], ["links", d.links.filter(Boolean).every(function (u) { return HTTPS.test(u); })]],
       [["areas", d.areas.length > 0], ["motivation", d.motivation.length >= 3], ["collaboration", d.collaboration.length >= 3]],
       []
@@ -175,7 +178,7 @@
     var key = null; try { key = sessionStorage.getItem("uz_partner_pending"); } catch (e) {}
     if (!key) { key = Array.from(crypto.getRandomValues(new Uint8Array(32)), function (b) { return b.toString(16).padStart(2, "0"); }).join(""); try { sessionStorage.setItem("uz_partner_pending", key); } catch (e) {} }
     var payload = { action: "submit", key: key, version: info.notices.version, website: form.elements.website.value,
-      name: d.name, email: d.email, contactMethod: d.contactMethod, contactDetail: d.contactMethod === "email" ? "" : d.contactDetail, location: d.location,
+      name: d.name, email: d.email, phone: d.phone.trim(), contactMethod: d.contactMethod, contactDetail: d.contactMethod === "telegram" ? d.contactDetail : d.contactMethod === "phone" ? d.phone.trim() : "", location: d.location,
       applicantType: d.applicantType, organization: d.applicantType === "individual" ? "" : d.organization, authority: d.applicantType === "individual" ? "" : d.authority,
       role: d.role, links: d.links.filter(Boolean).join("\n"), skills: d.skills, motivation: d.motivation, previousWork: d.previousWork,
       availability: d.availability, collaboration: d.collaboration, additional: d.additional, areas: d.areas };

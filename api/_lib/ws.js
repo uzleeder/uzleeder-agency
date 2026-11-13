@@ -1,6 +1,7 @@
 // Workspace data layer (private, Vercel Blob). Admin content (cms/) stays separate.
 //
 //   ws/<collection>/<id>.json   clients · projects · tasks · files · websites · content · portfolio · startups · certs · certtpl
+//                               mcjournal · mcprojects · mcmilestones · mcsnippets   (Max’s Code — api/_lib/maxcode.js)
 //   ws/activity/<ts>-<r>.json   real events only (project created, file uploaded, Telegram sent/failed …)
 //   ws/config/<name>.json       telegram destinations, youtube settings
 //   ws/bot/<chatId>.json        services-bot conversation state
@@ -11,7 +12,7 @@ const store = require("./store");
 const { getJSON, putJSON, listAll, newest } = store._raw;
 const blob = () => store._raw.blob();
 
-const COLLECTIONS = ["clients", "projects", "tasks", "files", "websites", "content", "portfolio", "startups", "certs", "certtpl"];
+const COLLECTIONS = ["clients", "projects", "tasks", "files", "websites", "content", "portfolio", "startups", "certs", "certtpl", "mcjournal", "mcprojects", "mcmilestones", "mcsnippets", "mcvideos"];
 const ACTIVITY_KEEP = 1000;
 
 const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -40,6 +41,13 @@ async function create(c, fields) {
   const doc = Object.assign({ createdAt: now(), createdBy: "Max" }, fields, { id: newId() });
   return put(c, doc);
 }
+// create-only under a known id: a second writer gets "This blob already exists" instead of a duplicate record
+async function createWithId(c, id, fields) {
+  if (!okId(id)) throw new Error("bad id");
+  const doc = Object.assign({ createdAt: now(), createdBy: "Max" }, fields, { id, updatedAt: now() });
+  await putJSON("ws/" + col(c) + "/" + id + ".json", doc, false);
+  return doc;
+}
 async function remove(c, id) { if (!okId(id)) throw new Error("bad id"); await blob().del("ws/" + col(c) + "/" + id + ".json"); }
 
 /* ---------- activity (real events only) ---------- */
@@ -63,7 +71,7 @@ async function readActivity(limit = 200) {
 }
 
 /* ---------- config ---------- */
-const CONFIG = ["telegram", "youtube"];
+const CONFIG = ["telegram", "youtube", "maxcode", "maxcode-sync"];
 async function getConfig(name) { if (!CONFIG.includes(name)) throw new Error("bad config"); return (await getJSON("ws/config/" + name + ".json").catch(() => null)) || {}; }
 async function setConfig(name, obj) { if (!CONFIG.includes(name)) throw new Error("bad config"); obj.updatedAt = now(); await putJSON("ws/config/" + name + ".json", obj); return obj; }
 
@@ -118,6 +126,6 @@ async function deleteBlob(key) { if (fileKeyOk(key) && key.startsWith("wsf/")) a
 
 module.exports = {
   COLLECTIONS, STAGES, stageOf, projectCode, newId, now, okId,
-  list, get, put, create, remove, activity, readActivity, getConfig, setConfig, saveLead,
+  list, get, put, create, createWithId, remove, activity, readActivity, getConfig, setConfig, saveLead,
   botState, setBotState, fileKeyOk, readFileBytes, fileStream, signedLink, saveFileBytes, deleteBlob
 };

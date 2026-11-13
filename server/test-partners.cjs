@@ -20,7 +20,7 @@ async function call(p,token=''){
 }
 (async()=>{
  const token=await auth.issue(Date.now()+3600000),reviewer=auth.sign({role:'reviewer',v:0,exp:Date.now()+3600000});
- const submit={action:'submit',key:'a'.repeat(64),version:service.notices.version,name:'Test Applicant',email:'test@example.invalid',contactMethod:'email',applicantType:'individual',role:'Developer',skills:'Software delivery',motivation:'Contribute to software projects',previousWork:'A demonstration portfolio',collaboration:'Project collaboration',areas:['Software Development'],truth:true,conditions:true,privacy:true};
+ const submit={action:'submit',key:'a'.repeat(64),version:service.notices.version,name:'Test Applicant',email:'test@example.invalid',phone:'+998 90 123 45 67',contactMethod:'email',applicantType:'individual',role:'Developer',skills:'Software delivery',motivation:'Contribute to software projects',previousWork:'A demonstration portfolio',collaboration:'Project collaboration',areas:['Software Development'],truth:true,conditions:true,privacy:true};
  check('closed until privacy configuration',(await call(submit)).status===503);
  check('anonymous cannot configure',(await call({action:'configure'})).status===403);
  check('reviewer cannot change program settings',(await call({action:'configure',enabled:false,retentionDays:30},reviewer)).status===403);
@@ -28,6 +28,9 @@ async function call(p,token=''){
  check('cannot open with missing legal contact',(await call({action:'configure',enabled:true,reviewed:true,retentionDays:30},token)).status===400);
  check('configure reviewed program',(await call({action:'configure',enabled:true,reviewed:true,organization:'Test fixture only',contact:'privacy@example.invalid',retentionDays:30},token)).ok);
  check('separate acknowledgement required',(await call({...submit,privacy:false})).status===400);
+ check('phone number required for every channel',(await call({...submit,key:'p'.repeat(64),phone:''})).status===400);
+ check('phone number needs at least 7 digits',(await call({...submit,key:'q'.repeat(64),phone:'12-34'})).status===400);
+ check('letters are not a phone number',(await call({...submit,key:'r'.repeat(64),phone:'call me maybe'})).status===400);
  check('notice version mismatch rejected',(await call({...submit,version:'old'})).status===409);
  check('unsafe evidence URL rejected',(await call({...submit,links:'javascript:alert(1)'})).status===400);
  failWrites=true;check('storage failure never reports success',(await call(submit)).status===500);failWrites=false;

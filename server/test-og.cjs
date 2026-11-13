@@ -13,7 +13,7 @@ global.fetch = async url => {
   if (url.endsWith(".png")) { const f = path.join(ROOT, url.replace(/^https?:\/\/[^/]+/, "")); if (fs.existsSync(f)) { const b = fs.readFileSync(f); return { ok: true, status: 200, headers: { get: () => "image/png" }, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) }; } }
   return { ok: false, status: 404, headers: { get: () => "" } };
 };
-const og = require(path.join(ROOT, "api/og.js"));
+const og = require(path.join(ROOT, "api/_lib/og-handler.js"));
 const card = require(path.join(ROOT, "api/_lib/startcard.js"));
 function call(query, method) {
   return new Promise(resolve => {

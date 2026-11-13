@@ -58,11 +58,15 @@ function visible(r) {
 }
 function application(p, areas = AREAS) {
   const a={};
-  for (const k of ['name','email','contactMethod','contactDetail','location','applicantType','organization','authority','role','links','skills','motivation','previousWork','availability','collaboration','additional']) a[k]=text(p[k],['name','email','role','organization'].includes(k)?200:4000);
+  for (const k of ['name','email','phone','contactMethod','contactDetail','location','applicantType','organization','authority','role','links','skills','motivation','previousWork','availability','collaboration','additional']) a[k]=text(p[k],k==='phone'?30:['name','email','role','organization'].includes(k)?200:4000);
   a.email=a.email.toLowerCase();
   need(a.name.length>=2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email),'Name and valid email are required.');
   need(['individual','team','organization'].includes(a.applicantType),'Select applicant type.');
+  // a phone number is required for every application, whichever reply channel is chosen
+  const digits=a.phone.replace(/\D/g,'').length;
+  need(/^\+?[\d\s()-]+$/.test(a.phone) && digits>=7 && digits<=15,'A phone number is required (at least 7 digits).');
   need(['email','telegram','phone'].includes(a.contactMethod),'Select contact method.');
+  if(a.contactMethod==='phone' && !a.contactDetail) a.contactDetail=a.phone;
   need(a.contactMethod==='email' || a.contactDetail.length>=3,'Provide the selected contact detail.');
   need(a.applicantType==='individual' || (a.organization && a.authority),'Organization/team name and representative authority are required.');
   for (const k of ['role','skills','motivation','previousWork','collaboration']) need(a[k].length>=3,'Complete '+k+'.');

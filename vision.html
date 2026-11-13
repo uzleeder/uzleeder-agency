@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Our Vision — The Superintelligence Era · UzLeeder</title>
+<meta name="description" content="UzLeeder’s long-term vision: Beyond AI, toward Superintelligence. What we build today (AI), what is still research (AGI, ASI), and how we develop responsibly — clearly separated."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://uzleeder.uz/vision"/>
+<meta name="theme-color" content="#07090d"/>
+<link rel="icon" type="image/svg+xml" href="/icon.svg"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="UzLeeder"/>
+<meta property="og:title" content="Our Vision — The Superintelligence Era · UzLeeder"/>
+<meta property="og:description" content="UzLeeder’s long-term vision: Beyond AI, toward Superintelligence. What we build today (AI), what is still research (AGI, ASI), and how we develop responsibly — clearly separated."/>
+<meta property="og:url" content="https://uzleeder.uz/vision"/>
+<meta property="og:image" content="https://uzleeder.uz/og-image.png"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css?v=9.7"/>
+<script>
+  (function () {
+    var d = document.documentElement, t, ds;
+    try {
+      t = localStorage.getItem("uzleeder_theme");
+      // same site design as the homepage (palette chosen in the Control Center, cached by script.js)
+      ds = JSON.parse(localStorage.getItem("uzleeder_design") || "null");
+      if (ds && ds.css) { var st = document.createElement("style"); st.id = "cmsDesign"; st.textContent = ds.css; document.head.appendChild(st); }
+      if (ds && ds.fontHref) { var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = ds.fontHref; document.head.appendChild(fl); }
+    } catch (e) {}
+    if (t !== "light" && t !== "dark") t = ds && (ds.mode === "light" || ds.mode === "dark") ? ds.mode : window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    d.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* /vision — uses the site tokens from style.css; everything page-specific lives here */
+  .a-top{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px var(--gutter);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .a-top .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.05rem}
+  .a-top .logo svg{width:28px;height:26px}
+  .a-top .logo small{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.2em;color:var(--accent);padding:3px 7px;border:1px solid rgba(var(--accent-rgb),.4);border-radius:6px}
+  .a-tools{display:flex;align-items:center;gap:8px}
+  .a-tools select,.a-tools button{height:36px;border:1px solid var(--line-2);border-radius:9px;background:var(--surface);color:var(--text);font:inherit;font-size:.85rem;padding:0 10px}
+  .a-tools button{display:inline-grid;place-items:center;width:36px;padding:0}
+  .a-back{font-size:.88rem;font-weight:600;color:var(--muted)}
+  .a-nav{display:flex;gap:4px;margin-inline:auto}
+  .a-nav a{padding:8px 11px;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap}
+  .a-nav a:hover{color:var(--text);background:var(--surface-2)}
+  .a-nav a[aria-current]{color:var(--text);background:rgba(var(--accent-rgb),.1)}
+  @media (max-width:1080px){ .a-nav{display:none} }
+  .a-back:hover{color:var(--text)}
+  .a-hero{padding:clamp(56px,10vw,120px) 0 clamp(40px,6vw,64px)}
+  .a-era{font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.32em;color:var(--accent);margin-bottom:18px}
+  .a-hero h1{font-size:clamp(2.4rem,6vw,4.8rem);letter-spacing:-.035em;margin-bottom:22px;max-width:16ch}
+  .a-hero h1 em{font-style:normal;color:var(--accent)}
+  .a-lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:62ch}
+  .a-legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px}
+  .a-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .a-toc a{font-size:.84rem;font-weight:600;padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--muted)}
+  .a-toc a:hover{color:var(--text);border-color:var(--text)}
+  .a-sec{padding:clamp(48px,7vw,88px) 0;border-top:1px solid var(--line)}
+  .a-sec h2{font-size:clamp(1.7rem,3.6vw,2.6rem);letter-spacing:-.025em;margin:14px 0 14px;scroll-margin-top:90px}
+  .a-sec>.container>p{color:var(--muted);max-width:66ch}
+  .st{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .st::before{content:'';width:8px;height:8px;border-radius:2px;border:1.5px solid currentColor}
+  .st-now{color:var(--color-success)} .st-now::before{background:currentColor}
+  .st-v{color:var(--accent)}
+  .st-f{color:var(--muted)} .st-f::before{border-style:dashed}
+  [dir="rtl"] .a-hero .a-era{text-align:right}
+  .a-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+  .a-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .a-card h3{font-size:1.1rem;margin-bottom:8px}
+  .a-card p{color:var(--muted);font-size:.94rem}
+  .a-card a{color:var(--accent);font-weight:600;font-size:.9rem;display:inline-block;margin-top:10px}
+  .a-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;font-family:var(--mono);font-size:.8rem}
+  .a-flow span{padding:9px 13px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface)}
+  .a-flow span.hl{border-color:rgba(var(--accent-rgb),.55);color:var(--text);background:rgba(var(--accent-rgb),.08)}
+  .a-flow i{font-style:normal;color:var(--faint)}
+  [dir="rtl"] .a-flow i{transform:scaleX(-1)}
+  .a-list{display:grid;gap:10px;margin-top:22px;max-width:70ch}
+  .a-list li{position:relative;padding-inline-start:22px;color:var(--text)}
+  .a-list li::before{content:'';position:absolute;inset-inline-start:0;top:.7em;width:10px;height:2px;background:currentColor;opacity:.5}
+  .a-list.no li::before{background:var(--accent);opacity:1}
+  .a-empty{margin-top:22px;padding:22px;border:1px dashed var(--line-2);border-radius:var(--radius);color:var(--muted)}
+  .a-cta{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--line);text-align:center}
+  .a-cta h2{font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em;margin:12px 0 26px}
+  .a-cta .row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+  .a-foot{padding:26px var(--gutter);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:var(--faint)}
+  .a-grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .a-card .st{margin-bottom:10px}
+  .a-card.is-now{border-color:rgba(var(--accent-rgb),.45)}
+  .a-note{margin-top:22px;padding:16px 20px;border-left:3px solid var(--accent);background:rgba(var(--accent-rgb),.06);border-radius:0 12px 12px 0;color:var(--text)!important;max-width:72ch}
+  .a-more{color:var(--accent);font-weight:700;display:inline-block;margin-top:18px}
+  .a-steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px;max-width:74ch}
+  .a-steps li{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:baseline;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .row-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .a-era{text-transform:none}
+  @media (max-width:560px){ .a-back{display:none} .a-steps li{grid-template-columns:1fr} }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Our Vision — The Superintelligence Era","url":"https://uzleeder.uz/vision","description":"UzLeeder’s long-term vision: Beyond AI, toward Superintelligence. What we build today (AI), what is still research (AGI, ASI), and how we develop responsibly — clearly separated.","publisher":{"@type":"Organization","name":"UzLeeder","url":"https://uzleeder.uz"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"UzLeeder","item":"https://uzleeder.uz/"},{"@type":"ListItem","position":2,"name":"Vision","item":"https://uzleeder.uz/vision"}]}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="brand-mark" viewBox="0 0 48 44"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main" data-t="skip">Skip to content</a>
+
+<header class="a-top">
+  <a href="/" class="logo" aria-label="UzLeeder — home"><svg aria-hidden="true"><use href="#brand-mark"/></svg><span>UzLeeder</span><small>SI</small></a>
+  <nav class="a-nav" aria-label="Primary">
+    <a href="/#services" data-t="n_svc">Services</a><a href="/#work" data-t="n_work">Work</a><a href="/startups" data-t="n_su">Startups</a>
+    <a href="/maxcode">Max’s Code</a><a href="/vision" aria-current="page" data-t="n_vis">Vision</a><a href="/partners" data-t="n_par">Partners</a><a href="/#contact" data-t="n_con">Contact</a>
+  </nav>
+  <div class="a-tools">
+    <a href="/" class="a-back" data-t="back">← Main site</a>
+    <label class="sr-only" for="lang" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</label>
+    <select id="lang" aria-label="Language">
+      <option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option><option value="fa">FA</option><option value="ar">AR</option>
+    </select>
+    <button type="button" id="theme" aria-label="Toggle dark and light theme"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="a-hero">
+    <div class="container">
+      <p class="a-era" data-t="era">UZLEEDER / THE SUPERINTELLIGENCE ERA</p>
+      <h1 data-t="h1">Beyond AI. <em>Toward Superintelligence.</em></h1>
+      <p class="a-lead" data-t="lead">Superintelligence is UzLeeder’s long-term vision — not a product, and not a claim. This page keeps three things apart: what we build today, what researchers are still working out, and where we hope to contribute.</p>
+      <div class="a-legend">
+        <span class="st st-now" data-t="lg_now">Built today</span>
+        <span class="st st-v" data-t="lg_v">Vision</span>
+        <span class="st st-f" data-t="lg_f">Research &amp; open questions</span>
+      </div>
+      <nav class="a-toc" aria-label="On this page">
+        <a href="#present" data-t="t1">The Present</a><a href="#evolution" data-t="t2">The Evolution</a><a href="#opportunity" data-t="t3">The Opportunity</a>
+        <a href="#responsible" data-t="t4">Responsible Development</a><a href="#direction" data-t="t5">Our Direction</a><a href="#learning" data-t="t6">The Learning Journey</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="a-sec" aria-labelledby="present">
+    <div class="container">
+      <span class="st st-now" data-t="lg_now">Built today</span>
+      <h2 id="present" data-t="pr_h">1 · The Present</h2>
+      <p data-t="pr_p">AI today is powerful but narrow: models that write, summarise, search, classify and follow instructions — impressive, and still often wrong. This is what UzLeeder actually builds with it:</p>
+      <div class="a-grid">
+        <article class="a-card"><h3 data-t="c1_t">Digital products</h3><p data-t="c1_d">Websites, portals and business platforms — multilingual, fast and mobile-first.</p></article>
+        <article class="a-card"><h3 data-t="c2_t">Business systems</h3><p data-t="c2_d">Secure logins, roles, records, dashboards and admin panels on your own data.</p></article>
+        <article class="a-card"><h3 data-t="c3_t">Automation</h3><p data-t="c3_d">Telegram bots, request pipelines and workflows that remove repetitive work.</p></article>
+        <article class="a-card"><h3 data-t="c4_t">AI integrations &amp; RAG</h3><p data-t="c4_d">Prompt design, knowledge-grounded answers (RAG) and AI workflow steps — with a person checking what matters.</p></article>
+      </div>
+      <ul class="a-list no">
+        <li data-t="pr_l1">None of this is general intelligence, and none of it makes important decisions on its own.</li>
+        <li data-t="pr_l2">We build with AI-assisted tools such as Claude Code and Cursor; architecture, review, security and testing stay human-owned.</li>
+      </ul>
+      <p><a class="a-more" href="/#work" data-t="pr_link">See the real projects →</a></p>
+    </div>
+  </section>
+
+  <section class="a-sec" aria-labelledby="evolution">
+    <div class="container">
+      <span class="st st-f" data-t="lg_f">Research &amp; open questions</span>
+      <h2 id="evolution" data-t="ev_h">2 · The Evolution: AI, AGI and ASI</h2>
+      <p data-t="ev_p">Three terms, used carefully. The further down this list, the more uncertain it is.</p>
+      <div class="a-grid a-grid-3">
+        <article class="a-card is-now"><span class="st st-now" data-t="ev1_k">Exists today</span><h3 data-t="ev1_t">AI — Artificial Intelligence</h3><p data-t="ev1_d">Systems that exist today and perform specific tasks. This is the only category UzLeeder builds and sells.</p></article>
+        <article class="a-card"><span class="st st-f" data-t="ev2_k">Hypothetical</span><h3 data-t="ev2_t">AGI — Artificial General Intelligence</h3><p data-t="ev2_d">A system that could learn and perform most intellectual tasks a person can. Researchers disagree on how to define it, how to measure it, and when — or whether — it will arrive.</p></article>
+        <article class="a-card"><span class="st st-f" data-t="ev3_k">Hypothetical</span><h3 data-t="ev3_t">ASI — Artificial Superintelligence</h3><p data-t="ev3_d">A further step: intelligence that would surpass the best human ability across a broad range of domains. Today it belongs to theory, forecasting and safety research.</p></article>
+      </div>
+      <p class="a-note" data-t="ev_note">We use <b>SI — Superintelligence</b> as the name of our long-term vision. It names a direction we want to learn toward, not a capability we have. UzLeeder has not built AGI or ASI and does not operate a superintelligent system.</p>
+    </div>
+  </section>
+
+  <section class="a-sec" aria-labelledby="opportunity">
+    <div class="container">
+      <span class="st st-v" data-t="lg_v">Vision</span>
+      <h2 id="opportunity" data-t="op_h">3 · The Opportunity</h2>
+      <p data-t="op_p">If increasingly capable AI is developed reliably and safely, it could help with problems that are hard today:</p>
+      <ul class="a-list">
+        <li data-t="op_1">Education that adapts to every learner, in every language — including Uzbek.</li>
+        <li data-t="op_2">Faster science and engineering: research assistance, simulation and verification.</li>
+        <li data-t="op_3">Public services and businesses that work with less paperwork and fewer errors.</li>
+        <li data-t="op_4">Better tools for small teams and regions that have had less access to technology.</li>
+      </ul>
+      <p class="a-note" data-t="op_note">These are possibilities discussed in research and policy — not promises, and not things we have built.</p>
+    </div>
+  </section>
+
+  <section class="a-sec" aria-labelledby="responsible">
+    <div class="container">
+      <span class="st st-now" data-t="lg_now">Built today</span>
+      <h2 id="responsible" data-t="rd_h">4 · Responsible Development</h2>
+      <p data-t="rd_p">The more capable a system becomes, the more these matter. They already guide how we build today:</p>
+      <div class="a-grid">
+        <article class="a-card"><h3 data-t="rd1_t">Reliability</h3><p data-t="rd1_d">Test before release. A publication or deployment is reported only after the external service confirms it.</p></article>
+        <article class="a-card"><h3 data-t="rd2_t">Evaluation</h3><p data-t="rd2_d">Measure what a system gets wrong, not only what it gets right — and keep critical answers checked by a person.</p></article>
+        <article class="a-card"><h3 data-t="rd3_t">Security</h3><p data-t="rd3_d">Credentials stay on the server. Every admin action is authenticated and checked server-side.</p></article>
+        <article class="a-card"><h3 data-t="rd4_t">Human oversight</h3><p data-t="rd4_d">AI drafts; people decide. Nothing important is published or changed without explicit approval.</p></article>
+        <article class="a-card"><h3 data-t="rd5_t">Honesty</h3><p data-t="rd5_d">No invented metrics, testimonials, awards or capabilities. Future goals are labelled as future goals.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-sec" aria-labelledby="direction">
+    <div class="container">
+      <span class="st st-v" data-t="lg_v">Vision</span>
+      <h2 id="direction" data-t="dir_h">5 · UzLeeder’s Direction</h2>
+      <p data-t="dir_p">Our aspiration, stated plainly: keep building useful AI systems today, keep learning in public, and grow the engineering and research literacy to take part — responsibly — in what comes next. We don’t promise breakthroughs or dates.</p>
+      <ol class="a-steps">
+        <li><span class="st st-now" data-t="dir1_k">Now</span><p data-t="dir1">AI integrations, automation and software for real clients and our own ventures.</p></li>
+        <li><span class="st st-v" data-t="dir2_k">Next</span><p data-t="dir2">Deeper AI engineering: agents, evaluation, observability, reliability and security.</p></li>
+        <li><span class="st st-f" data-t="dir3_k">Long term</span><p data-t="dir3">Research literacy in AGI, alignment and superintelligence theory — and contributing where we can, through education, open work and responsible products.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="a-sec" aria-labelledby="learning">
+    <div class="container">
+      <span class="st st-now" data-t="lg_now">Built today</span>
+      <h2 id="learning" data-t="lj_h">6 · The Learning Journey</h2>
+      <p data-t="lj_p">Every future begins with learning. The founder’s public coding journal — lessons, videos, code and projects, from Python fundamentals to AI engineering — lives at Max’s Code. Not every lesson is research; most are honest steps on the road.</p>
+      <div class="row-btns">
+        <a href="/maxcode" class="btn btn-primary"><span data-t="btn_mc">Explore Max’s Code</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="/maxcode/roadmap" class="btn btn-ghost" data-t="btn_road">View the Learning Roadmap</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-cta">
+    <div class="container">
+      <p class="a-era" lang="en" dir="ltr">SALAAM NEW ERA.</p>
+      <h2 data-t="cta_h">Build what comes next.</h2>
+      <div class="row">
+        <a href="/#contact" class="btn btn-primary"><span data-t="btn_start">Start a project</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="/#work" class="btn btn-ghost" data-t="btn_view">View projects</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="a-foot"><span>© UzLeeder · Tashkent</span><span data-t="foot">Engineering Intelligence. Building Tomorrow.</span></footer>
+
+<script>
+(function () {
+  // Draft translations (UZ/RU/FA/AR) — native review pending, same as the main site. Every language has every key.
+  var T = {
+    uz: {
+      n_svc: "Xizmatlar", n_work: "Ishlar", n_su: "Startaplar", n_vis: "Vizyon", n_par: "Hamkorlar", n_con: "Aloqa", skip: "Kontentga o‘tish", back: "← Asosiy sayt", era: "UZLEEDER / SUPERINTELLEKT DAVRI",
+      h1: "AI’dan tashqari. <em>Superintellekt sari.</em>",
+      lead: "Superintellekt — UzLeeder’ning uzoq muddatli vizyoni: mahsulot ham, da’vo ham emas. Bu sahifa uch narsani ajratib ko‘rsatadi: bugun nima quramiz, tadqiqotchilar hali nimani aniqlamoqda va qayerda hissa qo‘shishni xohlaymiz.",
+      lg_now: "Bugun amalda", lg_v: "Vizyon", lg_f: "Tadqiqot va ochiq savollar",
+      t1: "Hozirgi holat", t2: "Evolyutsiya", t3: "Imkoniyat", t4: "Mas’uliyatli rivojlanish", t5: "Yo‘nalishimiz", t6: "O‘rganish yo‘li",
+      pr_h: "1 · Hozirgi holat", pr_p: "Bugungi AI kuchli, lekin tor: yozadigan, xulosa chiqaradigan, qidiradigan, saralaydigan va ko‘rsatmaga amal qiladigan modellar — ta’sirli, ammo hali ko‘p xato qiladi. UzLeeder u bilan aynan nimani quradi:",
+      c1_t: "Raqamli mahsulotlar", c1_d: "Saytlar, portallar va biznes platformalar — ko‘p tilli, tez va mobilga mos.",
+      c2_t: "Biznes tizimlar", c2_d: "Xavfsiz kirish, rollar, yozuvlar, dashboardlar va admin panellar — o‘z ma’lumotlaringizda.",
+      c3_t: "Avtomatlashtirish", c3_d: "Telegram botlar, so‘rov oqimlari va takroriy ishni olib tashlaydigan jarayonlar.",
+      c4_t: "AI integratsiyalari va RAG", c4_d: "Prompt dizayni, bilimga asoslangan javoblar (RAG) va AI qadamlari — muhim joyda inson tekshiradi.",
+      pr_l1: "Bularning hech biri umumiy intellekt emas va hech biri muhim qarorni o‘zi qabul qilmaydi.", pr_l2: "Biz Claude Code va Cursor kabi AI vositalari bilan quramiz; arxitektura, tekshiruv, xavfsizlik va testlar odamlarda qoladi.",
+      pr_link: "Real loyihalarni ko‘rish →",
+      ev_h: "2 · Evolyutsiya: AI, AGI va ASI", ev_p: "Uchta atama, ehtiyotkorlik bilan. Ro‘yxatda qanchalik pastda bo‘lsa, shunchalik noaniq.",
+      ev1_k: "Bugun mavjud", ev1_t: "AI — sun’iy intellekt", ev1_d: "Bugun mavjud va aniq vazifalarni bajaradigan tizimlar. UzLeeder faqat shu toifani quradi va sotadi.",
+      ev2_k: "Faraziy", ev2_t: "AGI — sun’iy umumiy intellekt", ev2_d: "Inson bajara oladigan ko‘pchilik intellektual vazifalarni o‘rganib bajara oladigan tizim. Tadqiqotchilar uni qanday ta’riflash, o‘lchash va qachon — yoki umuman — paydo bo‘lishi haqida bir fikrda emas.",
+      ev3_k: "Faraziy", ev3_t: "ASI — sun’iy superintellekt", ev3_d: "Undan keyingi qadam: ko‘plab sohalarda eng yaxshi inson qobiliyatidan oshib ketadigan intellekt. Bugun bu nazariya, prognoz va xavfsizlik tadqiqotlari mavzusi.",
+      ev_note: "Biz <b>SI — Superintellekt</b> atamasini uzoq muddatli vizyonimiz nomi sifatida ishlatamiz. U biz o‘rganib intiladigan yo‘nalishni bildiradi, bizda bor qobiliyatni emas. UzLeeder AGI yoki ASI yaratmagan va superintellektual tizim ishlatmaydi.",
+      op_h: "3 · Imkoniyat", op_p: "Agar tobora qobiliyatli AI ishonchli va xavfsiz rivojlantirilsa, bugun qiyin bo‘lgan muammolarda yordam berishi mumkin:",
+      op_1: "Har bir o‘quvchiga, har bir tilda — jumladan o‘zbek tilida — moslashadigan ta’lim.", op_2: "Tezroq fan va muhandislik: tadqiqotga yordam, modellashtirish va tekshirish.", op_3: "Kamroq qog‘ozbozlik va kamroq xato bilan ishlaydigan davlat xizmatlari va bizneslar.", op_4: "Texnologiyadan kamroq foydalangan kichik jamoalar va hududlar uchun yaxshiroq vositalar.",
+      op_note: "Bular tadqiqot va siyosatda muhokama qilinadigan imkoniyatlar — va’da emas va biz qurgan narsalar emas.",
+      rd_h: "4 · Mas’uliyatli rivojlanish", rd_p: "Tizim qanchalik qobiliyatli bo‘lsa, bular shunchalik muhim. Ular bugun ham ishimizni boshqaradi:",
+      rd1_t: "Ishonchlilik", rd1_d: "Chiqarishdan oldin sinov. E’lon yoki deploy faqat tashqi xizmat tasdiqlagandan keyin ko‘rsatiladi.",
+      rd2_t: "Baholash", rd2_d: "Tizim nimani to‘g‘ri emas, nimani xato qilishini o‘lchash — muhim javoblarni inson tekshiradi.",
+      rd3_t: "Xavfsizlik", rd3_d: "Kalitlar serverda qoladi. Admin’dagi har bir amal serverda autentifikatsiya va tekshiruvdan o‘tadi.",
+      rd4_t: "Inson nazorati", rd4_d: "AI qoralama qiladi, odamlar qaror qiladi. Muhim narsa aniq tasdiqsiz chop etilmaydi va o‘zgartirilmaydi.",
+      rd5_t: "Halollik", rd5_d: "To‘qilgan ko‘rsatkichlar, sharhlar, mukofotlar yoki qobiliyatlar yo‘q. Kelajak maqsadlari kelajak maqsadi deb belgilanadi.",
+      dir_h: "5 · UzLeeder yo‘nalishi", dir_p: "Intilishimiz ochiq aytilgan: bugun foydali AI tizimlarni qurishda davom etish, ochiq o‘rganish va keyingi bosqichda — mas’uliyat bilan — ishtirok etish uchun muhandislik va tadqiqot savodxonligini oshirish. Kashfiyot yoki sana va’da qilmaymiz.",
+      dir1_k: "Hozir", dir1: "Real mijozlar va o‘z loyihalarimiz uchun AI integratsiyalari, avtomatlashtirish va dasturiy ta’minot.",
+      dir2_k: "Keyingi", dir2: "Chuqurroq AI muhandisligi: agentlar, baholash, kuzatuvchanlik, ishonchlilik va xavfsizlik.",
+      dir3_k: "Uzoq muddat", dir3: "AGI, alignment va superintellekt nazariyasi bo‘yicha tadqiqot savodxonligi — va ta’lim, ochiq ish va mas’uliyatli mahsulotlar orqali imkon qadar hissa qo‘shish.",
+      lj_h: "6 · O‘rganish yo‘li", lj_p: "Har bir kelajak o‘rganishdan boshlanadi. Asoschining ochiq dasturlash jurnali — Python asoslaridan AI muhandisligigacha darslar, videolar, kod va loyihalar — Max’s Code’da. Har bir dars tadqiqot emas; ko‘pi yo‘ldagi halol qadamlar.",
+      btn_mc: "Max’s Code’ni ko‘rish", btn_road: "O‘rganish yo‘l xaritasi",
+      cta_h: "Keyingi bosqichni birga quraylik.", btn_start: "Loyihani boshlash", btn_view: "Loyihalarni ko‘rish", foot: "Intellektni loyihalaymiz. Ertangi kunni quramiz."
+    },
+    ru: {
+      n_svc: "Услуги", n_work: "Работы", n_su: "Стартапы", n_vis: "Видение", n_par: "Партнёры", n_con: "Контакты", skip: "Перейти к содержанию", back: "← Основной сайт", era: "UZLEEDER / ЭРА СУПЕРИНТЕЛЛЕКТА",
+      h1: "За пределами AI. <em>К суперинтеллекту.</em>",
+      lead: "Суперинтеллект — долгосрочное видение UzLeeder: не продукт и не заявление. Эта страница разделяет три вещи: что мы создаём сегодня, что исследователи ещё выясняют и где мы надеемся внести вклад.",
+      lg_now: "Сделано сегодня", lg_v: "Видение", lg_f: "Исследования и открытые вопросы",
+      t1: "Настоящее", t2: "Эволюция", t3: "Возможности", t4: "Ответственная разработка", t5: "Наше направление", t6: "Путь обучения",
+      pr_h: "1 · Настоящее", pr_p: "Сегодняшний AI мощный, но узкий: модели пишут, обобщают, ищут, классифицируют и следуют инструкциям — впечатляюще, но всё ещё часто ошибаются. Вот что UzLeeder реально с ним создаёт:",
+      c1_t: "Цифровые продукты", c1_d: "Сайты, порталы и бизнес-платформы — многоязычные, быстрые и удобные на телефоне.",
+      c2_t: "Бизнес-системы", c2_d: "Безопасный вход, роли, записи, дашборды и админ-панели на ваших данных.",
+      c3_t: "Автоматизация", c3_d: "Telegram-боты, потоки заявок и процессы, убирающие рутинную работу.",
+      c4_t: "AI-интеграции и RAG", c4_d: "Дизайн промптов, ответы на основе знаний (RAG) и AI-шаги в процессах — с проверкой человеком там, где это важно.",
+      pr_l1: "Ничто из этого не является общим интеллектом и не принимает важных решений самостоятельно.", pr_l2: "Мы работаем с AI-инструментами вроде Claude Code и Cursor; архитектура, ревью, безопасность и тесты остаются за людьми.",
+      pr_link: "Смотреть реальные проекты →",
+      ev_h: "2 · Эволюция: AI, AGI и ASI", ev_p: "Три термина — аккуратно. Чем ниже в списке, тем больше неопределённости.",
+      ev1_k: "Существует сегодня", ev1_t: "AI — искусственный интеллект", ev1_d: "Системы, которые существуют сегодня и решают конкретные задачи. Только эту категорию UzLeeder создаёт и продаёт.",
+      ev2_k: "Гипотетически", ev2_t: "AGI — общий искусственный интеллект", ev2_d: "Система, способная научиться и выполнять большинство интеллектуальных задач, доступных человеку. Исследователи расходятся в том, как его определить, измерить и когда — и появится ли он вообще.",
+      ev3_k: "Гипотетически", ev3_t: "ASI — искусственный суперинтеллект", ev3_d: "Следующий шаг: интеллект, превосходящий лучшие человеческие способности во многих областях. Сегодня это предмет теории, прогнозов и исследований безопасности.",
+      ev_note: "Мы используем <b>SI — суперинтеллект</b> как название нашего долгосрочного видения. Это направление, к которому мы хотим двигаться через обучение, а не возможность, которая у нас есть. UzLeeder не создавал AGI или ASI и не управляет суперинтеллектуальной системой.",
+      op_h: "3 · Возможности", op_p: "Если всё более способный AI будет развиваться надёжно и безопасно, он сможет помочь с задачами, которые сегодня трудны:",
+      op_1: "Образование, которое подстраивается под каждого ученика на любом языке — включая узбекский.", op_2: "Более быстрая наука и инженерия: помощь в исследованиях, моделирование и проверка.", op_3: "Госуслуги и бизнес с меньшим количеством бумаг и ошибок.", op_4: "Лучшие инструменты для небольших команд и регионов с меньшим доступом к технологиям.",
+      op_note: "Это возможности, которые обсуждаются в исследованиях и политике, — не обещания и не то, что мы построили.",
+      rd_h: "4 · Ответственная разработка", rd_p: "Чем способнее система, тем важнее эти принципы. Они уже определяют, как мы работаем сегодня:",
+      rd1_t: "Надёжность", rd1_d: "Тестируем до релиза. Публикация или деплой отображаются только после подтверждения внешним сервисом.",
+      rd2_t: "Оценка", rd2_d: "Измеряем, где система ошибается, а не только где она права — критичные ответы проверяет человек.",
+      rd3_t: "Безопасность", rd3_d: "Ключи остаются на сервере. Каждое действие в админке проходит аутентификацию и проверку на сервере.",
+      rd4_t: "Контроль человека", rd4_d: "AI готовит черновик, решают люди. Ничего важного не публикуется и не меняется без явного одобрения.",
+      rd5_t: "Честность", rd5_d: "Никаких выдуманных метрик, отзывов, наград или возможностей. Цели на будущее обозначены как цели на будущее.",
+      dir_h: "5 · Направление UzLeeder", dir_p: "Наше стремление, без прикрас: продолжать создавать полезные AI-системы сегодня, учиться открыто и наращивать инженерную и исследовательскую грамотность, чтобы ответственно участвовать в том, что будет дальше. Мы не обещаем прорывов и сроков.",
+      dir1_k: "Сейчас", dir1: "AI-интеграции, автоматизация и ПО для реальных клиентов и собственных проектов.",
+      dir2_k: "Далее", dir2: "Более глубокая AI-инженерия: агенты, оценка, наблюдаемость, надёжность и безопасность.",
+      dir3_k: "В долгосрочной перспективе", dir3: "Исследовательская грамотность в AGI, alignment и теории суперинтеллекта — и вклад там, где мы можем: через обучение, открытую работу и ответственные продукты.",
+      lj_h: "6 · Путь обучения", lj_p: "Любое будущее начинается с обучения. Открытый журнал основателя — уроки, видео, код и проекты, от основ Python до AI-инженерии — на Max’s Code. Не каждый урок — исследование; большинство — честные шаги на этом пути.",
+      btn_mc: "Открыть Max’s Code", btn_road: "План обучения",
+      cta_h: "Создадим то, что будет дальше.", btn_start: "Начать проект", btn_view: "Смотреть проекты", foot: "Проектируем интеллект. Строим будущее."
+    },
+    fa: {
+      n_svc: "خدمات", n_work: "نمونه‌کارها", n_su: "استارتاپ‌ها", n_vis: "چشم‌انداز", n_par: "شرکا", n_con: "تماس", skip: "رفتن به محتوا", back: "← سایت اصلی", era: "UZLEEDER / عصر ابرهوش",
+      h1: "فراتر از AI. <em>به سوی ابرهوش.</em>",
+      lead: "ابرهوش چشم‌انداز بلندمدت UzLeeder است — نه یک محصول و نه یک ادعا. این صفحه سه چیز را از هم جدا می‌کند: آنچه امروز می‌سازیم، آنچه پژوهشگران هنوز در حال روشن‌کردن آن هستند، و جایی که امیدواریم در آن سهمی داشته باشیم.",
+      lg_now: "ساخته‌شده امروز", lg_v: "چشم‌انداز", lg_f: "پژوهش و پرسش‌های باز",
+      t1: "اکنون", t2: "تکامل", t3: "فرصت", t4: "توسعهٔ مسئولانه", t5: "مسیر ما", t6: "مسیر یادگیری",
+      pr_h: "۱ · اکنون", pr_p: "AI امروز قدرتمند اما محدود است: مدل‌هایی که می‌نویسند، خلاصه می‌کنند، جست‌وجو و دسته‌بندی می‌کنند و از دستورها پیروی می‌کنند — چشمگیر، اما هنوز اغلب در اشتباه. UzLeeder با آن واقعاً این‌ها را می‌سازد:",
+      c1_t: "محصولات دیجیتال", c1_d: "وب‌سایت‌ها، پورتال‌ها و پلتفرم‌های کسب‌وکار — چندزبانه، سریع و مناسب موبایل.",
+      c2_t: "سیستم‌های کسب‌وکار", c2_d: "ورود امن، نقش‌ها، سوابق، داشبوردها و پنل‌های مدیریت روی داده‌های خودتان.",
+      c3_t: "اتوماسیون", c3_d: "ربات‌های تلگرام، جریان درخواست‌ها و فرایندهایی که کار تکراری را حذف می‌کنند.",
+      c4_t: "یکپارچه‌سازی AI و RAG", c4_d: "طراحی پرامپت، پاسخ‌های مبتنی بر دانش (RAG) و گام‌های AI — با بررسی انسان در جای مهم.",
+      pr_l1: "هیچ‌یک از این‌ها هوش عمومی نیست و هیچ‌کدام به‌تنهایی تصمیم مهمی نمی‌گیرد.", pr_l2: "ما با ابزارهای AI مانند Claude Code و Cursor می‌سازیم؛ معماری، بازبینی، امنیت و آزمون در دست انسان می‌ماند.",
+      pr_link: "دیدن پروژه‌های واقعی ←",
+      ev_h: "۲ · تکامل: AI، AGI و ASI", ev_p: "سه اصطلاح، با دقت. هرچه پایین‌تر در فهرست، نامطمئن‌تر.",
+      ev1_k: "امروز وجود دارد", ev1_t: "AI — هوش مصنوعی", ev1_d: "سیستم‌هایی که امروز وجود دارند و وظایف مشخصی انجام می‌دهند. UzLeeder فقط همین دسته را می‌سازد و می‌فروشد.",
+      ev2_k: "فرضی", ev2_t: "AGI — هوش مصنوعی عمومی", ev2_d: "سیستمی که بتواند بیشتر کارهای فکری انسان را بیاموزد و انجام دهد. پژوهشگران دربارهٔ تعریف، سنجش و زمان — یا اصلاً امکان — پیدایش آن هم‌نظر نیستند.",
+      ev3_k: "فرضی", ev3_t: "ASI — ابرهوش مصنوعی", ev3_d: "گام بعدی: هوشی که در طیف گسترده‌ای از حوزه‌ها از بهترین توان انسانی فراتر رود. امروز موضوع نظریه، پیش‌بینی و پژوهش ایمنی است.",
+      ev_note: "ما <b>SI — ابرهوش</b> را نام چشم‌انداز بلندمدت خود قرار داده‌ایم. این نام جهتی است که می‌خواهیم با یادگیری به سویش برویم، نه توانایی‌ای که داریم. UzLeeder نه AGI ساخته و نه ASI، و هیچ سیستم ابرهوشمندی را اداره نمی‌کند.",
+      op_h: "۳ · فرصت", op_p: "اگر AI توانمندتر به‌صورت قابل‌اعتماد و ایمن توسعه یابد، می‌تواند در مسائلی که امروز دشوارند کمک کند:",
+      op_1: "آموزشی که با هر یادگیرنده و به هر زبانی — از جمله ازبکی — سازگار می‌شود.", op_2: "علم و مهندسی سریع‌تر: کمک به پژوهش، شبیه‌سازی و راستی‌آزمایی.", op_3: "خدمات عمومی و کسب‌وکارهایی با کاغذبازی و خطای کمتر.", op_4: "ابزارهای بهتر برای تیم‌های کوچک و مناطقی که دسترسی کمتری به فناوری داشته‌اند.",
+      op_note: "این‌ها امکان‌هایی است که در پژوهش و سیاست‌گذاری بحث می‌شود — نه وعده، و نه چیزهایی که ما ساخته‌ایم.",
+      rd_h: "۴ · توسعهٔ مسئولانه", rd_p: "هرچه سیستم توانمندتر شود، این اصول مهم‌ترند. آن‌ها همین امروز روش کار ما را هدایت می‌کنند:",
+      rd1_t: "قابلیت اطمینان", rd1_d: "آزمون پیش از انتشار. انتشار یا استقرار فقط پس از تأیید سرویس خارجی گزارش می‌شود.",
+      rd2_t: "ارزیابی", rd2_d: "سنجیدن اینکه سیستم کجا اشتباه می‌کند، نه فقط کجا درست است — پاسخ‌های حساس را انسان بررسی می‌کند.",
+      rd3_t: "امنیت", rd3_d: "کلیدها روی سرور می‌مانند. هر اقدام مدیریتی در سرور احراز هویت و بررسی می‌شود.",
+      rd4_t: "نظارت انسانی", rd4_d: "AI پیش‌نویس می‌کند، انسان تصمیم می‌گیرد. هیچ چیز مهمی بدون تأیید صریح منتشر یا تغییر نمی‌شود.",
+      rd5_t: "صداقت", rd5_d: "بدون آمار، نظر، جایزه یا توانایی ساختگی. اهداف آینده به‌عنوان اهداف آینده مشخص می‌شوند.",
+      dir_h: "۵ · مسیر UzLeeder", dir_p: "آرزوی ما، بی‌پرده: امروز به ساختن سیستم‌های مفید AI ادامه دهیم، آشکارا بیاموزیم و سواد مهندسی و پژوهشی خود را برای مشارکت مسئولانه در آنچه پیش می‌آید بالا ببریم. وعدهٔ کشف یا تاریخ نمی‌دهیم.",
+      dir1_k: "اکنون", dir1: "یکپارچه‌سازی AI، اتوماسیون و نرم‌افزار برای مشتریان واقعی و پروژه‌های خودمان.",
+      dir2_k: "بعدی", dir2: "مهندسی عمیق‌تر AI: عامل‌ها، ارزیابی، مشاهده‌پذیری، قابلیت اطمینان و امنیت.",
+      dir3_k: "بلندمدت", dir3: "سواد پژوهشی در AGI، هم‌راستاسازی و نظریهٔ ابرهوش — و مشارکت در حد توان از راه آموزش، کار باز و محصولات مسئولانه.",
+      lj_h: "۶ · مسیر یادگیری", lj_p: "هر آینده‌ای با یادگیری آغاز می‌شود. دفتر عمومی برنامه‌نویسی بنیان‌گذار — درس‌ها، ویدیوها، کد و پروژه‌ها، از مبانی Python تا مهندسی AI — در Max’s Code است. هر درس پژوهش نیست؛ بیشترشان گام‌های صادقانه در این مسیرند.",
+      btn_mc: "Max’s Code", btn_road: "نقشهٔ راه یادگیری",
+      cta_h: "آنچه در راه است را با هم بسازیم.", btn_start: "شروع پروژه", btn_view: "دیدن پروژه‌ها", foot: "مهندسی هوش. ساختن فردا."
+    },
+    ar: {
+      n_svc: "الخدمات", n_work: "الأعمال", n_su: "الشركات الناشئة", n_vis: "الرؤية", n_par: "الشركاء", n_con: "تواصل", skip: "انتقل إلى المحتوى", back: "← الموقع الرئيسي", era: "UZLEEDER / عصر الذكاء الفائق",
+      h1: "ما بعد AI. <em>نحو الذكاء الفائق.</em>",
+      lead: "الذكاء الفائق رؤية UzLeeder بعيدة المدى — ليس منتجاً ولا ادعاءً. تفصل هذه الصفحة بين ثلاثة أمور: ما نبنيه اليوم، وما لا يزال الباحثون يحاولون فهمه، وأين نأمل أن نسهم.",
+      lg_now: "مُنجز اليوم", lg_v: "رؤية", lg_f: "بحث وأسئلة مفتوحة",
+      t1: "الحاضر", t2: "التطوّر", t3: "الفرصة", t4: "التطوير المسؤول", t5: "اتجاهنا", t6: "رحلة التعلّم",
+      pr_h: "١ · الحاضر", pr_p: "AI اليوم قوي لكنه محدود: نماذج تكتب وتلخّص وتبحث وتصنّف وتتبع التعليمات — مثيرة للإعجاب، لكنها لا تزال تخطئ كثيراً. هذا ما تبنيه UzLeeder به فعلاً:",
+      c1_t: "منتجات رقمية", c1_d: "مواقع وبوابات ومنصات أعمال — متعددة اللغات وسريعة ومناسبة للجوال.",
+      c2_t: "أنظمة أعمال", c2_d: "تسجيل دخول آمن وأدوار وسجلات ولوحات معلومات ولوحات إدارة على بياناتك.",
+      c3_t: "أتمتة", c3_d: "روبوتات تيليجرام ومسارات طلبات وعمليات تزيل العمل المتكرر.",
+      c4_t: "تكامل AI و RAG", c4_d: "تصميم الأوامر وإجابات مستندة إلى المعرفة (RAG) وخطوات AI — مع مراجعة بشرية حيث يهم الأمر.",
+      pr_l1: "لا شيء من هذا ذكاء عام، ولا شيء منه يتخذ قرارات مهمة بمفرده.", pr_l2: "نبني بأدوات AI مثل Claude Code و Cursor؛ وتبقى البنية والمراجعة والأمان والاختبار بيد البشر.",
+      pr_link: "شاهد المشاريع الحقيقية ←",
+      ev_h: "٢ · التطوّر: AI و AGI و ASI", ev_p: "ثلاثة مصطلحات، بحذر. كلما نزلنا في القائمة زاد عدم اليقين.",
+      ev1_k: "موجود اليوم", ev1_t: "AI — الذكاء الاصطناعي", ev1_d: "أنظمة موجودة اليوم وتؤدي مهام محددة. هذه هي الفئة الوحيدة التي تبنيها UzLeeder وتبيعها.",
+      ev2_k: "افتراضي", ev2_t: "AGI — الذكاء الاصطناعي العام", ev2_d: "نظام يمكنه تعلّم وأداء معظم المهام الذهنية التي يؤديها الإنسان. يختلف الباحثون في تعريفه وقياسه وموعد ظهوره — أو ما إذا كان سيظهر أصلاً.",
+      ev3_k: "افتراضي", ev3_t: "ASI — الذكاء الاصطناعي الفائق", ev3_d: "خطوة أبعد: ذكاء يتجاوز أفضل القدرات البشرية في نطاق واسع من المجالات. وهو اليوم موضوع للنظرية والتنبؤ وأبحاث السلامة.",
+      ev_note: "نستخدم <b>SI — الذكاء الفائق</b> اسماً لرؤيتنا بعيدة المدى. إنه اتجاه نريد أن نتعلّم نحوه، لا قدرة نمتلكها. لم تبنِ UzLeeder ‏AGI ولا ASI، ولا تشغّل أي نظام فائق الذكاء.",
+      op_h: "٣ · الفرصة", op_p: "إذا طُوّر AI أكثر قدرة بموثوقية وأمان، فقد يساعد في مشكلات صعبة اليوم:",
+      op_1: "تعليم يتكيّف مع كل متعلّم وبكل لغة — بما فيها الأوزبكية.", op_2: "علم وهندسة أسرع: مساعدة بحثية ومحاكاة وتحقق.", op_3: "خدمات عامة وأعمال بأوراق أقل وأخطاء أقل.", op_4: "أدوات أفضل للفرق الصغيرة والمناطق الأقل وصولاً إلى التكنولوجيا.",
+      op_note: "هذه إمكانات تُناقش في الأبحاث والسياسات — لا وعود، ولا أشياء بنيناها.",
+      rd_h: "٤ · التطوير المسؤول", rd_p: "كلما زادت قدرة النظام زادت أهمية هذه المبادئ. وهي توجّه طريقة عملنا اليوم:",
+      rd1_t: "الموثوقية", rd1_d: "نختبر قبل الإصدار. لا يُعلن عن نشر أو إطلاق إلا بعد تأكيد الخدمة الخارجية.",
+      rd2_t: "التقييم", rd2_d: "نقيس أين يخطئ النظام لا أين يصيب فقط — ويراجع إنسانٌ الإجابات الحساسة.",
+      rd3_t: "الأمان", rd3_d: "تبقى المفاتيح على الخادم. كل إجراء إداري يُصادق عليه ويُتحقق منه على الخادم.",
+      rd4_t: "الإشراف البشري", rd4_d: "AI يكتب المسودة والإنسان يقرر. لا يُنشر أو يُغيَّر شيء مهم دون موافقة صريحة.",
+      rd5_t: "الصدق", rd5_d: "لا مقاييس أو شهادات أو جوائز أو قدرات مختلقة. الأهداف المستقبلية موسومة بوصفها أهدافاً مستقبلية.",
+      dir_h: "٥ · اتجاه UzLeeder", dir_p: "طموحنا بوضوح: أن نواصل بناء أنظمة AI مفيدة اليوم، وأن نتعلّم علناً، وأن ننمّي معرفتنا الهندسية والبحثية للمشاركة — بمسؤولية — فيما هو قادم. لا نعد باختراقات ولا بمواعيد.",
+      dir1_k: "الآن", dir1: "تكامل AI وأتمتة وبرمجيات لعملاء حقيقيين ولمشاريعنا الخاصة.",
+      dir2_k: "التالي", dir2: "هندسة AI أعمق: الوكلاء والتقييم وقابلية المراقبة والموثوقية والأمان.",
+      dir3_k: "على المدى البعيد", dir3: "معرفة بحثية في AGI والمواءمة ونظرية الذكاء الفائق — والإسهام حيث نستطيع عبر التعليم والعمل المفتوح والمنتجات المسؤولة.",
+      lj_h: "٦ · رحلة التعلّم", lj_p: "كل مستقبل يبدأ بالتعلّم. مدوّنة المؤسس العلنية في البرمجة — دروس وفيديوهات وشيفرة ومشاريع، من أساسيات Python إلى هندسة AI — على Max’s Code. ليس كل درس بحثاً؛ معظمها خطوات صادقة على الطريق.",
+      btn_mc: "Max’s Code", btn_road: "خريطة التعلّم",
+      cta_h: "لنبنِ ما هو قادم.", btn_start: "ابدأ مشروعًا", btn_view: "شاهد المشاريع", foot: "نهندس الذكاء. نبني الغد."
+    }
+  };
+  var d = document.documentElement, EN = {};
+  document.querySelectorAll("[data-t]").forEach(function (el) { EN[el.getAttribute("data-t")] = el.innerHTML; });
+  T.en = EN;
+  function apply(l) {
+    if (!T[l]) l = "en";
+    var dict = T[l];
+    document.querySelectorAll("[data-t]").forEach(function (el) { var v = dict[el.getAttribute("data-t")]; el.innerHTML = v != null ? v : EN[el.getAttribute("data-t")]; });
+    d.setAttribute("lang", l);
+    d.setAttribute("dir", l === "fa" || l === "ar" ? "rtl" : "ltr");
+    document.getElementById("lang").value = l;
+    try { localStorage.setItem("uzleeder_lang", l); } catch (e) {}
+  }
+  var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1], saved;
+  try { saved = localStorage.getItem("uzleeder_lang"); } catch (e) {}
+  apply(q || saved || "en");
+  document.getElementById("lang").addEventListener("change", function (e) { apply(e.target.value); });
+  document.getElementById("theme").addEventListener("click", function () {
+    var t = d.getAttribute("data-theme") === "light" ? "dark" : "light";
+    d.setAttribute("data-theme", t);
+    try { localStorage.setItem("uzleeder_theme", t); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

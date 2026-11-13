@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>Workspace · AGI / UzLeeder</title>
+<title>Workspace · UzLeeder</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <script>try{var t=localStorage.getItem("uz_ws_theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
@@ -292,7 +292,7 @@ function signOut(expired) {
 function renderLogin(msg) {
   $("#root").innerHTML = '<div class="login"><form id="loginForm" autocomplete="on">' +
     '<svg width="40" height="37" style="color:var(--text)" aria-hidden="true"><use href="#mark"/></svg>' +
-    '<p class="era" style="margin-top:14px">SALAAM NEW ERA.</p><h1>AGI / UzLeeder Workspace</h1><p>Private operating environment. Same password as the Control Center.</p>' +
+    '<p class="era" style="margin-top:14px">SALAAM NEW ERA.</p><h1>UzLeeder Workspace</h1><p>Private operating environment. Same password as the Control Center.</p>' +
     '<div class="field"><label for="pw">Password</label><input class="input" id="pw" type="password" autocomplete="current-password" required minlength="6"/></div>' +
     '<p class="err-text" id="loginErr" role="alert">' + esc(msg || "") + '</p>' +
     '<button class="btn primary" style="width:100%" type="submit">' + ico("lock") + 'Sign in</button></form></div>';
@@ -322,7 +322,7 @@ const NAV = [
 const TITLE = Object.fromEntries(NAV.filter(n => n.k).map(n => [n.k, n.t]));
 function shell() {
   $("#root").innerHTML = '<div class="app"><aside class="side" id="side" aria-label="Workspace navigation">' +
-    '<div class="brand"><svg aria-hidden="true" style="color:var(--text)"><use href="#mark"/></svg><div><b>Workspace</b><span>AGI · UZLEEDER</span></div></div>' +
+    '<div class="brand"><svg aria-hidden="true" style="color:var(--text)"><use href="#mark"/></svg><div><b>Workspace</b><span>UZLEEDER</span></div></div>' +
     '<nav class="nav" id="nav"></nav>' +
     '<div class="side-foot"><a href="/admin" target="_blank" rel="noopener">' + ico("lock") + 'Control Center (Admin)' + ico("out") + '</a><a href="/" target="_blank" rel="noopener">' + ico("globe") + 'Public site</a>' +
     '<button type="button" id="themeBtn">' + ico("moon") + 'Theme</button><button type="button" id="outBtn">' + ico("x") + 'Sign out</button></div></aside>' +
@@ -350,7 +350,7 @@ function go(view, param) {
   const hash = "#" + view + (param ? "/" + param : "");
   if (location.hash !== hash) history.replaceState(null, "", hash);
   renderNav();
-  document.title = (TITLE[view] || "Workspace") + " · AGI / UzLeeder Workspace";
+  document.title = (TITLE[view] || "Workspace") + " · UzLeeder Workspace";
   const v = $("#view"); v.innerHTML = '<p class="muted">Loading…</p>';
   (VIEWS[view] || VIEWS.home)(v, param).catch(e => { v.innerHTML = '<div class="req"><b>Could not load this page</b><p class="muted">' + esc(e.message) + '</p></div>'; });
   v.focus({ preventScroll: true }); window.scrollTo(0, 0);
@@ -1083,7 +1083,7 @@ function editor(el, doc) {
     '<div class="field"><label for="ytVis">Visibility</label><select class="input" id="ytVis">' + ["private", "unlisted", "public"].map(x => '<option' + (c.youtube && c.youtube.visibility === x ? " selected" : "") + '>' + x + '</option>').join("") + '</select></div></div>' +
     '<div class="field"><label for="ytTitle">Video title</label><input class="input" id="ytTitle" maxlength="100" value="' + esc(c.youtube ? c.youtube.title : "") + '"/></div><div class="field"><label for="ytDesc">Video description</label><textarea class="input" id="ytDesc">' + esc(c.youtube ? c.youtube.description : "") + '</textarea></div>';
   el.innerHTML = '<section class="card"><h3>' + (doc ? "Edit content" : "New content") + (doc ? '<span class="k">' + statusPill(c) + '</span>' : "") + '</h3>' +
-    '<div class="two"><div class="field"><label for="cTitle">Internal title</label><input class="input" id="cTitle" value="' + esc(c.title) + '" placeholder="e.g. AGI update — September"/></div>' +
+    '<div class="two"><div class="field"><label for="cTitle">Internal title</label><input class="input" id="cTitle" value="' + esc(c.title) + '" placeholder="e.g. Product update — September"/></div>' +
     '<div class="field"><label for="cProj">Project</label><select class="input" id="cProj">' + projOptions().map(o => '<option value="' + o[0] + '"' + (o[0] === (c.projectId || "") ? " selected" : "") + '>' + esc(o[1]) + '</option>').join("") + '</select></div></div>' +
     '<div class="field"><label for="cText">Text</label><textarea class="input" id="cText" style="min-height:170px">' + esc(c.text) + '</textarea><span class="hint" id="cCount"></span></div>' +
     '<div class="field"><span class="lbl">Media</span><div id="cMedia"></div></div>' +

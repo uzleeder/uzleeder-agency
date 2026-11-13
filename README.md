@@ -1,4 +1,4 @@
-# AGI · UzLeeder — V5 (AGI-first: AGI = yo'nalish, UzLeeder = kompaniya, SALAAM NEW ERA. = falsafa)
+# UzLeeder — The Superintelligence Era (AI = bugun quriladigan narsa, SI = uzoq muddatli vizyon, SALAAM NEW ERA. = falsafa)
 
 Max (Mekhriddin Abdualim) va UzLeeder brendining sayti hamda **UzLeeder Control Center** (admin).
 Brend: **Bold Red** (qizil Λ + to'q ko'k, "FOR LEADERS"). Rang shablonlari admin → Design sahifasida.
@@ -20,7 +20,7 @@ uzleeder/
 ├── crafted.js              ← "Crafted by UzLeeder" imzosi (mijoz saytlariga: <script src=…/crafted.js> + <uzleeder-crafted>)
 ├── sign.html               ← imzo haqida hammasi bitta faylda (jonli belgi, harakat, ranglar, kodlar) — `node server/build-sign.cjs`
 ├── verify.html             ← /verify/<raqam>?c=<kod> — startap sertifikatini ochiq tekshirish (api/_lib/certs.js)
-├── agi.html                ← /agi — AGI yo'nalishi: Vision · Currently implemented · Future research (5 til, o'z ichida)
+├── vision.html             ← /vision — Superintelligence Era vizyoni: AI (bugun) · AGI/ASI (tadqiqot) · SI (vizyon), 5 til; eski /agi → 301 /vision
 ├── workspace.html          ← Workspace (/workspace) — Control Center paroli bilan
 ├── admin.html              ← Control Center (/admin)
 ├── doc-theme.js            ← hujjatlar sayt dizayniga ergashadi

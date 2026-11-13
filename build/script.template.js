@@ -52,9 +52,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 // Uzbek groups digits with spaces; the other languages use 1,234 (Western digits, as in the rest of the page)
 const fmt = n => n.toLocaleString(curLang === "uz" ? "ru-RU" : "en-US");
 
-/* ===== Intro (every load): <UzLeeder> + <For leaders> typed → brackets become the Λ mark → AGI system initialization ===== */
+/* ===== Intro (every load): <UzLeeder> + <For leaders> typed → brackets become the Λ mark → system initialization ===== */
 // The brand animation itself is locked; only the loading line below it changed (V5):
-// "AGI //" + real boot states on a five-segment rail — each state lights one segment. No percentage.
+// "SI //" + real boot states on a five-segment rail — each state lights one segment. No percentage.
 const INTRO_STATES = ["SYSTEM INITIALIZATION", "LOADING UZLEEDER", "CONNECTING SYSTEMS", "HUMAN CONTROL · ON", "READY"];
 const intro = $("#intro");
 const cachedDesign = (() => { try { return JSON.parse(localStorage.getItem("uzleeder_design") || "null") || {}; } catch (e) { return {}; } })();

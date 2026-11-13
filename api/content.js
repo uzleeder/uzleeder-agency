@@ -4,8 +4,12 @@
 const { json } = require("./_lib/http");
 const { requireAuth } = require("./_lib/auth");
 const store = require("./_lib/store");
+const maxcode = require("./_lib/maxcode-page");
 
 module.exports = async (req, res) => {
+  // Max’s Code public reads, page meta and sitemap (api/_lib/maxcode-page.js) — kept in this function: the Vercel plan caps functions
+  const q = req.query || {};
+  if (q.mc !== undefined || q.mcpage !== undefined || q.mcsitemap !== undefined || q.mcsync !== undefined) return maxcode.handle(req, res);
   try {
     const wantDraft = req.query && req.query.draft === "1";
     if (wantDraft) {

@@ -1,14 +1,14 @@
 // Startup link previews.
-//   GET /api/og?s=<slug>[&lang=en|uz|ru]  → 1200×630 PNG preview card   (public route: /startups/<slug>/card.png)
-//   GET /api/og?page=<slug>               → /startups.html with that startup's <title>, description, canonical,
+//   GET /api/startups?card=<slug>[&lang=en|uz|ru] → 1200×630 PNG preview card   (public route: /startups/<slug>/card.png)
+//   GET /api/startups?page=<slug>               → /startups.html with that startup's <title>, description, canonical,
 //                                           Open Graph and Twitter tags   (public route: /startups/<slug>)
 // Only PUBLISHED, visible startups are used (or the seed before the store is set up) — drafts never leak into a card.
 // The page itself still renders in the browser exactly as before; crawlers (Telegram, X, LinkedIn, Facebook) read the tags.
 const crypto = require("crypto");
-const store = require("./_lib/store");
-const su = require("./_lib/startups");
-const card = require("./_lib/startcard");
-const seed = require("./_lib/startups-seed.json");
+const store = require("./store");
+const su = require("./startups");
+const card = require("./startcard");
+const seed = require("./startups-seed.json");
 
 const seedList = () => seed.filter(s => s && !s.archived && s.name).map(s => Object.assign({ slug: s.slug, aliases: s.aliases || [], order: 0 }, su.cleanPublic(s)));
 const SLUG = /^[a-z0-9][a-z0-9-]{0,48}$/;

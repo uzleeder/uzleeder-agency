@@ -27,24 +27,9 @@ const v3 = require(path.join(SP, "i18n-v3.js"));
 const v4 = require(path.join(SP, "i18n-v4.js"));
 const v5 = require(path.join(SP, "i18n-v5.js"));
 for (const lang of Object.keys(out)) Object.assign(out[lang], v3[lang] || {}, v4[lang] || {}, v5[lang] || {});
-// V5 naming: "AI" → "AGI" in UzLeeder's own brand/positioning copy (all languages).
-// Only the keys below are renamed. "AI" stays where it states a fact: certificate names, third-party tools and the
-// AI team (models), "AI-assisted" development, and the honesty notes ("AI is not perfect", "no AI inside the bot").
-const AGI_KEYS = ["nav_ai", "ai_kicker", "ai_title", "ai_sub", "ai1_d", "ai5_t", "ai9_d", "brand_title", "brand_lead", "bw1", "pr3",
-  "foot_line", "hb_title", "s3_t", "s3_d", "aiw3", "faq1_a", "st_aii", "about_p2", "hero_eyebrow", "svc9_title"];
-const AGI_KEEP = /AI-assisted|AI-Assisted|AI-ассистир[а-яё]*|[Рр]азработ[а-яё]* с AI|AI yordamida\w*|AI yordamidagi|بمساعدة AI|با کمک AI|مبتنی بر AI/g;
-const toAGI = s => {
-  const kept = [];
-  return s.replace(AGI_KEEP, m => "\u0000" + (kept.push(m) - 1) + "\u0000")
-    .replace(/\bAI\b/g, "AGI")
-    .replace(/هوش مصنوعی/g, "AGI")                       // FA writes "AI" as a word
-    .replace(/بالذكاء الاصطناعي/g, "بـAGI").replace(/الذكاء الاصطناعي/g, "AGI")   // AR too
-    .replace(/\u0000(\d+)\u0000/g, (_, i) => kept[i]);
-};
-for (const lang of Object.keys(out)) {
-  for (const k of AGI_KEYS) if (typeof out[lang][k] === "string") out[lang][k] = toAGI(out[lang][k]);
-  if (Array.isArray(out[lang].roles)) out[lang].roles = out[lang].roles.map(r => (/assist|ассист|[Рр]азработчик с|yordam|ёрии|مساعدة|کمک/i.test(r) ? r : toAGI(r)));
-}
+// Terminology (Superintelligence Era, 2026-11): the V5 "AI" → "AGI" renaming of brand copy is retired. Services, tools and
+// systems that exist today are AI. AGI appears only where artificial general intelligence itself is discussed (the /vision
+// page), SI / Superintelligence is the long-term vision, ASI the hypothetical technology — never a claim of what we have built.
 // extra case studies (projects added through the Control Center)
 const academy = require(path.join(SP, "cases-academy.js"));
 for (const lang of Object.keys(out)) out[lang].cases = Object.assign({}, out[lang].cases, { academy: academy[lang] });

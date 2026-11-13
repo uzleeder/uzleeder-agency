@@ -60,8 +60,12 @@
       "destination": "/workspace.html"
     },
     {
-      "source": "/agi",
-      "destination": "/agi.html"
+      "source": "/vision",
+      "destination": "/vision.html"
+    },
+    {
+      "source": "/vision/",
+      "destination": "/vision.html"
     },
     {
       "source": "/card",
@@ -88,18 +92,34 @@
       "destination": "/startups.html"
     },
     {
+      "source": "/maxcode",
+      "destination": "/api/content?mcpage="
+    },
+    {
+      "source": "/maxcode/",
+      "destination": "/api/content?mcpage="
+    },
+    {
+      "source": "/maxcode/:path*",
+      "destination": "/api/content?mcpage=:path*"
+    },
+    {
+      "source": "/sitemap-maxcode.xml",
+      "destination": "/api/content?mcsitemap=1"
+    },
+    {
       "source": "/startups/:slug/card.png",
-      "destination": "/api/og?s=:slug"
+      "destination": "/api/startups?card=:slug"
     },
     {
       "source": "/startups/:slug",
-      "destination": "/api/og?page=:slug"
+      "destination": "/api/startups?page=:slug"
     }
   ],
   "functions": {
     "api/**/*.js": {
       "maxDuration": 60,
-      "includeFiles": "api/_lib/fonts/**"
+      "includeFiles": "{api/_lib/fonts/**,api/_lib/sign-founder.png,node_modules/@resvg/resvg-wasm/index_bg.wasm}"
     }
   },
   "headers": [
@@ -193,9 +213,47 @@
   ],
   "redirects": [
     {
+      "source": "/agi",
+      "destination": "/vision",
+      "permanent": true
+    },
+    {
+      "source": "/agi.html",
+      "destination": "/vision",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "code.uzleeder.uz"
+        }
+      ],
+      "destination": "https://uzleeder.uz/maxcode",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "code.uzleeder.uz"
+        }
+      ],
+      "destination": "https://uzleeder.uz/maxcode/:path+",
+      "permanent": true
+    },
+    {
       "source": "/startups/uzport",
       "destination": "/startups/t-port",
       "permanent": true
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/content?mcsync=1",
+      "schedule": "20 4 * * *"
     }
   ]
 }

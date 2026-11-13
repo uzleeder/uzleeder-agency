@@ -79,8 +79,10 @@ function serveStatic(req, res, url) {
   if (p === "/admin" || p === "/admin/") p = "/admin.html";
   if (p === "/certified") p = "/certified.html";
   if (p === "/workspace" || p === "/workspace/") p = "/workspace.html";
-  if (p === "/agi" || p === "/agi/") p = "/agi.html";
+  if (p === "/agi" || p === "/agi/" || p === "/agi.html") { res.writeHead(301, { Location: "/vision" }); return res.end(); }   // as on Vercel/Netlify
+  if (p === "/vision" || p === "/vision/") p = "/vision.html";
   if (p === '/partners/apply' || p === '/partners/apply/') p = '/partner-apply.html';
+  if (p === '/partners/policy' || p === '/partners/policy/') p = '/partner-policy.html';
   if (p === '/partners' || p === '/partners/') p = '/partners.html';
   if (p === '/workspace/partners' || p === '/workspace/partners/') p = '/partner-workspace.html';
   if (/^\/verify(\/[A-Za-z0-9-]*)?\/?$/.test(p)) p = "/verify.html";
@@ -108,6 +110,14 @@ function notFound(res) {
 
 /* ---------- API routing (same paths as on Vercel) ---------- */
 function handlerFor(p) {
+  // the same rewrites as vercel.json: startup cards + per-startup meta, Max’s Code pages + sitemap
+  const card = /^\/startups\/([a-z0-9-]+)\/card\.png$/.exec(p);
+  if (card) return { file: path.join(ROOT, "api/startups.js"), query: { card: card[1] } };
+  const su = /^\/startups\/([a-z0-9-]+)\/?$/.exec(p);
+  if (su) return { file: path.join(ROOT, "api/startups.js"), query: { page: su[1] } };
+  if (p === "/sitemap-maxcode.xml") return { file: path.join(ROOT, "api/content.js"), query: { mcsitemap: "1" } };
+  const mcp = /^\/maxcode(\/[a-z0-9/-]*)?$/.exec(p);
+  if (mcp) return { file: path.join(ROOT, "api/content.js"), query: { mcpage: (mcp[1] || "").replace(/^\/+|\/+$/g, "") } };
   const m = /^\/api\/media\/([^/]+)$/.exec(p);
   if (m) return { file: path.join(ROOT, "api/media/[key].js"), query: { key: decodeURIComponent(m[1]) } };
   const n = /^\/api\/([a-z-]+)$/.exec(p);
