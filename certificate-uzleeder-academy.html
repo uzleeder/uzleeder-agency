@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-uz="UzLeeder — UzLeeder Academy · Mahsulot sertifikati">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -37,7 +37,7 @@ body{font-family:'Georgia','Segoe UI',serif;background:#2a2f3a;color:var(--ink);
 .statement em{display:block;color:var(--muted);font-size:.8rem;margin-top:.35rem}
 
 h2{font-family:'Segoe UI',system-ui,sans-serif;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.7rem}
-h2 span{color:var(--muted);font-weight:700;text-transform:none;letter-spacing:.02em;font-style:italic;font-size:.72rem}
+html[data-doc-lang=both] h2 .tx{font-weight:700;font-size:.72rem}
 h2::after{content:'';flex:1;height:1px;background:var(--line)}
 
 .prod{font-family:'Segoe UI',system-ui,sans-serif;font-size:.84rem;color:var(--ink)}
@@ -113,11 +113,12 @@ td.v{font-weight:600;color:var(--ink)}
 .head-for{font-family:'Segoe UI',system-ui,sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
 @media(max-width:560px){.logo-mark{width:46px;height:42px}.logo-lockup .brand{font-size:1.7rem}}
 </style>
+<script src="/doc-lang.js"></script>
 </head>
 <body>
 
 <div class="bar">
-  <p>Versiya/sanani bosib to'ldiring → keyin Print / Save PDF</p>
+  <p><span data-l="en">Click the dotted fields to add the version and dates, then print or save as PDF.</span><span data-l="uz">Versiya va sanalarni bosib to'ldiring, so'ng chop eting yoki PDF qilib saqlang.</span></p>
   <button class="btn" type="button" data-print><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
 </div>
 
@@ -130,57 +131,55 @@ td.v{font-weight:600;color:var(--ink)}
         <svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" fill="none" stroke="#e5243b" stroke-width="7" stroke-miterlimit="10"/><path d="M14 41 24 23l10 18" fill="none" stroke="#1c2233" stroke-width="5.5" stroke-miterlimit="10"/></svg>
         <div class="logo-text"><div class="brand"><span class="uz">Uz</span><span class="lr">Leeder</span></div><div class="brand-sub">For Leaders</div></div>
       </div>
-      <div class="head-for">UzLeeder Academy · Personal Learning Platform</div>
-      <h1 class="doctitle">Product Certificate — Authorship &amp; Ownership<small>Mahsulot sertifikati — mualliflik va egalik · UzLeeder Certified</small></h1>
+      <div class="head-for">UzLeeder Academy · <span data-l="en">Personal Learning Platform</span><span data-l="uz" class="tx">Shaxsiy o'quv platformasi</span></div>
+      <h1 class="doctitle"><span data-l="en">Product Certificate — Authorship &amp; Ownership</span><span data-l="uz" class="tb">Mahsulot sertifikati — mualliflik va egalik</span><small>UzLeeder Certified</small></h1>
     </header>
 
     <div class="meta">
-      <span>Certificate №: <span class="fill" contenteditable="true" data-ph="UZL-…">UZL-AC-2026-01</span></span>
-      <span>Version: <span class="fill" contenteditable="true" data-ph="1.0">1.0</span></span>
-      <span>Issued / Sana: <b id="today"></b></span>
+      <span><span data-l="en">Certificate No.</span><span data-l="uz" class="tx">Sertifikat №</span>: <span class="fill" contenteditable="true" data-ph="UZL-…">UZL-AC-2026-01</span></span>
+      <span><span data-l="en">Version</span><span data-l="uz" class="tx">Versiya</span>: <span class="fill" contenteditable="true" data-ph="1.0">1.0</span></span>
+      <span><span data-l="en">Issued</span><span data-l="uz" class="tx">Berilgan sana</span>: <b data-date="today"></b></span>
     </div>
 
-    <p class="statement">This certifies that <span class="n">UzLeeder</span> — the technology brand of Mekhriddin Abdualim — is the author, developer and owner of the product described below.
-      <em>Ushbu hujjat quyida keltirilgan mahsulotning muallifi, ishlab chiquvchisi va egasi <b>UzLeeder</b> — Mekhriddin Abdualim brendi ekanini tasdiqlaydi.</em></p>
+    <p class="statement"><span data-l="en">This certifies that <span class="n">UzLeeder</span> — the technology brand of Mekhriddin Abdualim — is the author, developer and owner of the product described below.</span><span data-l="uz" class="tb">Ushbu hujjat quyida tavsiflangan mahsulotning muallifi, ishlab chiquvchisi va egasi <span class="n">UzLeeder</span> — Mekhriddin Abdualimning texnologiya brendi ekanini tasdiqlaydi.</span></p>
 
-    <h2>Product <span>· Mahsulot</span></h2>
+    <h2><span data-l="en">Product</span><span data-l="uz" class="tx">Mahsulot</span></h2>
     <div class="prod">
       <div class="pname">UzLeeder Academy</div>
-      <div class="ptag">A private learning OS for Python and English — Python va ingliz tili uchun shaxsiy o'quv tizimi</div>
+      <div class="ptag"><span data-l="en">A private learning OS for Python and English</span><span data-l="uz" class="tx">Python va ingliz tili uchun shaxsiy o'quv tizimi</span></div>
       <div class="feats">
-        <div>Daily study plans <em>· kunlik o'quv rejalari</em></div>
-        <div>Python and English lessons <em>· Python va ingliz tili darslari</em></div>
-        <div>Coding practice in the browser (Pyodide) <em>· brauzerda kod mashqi</em></div>
-        <div>Quizzes <em>· testlar</em></div>
-        <div>Mistake bank <em>· xatolar banki</em></div>
-        <div>Spaced reviews <em>· oraliqli takrorlash</em></div>
-        <div>Installable web app (PWA) <em>· o'rnatiladigan ilova</em></div>
-        <div>Authenticated access <em>· himoyalangan kirish</em></div>
+        <div><span><span data-l="en">Daily study plans</span><span data-l="uz" class="tx">Kunlik o'quv rejalari</span></span></div>
+        <div><span><span data-l="en">Python and English lessons</span><span data-l="uz" class="tx">Python va ingliz tili darslari</span></span></div>
+        <div><span><span data-l="en">Coding practice in the browser (Pyodide)</span><span data-l="uz" class="tx">Brauzerda kod yozish mashqi (Pyodide)</span></span></div>
+        <div><span><span data-l="en">Quizzes</span><span data-l="uz" class="tx">Testlar</span></span></div>
+        <div><span><span data-l="en">Mistake bank</span><span data-l="uz" class="tx">Xatolar banki</span></span></div>
+        <div><span><span data-l="en">Spaced reviews</span><span data-l="uz" class="tx">Oraliqli takrorlash</span></span></div>
+        <div><span><span data-l="en">Installable web app (PWA)</span><span data-l="uz" class="tx">O'rnatiladigan veb-ilova (PWA)</span></span></div>
+        <div><span><span data-l="en">Authenticated access</span><span data-l="uz" class="tx">Himoyalangan kirish</span></span></div>
       </div>
       <table style="margin-top:.6rem">
-        <tr><td class="k">Status <em>· Holati</em></td><td class="v"><span class="badge">Private application · Yopiq ilova</span></td></tr>
-        <tr><td class="k">Product site <em>· Mahsulot sayti</em></td><td class="v">academy.uzleeder.uz</td></tr>
-        <tr><td class="k">Technologies <em>· Texnologiyalar</em></td><td class="v">JavaScript · PWA · Service Worker · IndexedDB · Pyodide</td></tr>
-        <tr><td class="k">Release date <em>· Chiqarilgan sana</em></td><td class="v"><span class="fill" contenteditable="true" data-ph="month day, year"></span></td></tr>
+        <tr><td class="k"><span data-l="en">Status</span><span data-l="uz" class="tb">Holati</span></td><td class="v"><span class="badge"><span data-l="en">Private application</span><span data-l="uz" class="tx">Yopiq ilova</span></span></td></tr>
+        <tr><td class="k"><span data-l="en">Product site</span><span data-l="uz" class="tb">Mahsulot sayti</span></td><td class="v">academy.uzleeder.uz</td></tr>
+        <tr><td class="k"><span data-l="en">Technologies</span><span data-l="uz" class="tb">Texnologiyalar</span></td><td class="v">JavaScript · PWA · Service Worker · IndexedDB · Pyodide</td></tr>
+        <tr><td class="k"><span data-l="en">Release date</span><span data-l="uz" class="tb">Chiqarilgan sana</span></td><td class="v"><span class="fill" contenteditable="true" data-ph="month day, year" data-ph-uz="yil, kun-oy"></span></td></tr>
       </table>
     </div>
 
-    <h2>Ownership &amp; licensing <span>· Egalik va litsenziya</span></h2>
+    <h2><span data-l="en">Ownership &amp; licensing</span><span data-l="uz" class="tx">Egalik va litsenziya</span></h2>
     <table>
-      <tr><td class="k">Ownership <em>· Egalik huquqi</em></td><td class="v">UzLeeder — Mekhriddin Abdualim (100%)</td></tr>
-      <tr><td class="k">Design &amp; development <em>· Dizayn va ishlab chiqish</em></td><td class="v">UzLeeder — product design and full-stack development</td></tr>
-      <tr><td class="k">Product price <em>· Mahsulot narxi</em></td><td class="v big">US$7,999</td></tr>
+      <tr><td class="k"><span data-l="en">Ownership</span><span data-l="uz" class="tb">Egalik huquqi</span></td><td class="v">UzLeeder — Mekhriddin Abdualim (100%)</td></tr>
+      <tr><td class="k"><span data-l="en">Design &amp; development</span><span data-l="uz" class="tb">Dizayn va ishlab chiqish</span></td><td class="v"><span data-l="en">UzLeeder — product design and full-stack development</span><span data-l="uz" class="tb">UzLeeder — mahsulot dizayni va to'liq stek ishlab chiqish</span></td></tr>
+      <tr><td class="k"><span data-l="en">Product price</span><span data-l="uz" class="tb">Mahsulot narxi</span></td><td class="v big">US$7,999</td></tr>
     </table>
 
-    <h2>Authenticity <span>· Haqiqiylik</span></h2>
-    <div class="authbox">This certificate confirms the authenticity, authorship and ownership of UzLeeder Academy by UzLeeder. Any sale, transfer or licensing of this product is valid only with the written authorization of UzLeeder.
-      <em>Ushbu sertifikat UzLeeder Academy mahsulotining haqiqiyligi, mualliflik va egalik huquqi UzLeeder'ga tegishli ekanini tasdiqlaydi. Mahsulotni sotish, o'tkazish yoki litsenziyalash faqat UzLeeder yozma ruxsati bilan amal qiladi.</em></div>
+    <h2><span data-l="en">Authenticity</span><span data-l="uz" class="tx">Haqiqiylik</span></h2>
+    <div class="authbox"><span data-l="en">This certificate confirms the authenticity, authorship and ownership of UzLeeder Academy by UzLeeder. Any sale, transfer or licensing of this product is valid only with the written authorization of UzLeeder.</span><span data-l="uz" class="tb">Ushbu sertifikat UzLeeder Academy mahsulotining haqiqiyligini hamda unga bo'lgan mualliflik va egalik huquqi UzLeeder'ga tegishli ekanini tasdiqlaydi. Mahsulotni sotish, boshqa shaxsga o'tkazish yoki litsenziyalash faqat UzLeeder'ning yozma ruxsati bilan haqiqiy hisoblanadi.</span></div>
 
     <div class="verify">
       <svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR code: uzleeder.uz/certificate-uzleeder-academy.html"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#0d1b3e" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM16 2h1v1h-1zM18 2h6v1h-6zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM16 3h1v1h-1zM18 3h3v1h-3zM24 3h3v1h-3zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h4v1h-4zM18 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM17 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h1v1h-1zM18 6h2v1h-2zM21 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h4v1h-4zM20 7h3v1h-3zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h5v1h-5zM25 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h2v1h-2zM16 10h5v1h-5zM23 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h2v1h-2zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h5v1h-5zM15 11h1v1h-1zM18 11h2v1h-2zM21 11h3v1h-3zM25 11h1v1h-1zM28 11h2v1h-2zM31 11h4v1h-4zM4 12h5v1h-5zM10 12h4v1h-4zM15 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM24 12h8v1h-8zM33 12h2v1h-2zM2 13h1v1h-1zM5 13h2v1h-2zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h3v1h-3zM22 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM5 14h4v1h-4zM10 14h3v1h-3zM16 14h3v1h-3zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h2v1h-2zM29 14h3v1h-3zM33 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h4v1h-4zM19 15h1v1h-1zM21 15h1v1h-1zM26 15h2v1h-2zM29 15h1v1h-1zM31 15h3v1h-3zM4 16h1v1h-1zM6 16h3v1h-3zM10 16h1v1h-1zM13 16h2v1h-2zM19 16h1v1h-1zM21 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM2 17h2v1h-2zM6 17h2v1h-2zM9 17h1v1h-1zM12 17h2v1h-2zM16 17h2v1h-2zM20 17h1v1h-1zM22 17h7v1h-7zM31 17h2v1h-2zM3 18h1v1h-1zM6 18h3v1h-3zM11 18h1v1h-1zM14 18h3v1h-3zM20 18h1v1h-1zM22 18h4v1h-4zM27 18h2v1h-2zM30 18h3v1h-3zM2 19h3v1h-3zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h1v1h-1zM16 19h2v1h-2zM20 19h1v1h-1zM23 19h1v1h-1zM25 19h2v1h-2zM28 19h1v1h-1zM30 19h2v1h-2zM34 19h1v1h-1zM4 20h1v1h-1zM7 20h2v1h-2zM12 20h2v1h-2zM15 20h4v1h-4zM20 20h1v1h-1zM23 20h2v1h-2zM26 20h1v1h-1zM29 20h2v1h-2zM32 20h2v1h-2zM4 21h1v1h-1zM10 21h3v1h-3zM14 21h1v1h-1zM19 21h4v1h-4zM24 21h3v1h-3zM30 21h1v1h-1zM33 21h2v1h-2zM3 22h1v1h-1zM5 22h1v1h-1zM7 22h5v1h-5zM16 22h3v1h-3zM22 22h2v1h-2zM25 22h1v1h-1zM27 22h1v1h-1zM31 22h2v1h-2zM34 22h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h3v1h-3zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h2v1h-2zM21 23h5v1h-5zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM6 24h6v1h-6zM14 24h1v1h-1zM16 24h2v1h-2zM19 24h2v1h-2zM22 24h2v1h-2zM25 24h5v1h-5zM31 24h1v1h-1zM33 24h2v1h-2zM3 25h1v1h-1zM5 25h2v1h-2zM10 25h3v1h-3zM15 25h3v1h-3zM21 25h1v1h-1zM24 25h1v1h-1zM29 25h3v1h-3zM2 26h1v1h-1zM4 26h2v1h-2zM7 26h6v1h-6zM15 26h1v1h-1zM19 26h1v1h-1zM21 26h2v1h-2zM26 26h5v1h-5zM33 26h1v1h-1zM10 27h2v1h-2zM13 27h1v1h-1zM15 27h4v1h-4zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h2v1h-2zM30 27h2v1h-2zM2 28h7v1h-7zM10 28h2v1h-2zM15 28h2v1h-2zM18 28h5v1h-5zM24 28h3v1h-3zM28 28h1v1h-1zM30 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h5v1h-5zM18 29h3v1h-3zM22 29h5v1h-5zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM12 30h2v1h-2zM18 30h3v1h-3zM22 30h2v1h-2zM25 30h6v1h-6zM32 30h3v1h-3zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h3v1h-3zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h3v1h-3zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h2v1h-2zM20 32h1v1h-1zM24 32h1v1h-1zM27 32h3v1h-3zM31 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h5v1h-5zM19 33h3v1h-3zM25 33h3v1h-3zM29 33h2v1h-2zM34 33h1v1h-1zM2 34h7v1h-7zM10 34h3v1h-3zM15 34h1v1h-1zM18 34h3v1h-3zM22 34h2v1h-2zM25 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z"/></svg>
       <div class="vtext">
-        <b>Verify authenticity · Haqiqiylikni tekshiring</b>
-        <span>Scan to open the official certificate · Skanerlab rasmiy sertifikatni oching</span>
+        <b><span data-l="en">Verify authenticity</span><span data-l="uz" class="tx">Haqiqiylikni tekshiring</span></b>
+        <span><span data-l="en">Scan to open the official certificate</span><span data-l="uz" class="tx">Rasmiy sertifikatni ochish uchun skanerlang</span></span>
         <span class="vurl">uzleeder.uz/certificate-uzleeder-academy.html</span>
       </div>
     </div>
@@ -190,7 +189,7 @@ td.v{font-weight:600;color:var(--ink)}
         <img class="sig" src="/sign-founder.png" alt="Signature of Mekhriddin Abdualim, Founder of UzLeeder"/>
         <div class="line"></div>
         <div class="nm">Mekhriddin Abdualim</div>
-        <div class="rl">Founder &amp; Author · UzLeeder<br><em>Muallif · Tashkent, Uzbekistan</em></div>
+        <div class="rl"><span data-l="en">Founder &amp; Author · UzLeeder</span><span data-l="uz" class="tx">Asoschi va muallif · UzLeeder</span><br><em><span data-l="en">Tashkent, Uzbekistan</span><span data-l="uz" class="tx">Toshkent, O'zbekiston</span></em></div>
       </div>
       <div class="stamp"><img src="/emblem-stamp.svg" alt="UzLeeder official stamp"/></div>
     </div>
@@ -198,10 +197,6 @@ td.v{font-weight:600;color:var(--ink)}
   </div>
 </div>
 
-<script>
-  var d=new Date(),m=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  document.getElementById("today").textContent=m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
-</script>
 <script src="/print-kit.js" defer></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ body{font-family:'Georgia','Segoe UI',serif;background:#2a2f3a;color:var(--ink);
 .statement em{display:block;color:var(--muted);font-size:.8rem;margin-top:.35rem}
 
 h2{font-family:'Segoe UI',system-ui,sans-serif;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.7rem}
-h2 span{color:var(--muted);font-weight:700;text-transform:none;letter-spacing:.02em;font-style:italic;font-size:.72rem}
+html[data-doc-lang=both] h2 .tx{font-weight:700;font-size:.72rem}
 h2::after{content:'';flex:1;height:1px;background:var(--line)}
 
 .prod{font-family:'Segoe UI',system-ui,sans-serif;font-size:.84rem;color:var(--ink)}
@@ -132,6 +132,7 @@ td.v{font-weight:600;color:var(--ink)}
 .qr-box svg{width:100%;height:100%}
 @media print{.qr-box{width:62px;height:62px}}
 </style>
+<script src="/doc-lang.js"></script>
 </head>
 <body>
 <!-- "UzLeeder Certified" document template: the content comes from the Control Center (Documents page).
@@ -151,18 +152,18 @@ td.v{font-weight:600;color:var(--ink)}
         <div class="logo-text"><div class="brand"><span class="uz">Uz</span><span class="lr">Leeder</span></div><div class="brand-sub">For Leaders</div></div>
       </div>
       <div class="head-for" id="headFor"></div>
-      <h1 class="doctitle"><span id="docTitle"></span><small id="docTitleUz"></small></h1>
+      <h1 class="doctitle"><span id="docTitle" data-l="en"></span><span id="docTitleUz" data-l="uz" class="tb"></span><small>UzLeeder Certified</small></h1>
     </div>
 
     <div class="meta">
-      <span>Certificate №: <b id="docNo"></b></span>
-      <span>Version: <b id="docVer"></b></span>
-      <span>Issued / Sana: <b id="docDate"></b></span>
+      <span><span data-l="en">Certificate No.</span><span data-l="uz" class="tx">Sertifikat №</span>: <b id="docNo"></b></span>
+      <span><span data-l="en">Version</span><span data-l="uz" class="tx">Versiya</span>: <b id="docVer"></b></span>
+      <span><span data-l="en">Issued</span><span data-l="uz" class="tx">Berilgan sana</span>: <b id="docDate"></b></span>
     </div>
 
-    <p class="statement"><span id="stEn"></span><em id="stUz"></em></p>
+    <p class="statement"><span id="stEn" data-l="en"></span><span id="stUz" data-l="uz" class="tb"></span></p>
 
-    <h2 id="projH">Project <span>· Loyiha</span></h2>
+    <h2 id="projH"><span data-l="en">Project</span><span data-l="uz" class="tx">Loyiha</span></h2>
     <div class="prod">
       <div class="pname" id="pName"></div>
       <div class="ptag" id="pTag"></div>
@@ -171,18 +172,18 @@ td.v{font-weight:600;color:var(--ink)}
     </div>
 
     <div id="ownBox">
-      <h2>Ownership &amp; rights <span>· Egalik va huquqlar</span></h2>
+      <h2><span data-l="en">Ownership &amp; rights</span><span data-l="uz" class="tx">Egalik va huquqlar</span></h2>
       <table><tbody id="rights"></tbody></table>
     </div>
 
-    <h2>Authenticity <span>· Haqiqiylik</span></h2>
-    <div class="authbox"><span id="authEn"></span><em id="authUz"></em></div>
+    <h2><span data-l="en">Authenticity</span><span data-l="uz" class="tx">Haqiqiylik</span></h2>
+    <div class="authbox"><span id="authEn" data-l="en"></span><span id="authUz" data-l="uz" class="tb"></span></div>
 
     <div class="verify">
       <div class="qr-box" id="qr" aria-label="Verification QR"></div>
       <div class="vtext">
-        <b>Verify authenticity · Haqiqiylikni tekshiring</b>
-        <span>Scan to open this document on the official UzLeeder website · Rasmiy saytda ochish uchun skanerlang</span>
+        <b><span data-l="en">Verify authenticity</span><span data-l="uz" class="tx">Haqiqiylikni tekshiring</span></b>
+        <span><span data-l="en">Scan to open this document on the official UzLeeder website</span><span data-l="uz" class="tx">Hujjatni UzLeeder rasmiy saytida ochish uchun skanerlang</span></span>
         <span class="vurl" id="vurl"></span>
       </div>
     </div>
@@ -191,11 +192,11 @@ td.v{font-weight:600;color:var(--ink)}
       <div class="sign">
         <div class="line"></div>
         <div class="nm" id="signer">Mekhriddin Abdualim</div>
-        <div class="rl"><span id="signerRole">Founder &amp; CEO · UzLeeder</span><br><em>Tashkent, Uzbekistan</em></div>
+        <div class="rl"><span id="signerRole"></span><br><em><span data-l="en">Tashkent, Uzbekistan</span><span data-l="uz" class="tx">Toshkent, O'zbekiston</span></em></div>
       </div>
       <div class="stamp"><img src="emblem-stamp.svg" alt="UzLeeder official stamp"/></div>
     </div>
-    <p class="selfnote">UzLeeder Certified is issued by UzLeeder itself. It confirms authorship and delivery by UzLeeder — it is not third-party certification.</p>
+    <p class="selfnote"><span data-l="en">UzLeeder Certified is issued by UzLeeder itself. It confirms authorship and delivery by UzLeeder — it is not third-party certification.</span><span data-l="uz" class="tb">UzLeeder Certified hujjatini UzLeeder o'zi beradi. U ish muallifi va topshiruvchisi UzLeeder ekanini tasdiqlaydi — bu uchinchi tomon sertifikati emas.</span></p>
   </div>
 </section>
 
@@ -206,43 +207,48 @@ td.v{font-weight:600;color:var(--ink)}
   var $ = function (id) { return document.getElementById(id); };
   var q = new URLSearchParams(location.search), slug = (q.get("d") || "").toLowerCase(), preview = q.get("preview") === "1";
   var KIND = {
-    product: { en: "Product Certificate — Authorship &amp; Ownership", uz: "Mahsulot sertifikati — mualliflik va egalik · UzLeeder Certified",
+    product: { en: "Product Certificate — Authorship &amp; Ownership", uz: "Mahsulot sertifikati — mualliflik va egalik",
       st: "This certifies that <span class=\"n\">UzLeeder</span> — the web-development brand of Mekhriddin Abdualim — is the sole author, developer and owner of the product described below.",
       stUz: "Ushbu hujjat quyida keltirilgan mahsulotning yagona muallifi, ishlab chiquvchisi va egasi <b>UzLeeder</b> — Mekhriddin Abdualim brendi ekanini tasdiqlaydi.",
       au: "This certificate confirms the authenticity, authorship and ownership of the product by UzLeeder. Any sale, transfer or licensing is valid only with the written authorization of UzLeeder.",
       auUz: "Ushbu sertifikat mahsulotning haqiqiyligi, mualliflik va egalik huquqi UzLeeder'ga tegishli ekanini tasdiqlaydi. Sotish, o'tkazish yoki litsenziyalash faqat UzLeeder yozma ruxsati bilan amal qiladi." },
-    delivery: { en: "Project Certificate — Delivery &amp; Authorship", uz: "Loyiha sertifikati — topshirish va mualliflik · UzLeeder Certified",
+    delivery: { en: "Project Certificate — Delivery &amp; Authorship", uz: "Loyiha sertifikati — topshirish va mualliflik",
       st: "This certifies that <span class=\"n\">UzLeeder</span> — the web-development brand of Mekhriddin Abdualim — designed, developed and delivered the project described below{client}.",
       stUz: "Ushbu hujjat quyida keltirilgan loyihani <b>UzLeeder</b> — Mekhriddin Abdualim brendi{clientUz} loyihalagani, ishlab chiqqani va topshirganini tasdiqlaydi.",
       au: "This certificate confirms that UzLeeder is the author of the delivered work. Ownership and usage rights of the delivered system follow the agreement with the client.",
       auUz: "Ushbu sertifikat topshirilgan ishning muallifi UzLeeder ekanini tasdiqlaydi. Tizimga egalik va foydalanish huquqlari mijoz bilan tuzilgan kelishuvga muvofiq." }
   };
   var STATUS = { completed: "Completed", production: "Completed · Production-ready", live: "Live · In use", delivered: "Delivered to the client", development: "In development" };
+  var STATUS_UZ = { completed: "Yakunlangan", production: "Yakunlangan · Ishga tayyor", live: "Ishlamoqda · Foydalanishda", delivered: "Mijozga topshirilgan", development: "Ishlab chiqilmoqda" };
+  // English and Uzbek side by side; the page shows one or both (doc-lang.js). No Uzbek text → the English one in every version.
+  var pair = function (en, uz, block) { en = en || ""; uz = uz || ""; if (!uz || uz === en) return en; return '<span data-l="en">' + en + '</span><span data-l="uz" class="' + (block ? "tb" : "tx") + '">' + uz + "</span>"; };
+  var dateTag = function (iso) { return iso ? '<span data-date="' + esc(iso) + '">' + esc(iso) + "</span>" : ""; };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var fmtDate = function (iso) { if (!iso) return ""; var d = new Date(iso + "T12:00:00"); return isNaN(d) ? iso : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); };
   function fail(t, s) { $("state").innerHTML = "<b>" + esc(t) + "</b>" + esc(s || ""); $("state").hidden = false; $("doc").hidden = true; }
-  function row(k, kUz, v) { return v ? '<tr><td class="k">' + esc(k) + (kUz ? " <em>· " + esc(kUz) + "</em>" : "") + '</td><td class="v">' + v + "</td></tr>" : ""; }
+  function row(k, kUz, v) { return v ? '<tr><td class="k">' + pair(esc(k), esc(kUz), true) + '</td><td class="v">' + v + "</td></tr>" : ""; }
 
   function render(doc, isDraft) {
     var K = KIND[doc.kind] || KIND.product;
-    document.title = "UzLeeder Certified — " + (doc.project || "Document");
+    document.documentElement.setAttribute("data-title-en", "UzLeeder Certified — " + (doc.project || "Document"));
+    document.documentElement.setAttribute("data-title-uz", "UzLeeder Certified — " + (doc.project || "Hujjat"));
     $("headFor").textContent = [doc.project, doc.tagline].filter(Boolean).join(" · ");
     $("docTitle").innerHTML = K.en; $("docTitleUz").innerHTML = K.uz;
-    $("docNo").textContent = doc.docNo || "—"; $("docVer").textContent = doc.version || "1.0"; $("docDate").textContent = fmtDate(doc.issued) || "—";
+    $("docNo").textContent = doc.docNo || "—"; $("docVer").textContent = doc.version || "1.0"; $("docDate").innerHTML = dateTag(doc.issued) || "—";
     var client = doc.client ? " for " + esc(doc.client) : "", clientUz = doc.client ? " tomonidan " + esc(doc.client) + " uchun" : "";
     $("stEn").innerHTML = K.st.replace("{client}", client);
     $("stUz").innerHTML = K.stUz.replace("{clientUz}", clientUz);
     $("pName").textContent = doc.project || "";
-    $("pTag").textContent = [doc.tagline, doc.taglineUz].filter(Boolean).join(" — ");
-    $("feats").innerHTML = (doc.features || "").split(/\n+/).map(function (l) { l = l.trim(); if (!l) return ""; var p = l.split("|"); return "<div>" + esc(p[0].trim()) + (p[1] ? " <em>· " + esc(p[1].trim()) + "</em>" : "") + "</div>"; }).join("");
+    $("pTag").innerHTML = pair(esc(doc.tagline), esc(doc.taglineUz));
+    $("feats").innerHTML = (doc.features || "").split(/\n+/).map(function (l) { l = l.trim(); if (!l) return ""; var p = l.split("|"); return "<div><span>" + pair(esc(p[0].trim()), esc((p[1] || "").trim())) + "</span></div>"; }).join("");
     var demo = doc.url ? '<a href="' + esc(doc.url) + '" target="_blank" rel="noopener" style="color:var(--accent)">' + esc(doc.url.replace(/^https?:\/\//, "")) + "</a>" : "";
-    $("facts").innerHTML = row("Status", "Holati", doc.status ? '<span class="badge">' + esc(STATUS[doc.status] || doc.status) + "</span>" : "") +
-      row("Client", "Mijoz", esc(doc.client)) + row("Completion date", "Tayyorlangan sana", esc(fmtDate(doc.completed))) +
-      row("Technologies", "Texnologiyalar", esc(doc.tech)) + row("Live / Demo", "", demo);
-    var rights = row("Ownership", "Egalik huquqi", esc(doc.ownership)) + row("Availability", "Holati", esc(doc.availability)) + row("Price", "Narx", doc.price ? '<span class="big">' + esc(doc.price) + "</span>" : "");
+    $("facts").innerHTML = row("Status", "Holati", doc.status ? '<span class="badge">' + pair(esc(STATUS[doc.status] || doc.status), esc(STATUS_UZ[doc.status])) + "</span>" : "") +
+      row("Client", "Mijoz", esc(doc.client)) + row("Completion date", "Tayyorlangan sana", dateTag(doc.completed)) +
+      row("Technologies", "Texnologiyalar", esc(doc.tech)) + row("Live / Demo", "Sayt / demo", demo);
+    var rights = row("Ownership", "Egalik huquqi", esc(doc.ownership)) + row("Availability", "Mavjudligi", esc(doc.availability)) + row("Price", "Narx", doc.price ? '<span class="big">' + esc(doc.price) + "</span>" : "");
     $("rights").innerHTML = rights; $("ownBox").hidden = !rights;
-    $("authEn").textContent = doc.authEn || K.au; $("authUz").textContent = doc.authUz || K.auUz;
-    $("signer").textContent = doc.signer || "Mekhriddin Abdualim"; $("signerRole").textContent = doc.signerRole || "Founder & CEO · UzLeeder";
+    $("authEn").textContent = doc.authEn || K.au; $("authUz").textContent = doc.authUz || (doc.authEn ? doc.authEn : K.auUz);
+    $("signer").textContent = doc.signer || "Mekhriddin Abdualim";
+    $("signerRole").innerHTML = doc.signerRole ? esc(doc.signerRole) : pair("Founder &amp; CEO · UzLeeder", "Asoschi va bosh direktor · UzLeeder");
     var url = location.origin + "/certified?d=" + encodeURIComponent(doc.slug);
     $("vurl").textContent = url.replace(/^https?:\/\//, "");
     var drawQR = function () {
@@ -252,8 +258,9 @@ td.v{font-weight:600;color:var(--ink)}
     };
     if (window.qrcode) drawQR(); else window.addEventListener("load", drawQR);
     $("bar").hidden = false;
-    $("barText").innerHTML = isDraft ? 'Draft preview — not published<span class="draft-flag">DRAFT</span>' : "UzLeeder Certified · " + esc(doc.docNo || "");
+    $("barText").innerHTML = isDraft ? pair("Draft preview — not published", "Qoralama — hali e'lon qilinmagan") + '<span class="draft-flag">DRAFT</span>' : "UzLeeder Certified · " + esc(doc.docNo || "");
     $("state").hidden = true; $("doc").hidden = false;
+    if (window.DocLang) window.DocLang.refresh();
   }
 
   if (!/^[a-z0-9-]{3,60}$/.test(slug)) return fail("Document not found", "Check the link or scan the QR code again.");

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-uz="UzLeeder — MarketHub · Mahsulot sertifikati">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -41,7 +41,7 @@ body{font-family:'Georgia','Segoe UI',serif;background:#2a2f3a;color:var(--ink);
 .statement em{display:block;color:var(--muted);font-size:.8rem;margin-top:.35rem}
 
 h2{font-family:'Segoe UI',system-ui,sans-serif;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.7rem}
-h2 span{color:var(--muted);font-weight:700;text-transform:none;letter-spacing:.02em;font-style:italic;font-size:.72rem}
+html[data-doc-lang=both] h2 .tx{font-weight:700;font-size:.72rem}
 h2::after{content:'';flex:1;height:1px;background:var(--line)}
 
 .prod{font-family:'Segoe UI',system-ui,sans-serif;font-size:.84rem;color:var(--ink)}
@@ -112,6 +112,7 @@ td.v{font-weight:600;color:var(--ink)}
   .foot{margin-top:.9rem;padding-top:.6rem}
   .stamp{width:86px;height:86px}
   @page{margin:8mm}
+  html[data-doc-lang=both] .doc{zoom:.74}   /* English + Uzbek still fits one A4 page */
 }
 /* header: Bold Red company logo (icon + wordmark) */
 .logo-lockup{display:flex;align-items:center;gap:.75rem;text-align:left}
@@ -122,12 +123,13 @@ td.v{font-weight:600;color:var(--ink)}
 .head-for{font-family:'Segoe UI',system-ui,sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
 @media(max-width:560px){.logo-mark{width:46px;height:42px}.logo-lockup .brand{font-size:1.7rem}}
 </style>
+<script src="/doc-lang.js"></script>
 </head>
 <body>
 
 <div class="bar">
-  <p>Versiya/sanani bosib to'ldiring → keyin Print / Save PDF</p>
-  <button class="btn" onclick="window.print()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
+  <p><span data-l="en">Click the dotted fields to add the version and dates, then print or save as PDF.</span><span data-l="uz">Versiya va sanalarni bosib to'ldiring, so'ng chop eting yoki PDF qilib saqlang.</span></p>
+  <button class="btn" type="button" data-print><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
 </div>
 
 <div class="doc">
@@ -139,59 +141,57 @@ td.v{font-weight:600;color:var(--ink)}
         <svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" fill="none" stroke="#e5243b" stroke-width="7" stroke-miterlimit="10"/><path d="M14 41 24 23l10 18" fill="none" stroke="#1c2233" stroke-width="5.5" stroke-miterlimit="10"/></svg>
         <div class="logo-text"><div class="brand"><span class="uz">Uz</span><span class="lr">Leeder</span></div><div class="brand-sub">For Leaders</div></div>
       </div>
-      <div class="head-for">MarketHub · B2B Travel Portal</div>
-      <div class="doctitle">Product Certificate — Authorship &amp; Ownership<small>Mahsulot sertifikati — mualliflik va egalik · UzLeeder Certified</small></div>
+      <div class="head-for">MarketHub · <span data-l="en">B2B Travel Portal</span><span data-l="uz" class="tx">B2B sayohat portali</span></div>
+      <div class="doctitle"><span data-l="en">Product Certificate — Authorship &amp; Ownership</span><span data-l="uz" class="tb">Mahsulot sertifikati — mualliflik va egalik</span><small>UzLeeder Certified</small></div>
     </div>
 
     <div class="meta">
-      <span>Certificate №: <span class="fill" contenteditable="true" data-ph="UZL-…">UZL-MH-2026-01</span></span>
-      <span>Version: <span class="fill" contenteditable="true" data-ph="1.0">1.0</span></span>
-      <span>Issued / Sana: <b id="today"></b></span>
+      <span><span data-l="en">Certificate No.</span><span data-l="uz" class="tx">Sertifikat №</span>: <span class="fill" contenteditable="true" data-ph="UZL-…">UZL-MH-2026-01</span></span>
+      <span><span data-l="en">Version</span><span data-l="uz" class="tx">Versiya</span>: <span class="fill" contenteditable="true" data-ph="1.0">1.0</span></span>
+      <span><span data-l="en">Issued</span><span data-l="uz" class="tx">Berilgan sana</span>: <b data-date="today"></b></span>
     </div>
 
-    <p class="statement">This certifies that <span class="n">UzLeeder</span> — the web-development brand of Mekhriddin Abdualim — is the sole author, developer and owner of the platform described below.
-      <em>Ushbu hujjat quyida keltirilgan platformaning yagona muallifi, ishlab chiquvchisi va egasi <b>UzLeeder</b> — Mekhriddin Abdualim brendi ekanini tasdiqlaydi.</em></p>
+    <p class="statement"><span data-l="en">This certifies that <span class="n">UzLeeder</span> — the web-development brand of Mekhriddin Abdualim — is the sole author, developer and owner of the platform described below.</span><span data-l="uz" class="tb">Ushbu hujjat quyida tavsiflangan platformaning yagona muallifi, ishlab chiquvchisi va egasi <span class="n">UzLeeder</span> — Mekhriddin Abdualimning veb-ishlab chiqish brendi ekanini tasdiqlaydi.</span></p>
 
-    <h2>Product <span>· Mahsulot</span></h2>
+    <h2><span data-l="en">Product</span><span data-l="uz" class="tx">Mahsulot</span></h2>
     <div class="prod">
       <div class="pname">MarketHub</div>
-      <div class="ptag">B2B Travel Booking Portal — sayohat agentliklari uchun B2B bron platformasi</div>
+      <div class="ptag"><span data-l="en">B2B travel booking portal for travel agencies</span><span data-l="uz" class="tx">Sayohat agentliklari uchun B2B bron platformasi</span></div>
       <div class="feats">
-        <div>B2B marketplace: agencies ↔ suppliers <em>· agentlik va yetkazib beruvchilar</em></div>
-        <div>Hotels, tours, flights &amp; transfers <em>· mehmonxona, tur, aviabilet</em></div>
-        <div>Real-time inventory &amp; availability <em>· jonli mavjudlik</em></div>
-        <div>Booking &amp; reservation management <em>· bron boshqaruvi</em></div>
-        <div>Role-based accounts (admin / supplier / agency) <em>· rolli hisoblar</em></div>
-        <div>Dashboards &amp; analytics <em>· boshqaruv panellari</em></div>
-        <div>Commission &amp; pricing management <em>· komissiya va narx</em></div>
-        <div>Multi-currency &amp; multi-language <em>· ko'p valyuta va til</em></div>
-        <div>Invoices &amp; booking history <em>· hisob-fakturalar va tarix</em></div>
-        <div>Secure authentication &amp; database <em>· xavfsiz kirish va baza</em></div>
+        <div><span><span data-l="en">B2B marketplace: agencies ↔ suppliers</span><span data-l="uz" class="tx">B2B bozor: agentliklar ↔ yetkazib beruvchilar</span></span></div>
+        <div><span><span data-l="en">Hotels, tours, flights &amp; transfers</span><span data-l="uz" class="tx">Mehmonxona, tur, aviachipta va transfer</span></span></div>
+        <div><span><span data-l="en">Real-time inventory &amp; availability</span><span data-l="uz" class="tx">Jonli zaxira va mavjudlik</span></span></div>
+        <div><span><span data-l="en">Booking &amp; reservation management</span><span data-l="uz" class="tx">Bron va buyurtmalarni boshqarish</span></span></div>
+        <div><span><span data-l="en">Role-based accounts (admin / supplier / agency)</span><span data-l="uz" class="tx">Rolli hisoblar (admin / yetkazib beruvchi / agentlik)</span></span></div>
+        <div><span><span data-l="en">Dashboards &amp; analytics</span><span data-l="uz" class="tx">Boshqaruv panellari va tahlil</span></span></div>
+        <div><span><span data-l="en">Commission &amp; pricing management</span><span data-l="uz" class="tx">Komissiya va narxlarni boshqarish</span></span></div>
+        <div><span><span data-l="en">Multi-currency &amp; multi-language</span><span data-l="uz" class="tx">Ko'p valyuta va ko'p til</span></span></div>
+        <div><span><span data-l="en">Invoices &amp; booking history</span><span data-l="uz" class="tx">Hisob-fakturalar va bronlar tarixi</span></span></div>
+        <div><span><span data-l="en">Secure authentication &amp; database</span><span data-l="uz" class="tx">Xavfsiz kirish va ma'lumotlar bazasi</span></span></div>
       </div>
       <table style="margin-top:.6rem">
-        <tr><td class="k">Status <em>· Holati</em></td><td class="v"><span class="badge">Completed · Production-ready</span></td></tr>
-        <tr><td class="k">Completion date <em>· Tayyorlangan sana</em></td><td class="v"><span class="fill" contenteditable="true">August 10, 2026 · 10-avgust</span></td></tr>
-        <tr><td class="k">Technologies <em>· Texnologiyalar</em></td><td class="v">HTML · CSS · JavaScript · Node.js · Database · REST API</td></tr>
-        <tr><td class="k">Demo / Preview</td><td class="v"><span class="fill" contenteditable="true" data-ph="https://…"></span></td></tr>
+        <tr><td class="k"><span data-l="en">Status</span><span data-l="uz" class="tb">Holati</span></td><td class="v"><span class="badge"><span data-l="en">Completed · Production-ready</span><span data-l="uz" class="tx">Tayyor · Ishga tushirishga tayyor</span></span></td></tr>
+        <tr><td class="k"><span data-l="en">Completion date</span><span data-l="uz" class="tb">Tayyorlangan sana</span></td><td class="v"><span class="fill" contenteditable="true" data-en="August 10, 2026" data-uz="2026-yil 10-avgust">August 10, 2026</span></td></tr>
+        <tr><td class="k"><span data-l="en">Technologies</span><span data-l="uz" class="tb">Texnologiyalar</span></td><td class="v">HTML · CSS · JavaScript · Node.js · Database · REST API</td></tr>
+        <tr><td class="k"><span data-l="en">Demo / preview</span><span data-l="uz" class="tb">Demo / ko'rish</span></td><td class="v"><span class="fill" contenteditable="true" data-ph="https://…"></span></td></tr>
       </table>
     </div>
 
-    <h2>Licensing &amp; Sale <span>· Litsenziya va sotuv</span></h2>
+    <h2><span data-l="en">Licensing &amp; sale</span><span data-l="uz" class="tx">Litsenziya va sotuv</span></h2>
     <table>
-      <tr><td class="k">Ownership <em>· Egalik huquqi</em></td><td class="v">UzLeeder — Mekhriddin Abdualim (100%)</td></tr>
-      <tr><td class="k">Availability <em>· Holati</em></td><td class="v">Available for sale / licensing — <em>sotuvga tayyor</em></td></tr>
-      <tr><td class="k">Price <em>· Narx</em></td><td class="v big">$2500+ <span style="font-weight:600;color:var(--muted);font-size:.82rem">or negotiable · yoki kelishamiz</span></td></tr>
+      <tr><td class="k"><span data-l="en">Ownership</span><span data-l="uz" class="tb">Egalik huquqi</span></td><td class="v">UzLeeder — Mekhriddin Abdualim (100%)</td></tr>
+      <tr><td class="k"><span data-l="en">Availability</span><span data-l="uz" class="tb">Holati</span></td><td class="v"><span data-l="en">Available for sale or licensing</span><span data-l="uz" class="tb">Sotuv yoki litsenziya uchun tayyor</span></td></tr>
+      <tr><td class="k"><span data-l="en">Price</span><span data-l="uz" class="tb">Narx</span></td><td class="v big">$2500+ <span style="font-weight:600;color:var(--muted);font-size:.82rem"><span data-l="en">or by agreement</span><span data-l="uz" class="tx">yoki kelishuv asosida</span></span></td></tr>
     </table>
 
-    <h2>Authenticity <span>· Haqiqiylik</span></h2>
-    <div class="authbox">This certificate confirms the authenticity, authorship and ownership of the MarketHub platform by UzLeeder. Any sale, transfer or licensing of this product is valid only with the written authorization of UzLeeder.
-      <em>Ushbu sertifikat MarketHub platformasining haqiqiyligi, mualliflik va egalik huquqi UzLeeder'ga tegishli ekanini tasdiqlaydi. Mahsulotni sotish, o'tkazish yoki litsenziyalash faqat UzLeeder yozma ruxsati bilan amal qiladi.</em></div>
+    <h2><span data-l="en">Authenticity</span><span data-l="uz" class="tx">Haqiqiylik</span></h2>
+    <div class="authbox"><span data-l="en">This certificate confirms the authenticity, authorship and ownership of the MarketHub platform by UzLeeder. Any sale, transfer or licensing of this product is valid only with the written authorization of UzLeeder.</span><span data-l="uz" class="tb">Ushbu sertifikat MarketHub platformasining haqiqiyligini hamda unga bo'lgan mualliflik va egalik huquqi UzLeeder'ga tegishli ekanini tasdiqlaydi. Mahsulotni sotish, boshqa shaxsga o'tkazish yoki litsenziyalash faqat UzLeeder'ning yozma ruxsati bilan haqiqiy hisoblanadi.</span></div>
 
     <div class="verify">
       <svg class="qr-svg" viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Verification QR"><path fill="#fff" d="M0 0h37v37h-37z"/><path stroke="#0d1b3e" d="M2 2.5h7M13 2.5h3M17 2.5h1M19 2.5h3M23 2.5h3M28 2.5h7M2 3.5h1M8 3.5h1M11 3.5h2M15 3.5h3M20 3.5h1M22 3.5h2M25 3.5h2M28 3.5h1M34 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M13 4.5h3M18 4.5h1M20 4.5h2M25 4.5h1M28 4.5h1M30 4.5h3M34 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M12 5.5h11M24 5.5h2M28 5.5h1M30 5.5h3M34 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M13 6.5h1M15 6.5h2M20 6.5h3M25 6.5h1M28 6.5h1M30 6.5h3M34 6.5h1M2 7.5h1M8 7.5h1M10 7.5h1M12 7.5h1M15 7.5h1M17 7.5h2M20 7.5h2M23 7.5h2M28 7.5h1M34 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h1M26 8.5h1M28 8.5h7M12 9.5h3M17 9.5h4M23 9.5h4M2 10.5h1M5 10.5h1M7 10.5h2M10 10.5h4M15 10.5h2M18 10.5h1M23 10.5h1M25 10.5h3M29 10.5h1M2 11.5h1M4 11.5h2M7 11.5h1M12 11.5h1M14 11.5h2M18 11.5h3M22 11.5h1M26 11.5h4M33 11.5h2M4 12.5h1M6 12.5h4M12 12.5h1M14 12.5h3M18 12.5h1M20 12.5h2M24 12.5h1M27 12.5h1M29 12.5h2M32 12.5h1M34 12.5h1M3 13.5h2M6 13.5h1M9 13.5h2M12 13.5h1M15 13.5h1M20 13.5h1M23 13.5h1M26 13.5h3M30 13.5h2M34 13.5h1M2 14.5h2M5 14.5h5M14 14.5h1M16 14.5h1M18 14.5h1M20 14.5h3M24 14.5h1M27 14.5h2M31 14.5h1M33 14.5h1M4 15.5h1M6 15.5h1M9 15.5h1M11 15.5h1M14 15.5h4M19 15.5h2M22 15.5h3M26 15.5h3M30 15.5h2M33 15.5h2M2 16.5h2M6 16.5h4M13 16.5h1M17 16.5h2M20 16.5h2M25 16.5h4M30 16.5h1M32 16.5h2M2 17.5h1M4 17.5h1M7 17.5h1M10 17.5h3M16 17.5h1M18 17.5h2M22 17.5h4M28 17.5h1M33 17.5h1M3 18.5h3M8 18.5h1M12 18.5h3M17 18.5h1M19 18.5h1M22 18.5h5M28 18.5h1M30 18.5h2M33 18.5h1M2 19.5h6M9 19.5h1M11 19.5h1M18 19.5h3M22 19.5h1M24 19.5h3M29 19.5h1M31 19.5h1M33 19.5h1M2 20.5h3M8 20.5h3M12 20.5h5M19 20.5h1M22 20.5h2M26 20.5h3M32 20.5h3M3 21.5h1M5 21.5h1M11 21.5h2M16 21.5h3M21 21.5h1M24 21.5h4M29 21.5h1M33 21.5h1M2 22.5h4M7 22.5h2M14 22.5h2M17 22.5h1M19 22.5h1M21 22.5h2M26 22.5h2M29 22.5h1M33 22.5h2M4 23.5h1M6 23.5h2M10 23.5h2M14 23.5h1M17 23.5h1M19 23.5h1M21 23.5h1M23 23.5h1M26 23.5h3M31 23.5h1M33 23.5h2M2 24.5h2M5 24.5h2M8 24.5h4M13 24.5h4M18 24.5h1M21 24.5h1M23 24.5h1M26 24.5h1M28 24.5h2M34 24.5h1M3 25.5h1M6 25.5h2M10 25.5h1M12 25.5h1M14 25.5h1M16 25.5h2M21 25.5h3M25 25.5h2M28 25.5h1M31 25.5h1M33 25.5h1M2 26.5h1M5 26.5h1M8 26.5h3M13 26.5h1M15 26.5h1M18 26.5h2M23 26.5h8M33 26.5h1M10 27.5h2M14 27.5h1M19 27.5h1M21 27.5h6M30 27.5h2M34 27.5h1M2 28.5h7M11 28.5h1M13 28.5h1M16 28.5h1M18 28.5h3M22 28.5h1M24 28.5h1M26 28.5h1M28 28.5h1M30 28.5h3M2 29.5h1M8 29.5h1M10 29.5h1M12 29.5h1M15 29.5h1M18 29.5h7M26 29.5h1M30 29.5h1M2 30.5h1M4 30.5h3M8 30.5h1M14 30.5h1M16 30.5h1M20 30.5h3M26 30.5h6M34 30.5h1M2 31.5h1M4 31.5h3M8 31.5h1M10 31.5h2M14 31.5h1M17 31.5h5M24 31.5h1M26 31.5h1M28 31.5h1M30 31.5h1M32 31.5h2M2 32.5h1M4 32.5h3M8 32.5h1M13 32.5h6M20 32.5h4M27 32.5h1M30 32.5h2M34 32.5h1M2 33.5h1M8 33.5h1M12 33.5h3M19 33.5h8M2 34.5h7M10 34.5h1M13 34.5h2M17 34.5h2M21 34.5h3M25 34.5h2M28 34.5h1M30 34.5h2M33 34.5h1"/></svg>
       <div class="vtext">
-        <b>Verify authenticity · Haqiqiylikni tekshiring</b>
-        <span>Scan to open the official certificate · Skanerlab rasmiy sertifikatni oching</span>
+        <b><span data-l="en">Verify authenticity</span><span data-l="uz" class="tx">Haqiqiylikni tekshiring</span></b>
+        <span><span data-l="en">Scan to open the official certificate</span><span data-l="uz" class="tx">Rasmiy sertifikatni ochish uchun skanerlang</span></span>
         <span class="vurl">uzleeder.uz/certificate-markethub.html</span>
       </div>
     </div>
@@ -201,7 +201,7 @@ td.v{font-weight:600;color:var(--ink)}
         <img class="sig" src="sign-founder.png" alt="Signature of Mekhriddin Abdualim, Founder of UzLeeder"/>
         <div class="line"></div>
         <div class="nm">Mekhriddin Abdualim</div>
-        <div class="rl">Founder &amp; Author · UzLeeder<br><em>Muallif · Tashkent, Uzbekistan</em></div>
+        <div class="rl"><span data-l="en">Founder &amp; Author · UzLeeder</span><span data-l="uz" class="tx">Asoschi va muallif · UzLeeder</span><br><em><span data-l="en">Tashkent, Uzbekistan</span><span data-l="uz" class="tx">Toshkent, O'zbekiston</span></em></div>
       </div>
       <div class="stamp"><img src="emblem-stamp.svg" alt="UzLeeder official stamp"/></div>
     </div>
@@ -209,10 +209,6 @@ td.v{font-weight:600;color:var(--ink)}
   </div>
 </div>
 
-<script>
-  var d=new Date(),m=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  document.getElementById("today").textContent=m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
-</script>
 <script src="/print-kit.js" defer></script>
 </body>
 </html>

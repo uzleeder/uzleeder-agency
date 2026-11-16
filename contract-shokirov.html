@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-uz="UzLeeder — Shokirov Academy · Loyihani topshirish dalolatnomasi">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -39,13 +39,13 @@ body{font-family:'Georgia','Segoe UI',serif;background:#2a2f3a;color:var(--ink);
 .meta b{color:var(--ink)}
 
 h2{font-family:'Segoe UI',system-ui,sans-serif;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.7rem}
-h2 span{color:var(--muted);font-weight:700;text-transform:none;letter-spacing:.02em;font-style:italic;font-size:.72rem}
+html[data-doc-lang=both] h2 .tx{font-weight:700;font-size:.72rem}
 h2::after{content:'';flex:1;height:1px;background:var(--line)}
 
 .parties{display:grid;grid-template-columns:1fr 1fr;gap:1rem;font-family:'Segoe UI',system-ui,sans-serif}
 .party{border:1px solid var(--line);border-radius:8px;padding:.8rem .9rem;background:#fff}
 .party .role{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.party .role em{color:var(--muted);font-weight:700;font-style:normal}
+.party .role .tx{font-style:normal}
 .party .nm{font-size:.98rem;font-weight:800;color:var(--navy);margin:.2rem 0}
 .party .dt{font-size:.78rem;color:var(--muted);line-height:1.5}
 
@@ -118,6 +118,7 @@ td.v{font-weight:600;color:var(--ink)}
   .foot{margin-top:.9rem;padding-top:.6rem;break-inside:avoid}
   .stamp{width:88px;height:88px}
   @page{margin:10mm}
+  html[data-doc-lang=both] .sheet{zoom:.95}   /* English + Uzbek: still two A4 pages */
 }
 /* header: Bold Red company logo (icon + wordmark) */
 .logo-lockup{display:flex;align-items:center;gap:.75rem;text-align:left}
@@ -137,12 +138,13 @@ td.v{font-weight:600;color:var(--ink)}
 .partner-text span{display:block;font-family:'Segoe UI',system-ui,sans-serif;font-size:.6rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
 @media(max-width:560px){.cobrand-lockup .logo-lockup .brand{font-size:1.45rem}.partner-text b{font-size:1.2rem}.cobrand-lockup .logo-mark,.partner-lockup .badge-sma{width:40px;height:38px}}
 </style>
+<script src="/doc-lang.js"></script>
 </head>
 <body>
 
 <div class="bar">
-  <p>Dotted maydonlarni bosib to'ldiring (sana, to'lov, mijoz vakili) → keyin Print / Save PDF</p>
-  <button class="btn" onclick="window.print()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
+  <p><span data-l="en">Click the dotted fields to add the dates, payment and client details, then print or save as PDF.</span><span data-l="uz">Sana, to'lov va mijoz ma'lumotlarini nuqtali maydonlarga kiriting, so'ng chop eting yoki PDF qilib saqlang.</span></p>
+  <button class="btn" type="button" data-print><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
 </div>
 
 <div class="doc">
@@ -168,56 +170,56 @@ td.v{font-weight:600;color:var(--ink)}
         <div class="partner-text"><b>Shokirov</b><span>Math Academy</span></div>
       </div>
       </div>
-      <div class="head-for">Partnership · Hamkorlik</div>
-      <div class="doctitle">Project Completion Certificate<small>Loyiha topshirish dalolatnomasi · UzLeeder Certified</small></div>
+      <div class="head-for"><span data-l="en">Partnership</span><span data-l="uz" class="tx">Hamkorlik</span></div>
+      <div class="doctitle"><span data-l="en">Project Completion Certificate</span><span data-l="uz" class="tb">Loyihani topshirish dalolatnomasi</span><small>UzLeeder Certified</small></div>
     </div>
 
     <div class="meta">
-      <span>Contract №: <span class="fill" contenteditable="true" data-ph="UZL-…">UZL-SHK-2026-01</span></span>
-      <span>Issued / Sana: <b id="today"></b></span>
+      <span><span data-l="en">Contract No.</span><span data-l="uz" class="tx">Shartnoma №</span>: <span class="fill" contenteditable="true" data-ph="UZL-…">UZL-SHK-2026-01</span></span>
+      <span><span data-l="en">Issued</span><span data-l="uz" class="tx">Berilgan sana</span>: <b data-date="today"></b></span>
     </div>
 
-    <h2>Parties <span>· Tomonlar</span></h2>
+    <h2><span data-l="en">Parties</span><span data-l="uz" class="tx">Tomonlar</span></h2>
     <div class="parties">
       <div class="party">
-        <div class="role">Contractor <em>· Bajaruvchi</em></div>
+        <div class="role"><span data-l="en">Contractor</span><span data-l="uz" class="tx">Bajaruvchi</span></div>
         <div class="nm">UzLeeder — Mekhriddin Abdualim</div>
-        <div class="dt">Founder &amp; Web Developer<br>Tashkent, Uzbekistan<br>uzleeder@gmail.com · +998 91 639 51 10</div>
+        <div class="dt"><span data-l="en">Founder &amp; Web Developer<br>Tashkent, Uzbekistan</span><span data-l="uz" class="tb">Asoschi va veb-dasturchi<br>Toshkent, O'zbekiston</span><div>uzleeder@gmail.com · +998 91 639 51 10</div></div>
       </div>
       <div class="party">
-        <div class="role">Client <em>· Buyurtmachi</em></div>
+        <div class="role"><span data-l="en">Client</span><span data-l="uz" class="tx">Buyurtmachi</span></div>
         <div class="nm">Shokirov Manuchehr</div>
-        <div class="dt">Shokirov Math Academy · Math teacher<br>38-maktab, Sariasiya, Surxondaryo<br>
-          Tel: <span class="fill" contenteditable="true" data-ph="+998 …">88 194 04 20</span> · Telegram: @MSH_MATIMATIK</div>
+        <div class="dt"><span data-l="en">Shokirov Math Academy · Math teacher<br>School No. 38, Sariosiyo, Surxondaryo</span><span data-l="uz" class="tb">Shokirov Math Academy · matematika o'qituvchisi<br>38-maktab, Sariosiyo, Surxondaryo</span>
+          <div><span data-l="en">Phone</span><span data-l="uz" class="tx">Tel.</span>: <span class="fill" contenteditable="true" data-ph="+998 …">88 194 04 20</span> · Telegram: @MSH_MATIMATIK</div></div>
       </div>
     </div>
 
-    <h2>Project <span>· Loyiha</span></h2>
+    <h2><span data-l="en">Project</span><span data-l="uz" class="tx">Loyiha</span></h2>
     <div class="scope">
-      <p><b>Shokirov Math Academy — Web Platform</b> <em>(landing + boshqaruv paneli / management platform)</em></p>
+      <p><b>Shokirov Math Academy — <span data-l="en">Web Platform</span><span data-l="uz">veb-platforma</span></b> <span data-l="en">(landing website + management platform)</span><span data-l="uz" class="tx">(sayt + boshqaruv platformasi)</span></p>
       <ul>
-        <li>Modern responsive landing website <em>· zamonaviy moslashuvchan sayt</em></li>
-        <li>Teacher panel — groups, students, schedule <em>· o'qituvchi paneli</em></li>
-        <li>Student panel — courses, progress, payments <em>· o'quvchi paneli</em></li>
-        <li>Online registration &amp; course/pricing management <em>· onlayn ro'yxat va narx boshqaruvi</em></li>
-        <li>Secure authentication + Supabase (PostgreSQL) database <em>· xavfsiz kirish va ma'lumotlar bazasi</em></li>
-        <li>Multi-language &amp; dark/light theme <em>· ko'p tillilik va mavzu</em></li>
+        <li><span><span data-l="en">Modern responsive landing website</span><span data-l="uz" class="tx">Zamonaviy, barcha ekranlarga mos sayt</span></span></li>
+        <li><span><span data-l="en">Teacher panel — groups, students, schedule</span><span data-l="uz" class="tx">O'qituvchi paneli — guruhlar, o'quvchilar, jadval</span></span></li>
+        <li><span><span data-l="en">Student panel — courses, progress, payments</span><span data-l="uz" class="tx">O'quvchi paneli — kurslar, natijalar, to'lovlar</span></span></li>
+        <li><span><span data-l="en">Online registration &amp; course and price management</span><span data-l="uz" class="tx">Onlayn ro'yxatdan o'tish, kurs va narxlarni boshqarish</span></span></li>
+        <li><span><span data-l="en">Secure sign-in + Supabase (PostgreSQL) database</span><span data-l="uz" class="tx">Xavfsiz kirish va Supabase (PostgreSQL) ma'lumotlar bazasi</span></span></li>
+        <li><span><span data-l="en">Multiple languages &amp; dark / light theme</span><span data-l="uz" class="tx">Bir necha til va qorong'i / yorug' mavzu</span></span></li>
       </ul>
       <table style="margin-top:.5rem">
-        <tr><td class="k">Live URL <em>· Sayt manzili</em></td><td class="v"><span class="fill" contenteditable="true" data-ph="https://…">shokirov-academy.vercel.app</span></td></tr>
-        <tr><td class="k">Technologies <em>· Texnologiyalar</em></td><td class="v">HTML · CSS · JavaScript · Supabase · PostgreSQL · Auth</td></tr>
+        <tr><td class="k"><span data-l="en">Live URL</span><span data-l="uz" class="tb">Sayt manzili</span></td><td class="v"><span class="fill" contenteditable="true" data-ph="https://…">shokirov-academy.vercel.app</span></td></tr>
+        <tr><td class="k"><span data-l="en">Technologies</span><span data-l="uz" class="tb">Texnologiyalar</span></td><td class="v">HTML · CSS · JavaScript · Supabase · PostgreSQL · Auth</td></tr>
       </table>
     </div>
 
-    <h2>Timeline &amp; Payment <span>· Muddat va to'lov</span></h2>
+    <h2><span data-l="en">Timeline &amp; payment</span><span data-l="uz" class="tx">Muddat va to'lov</span></h2>
     <table>
-      <tr><td class="k">Start date <em>· Boshlangan sana</em></td><td class="v"><span class="fill" contenteditable="true">July 1, 2026 · 1-iyul</span></td></tr>
-      <tr><td class="k">Delivery date <em>· Topshirilgan sana</em></td><td class="v"><span class="fill" contenteditable="true">August 1, 2026 · 1-avgust</span></td></tr>
-      <tr><td class="k">Duration <em>· Bajarilish muddati</em></td><td class="v"><span class="fill" contenteditable="true">1 month · 1 oy</span></td></tr>
-      <tr><td class="k">Total cost <em>· Umumiy narx</em></td><td class="v big">$800</td></tr>
-      <tr><td class="k">Payment status <em>· To'lov holati</em></td><td class="v"><span class="fill" contenteditable="true">Paid in full · To'liq to'langan</span></td></tr>
-      <tr><td class="k">Payment method <em>· To'lov usuli</em></td><td class="v"><span class="fill" contenteditable="true">Bank card · Karta</span></td></tr>
-      <tr><td class="k">Payment date <em>· To'lov sanasi</em></td><td class="v"><span class="fill" contenteditable="true">August 8, 2026 · 8-avgust</span></td></tr>
+      <tr><td class="k"><span data-l="en">Start date</span><span data-l="uz" class="tb">Boshlangan sana</span></td><td class="v"><span class="fill" contenteditable="true" data-en="July 1, 2026" data-uz="2026-yil 1-iyul">July 1, 2026</span></td></tr>
+      <tr><td class="k"><span data-l="en">Delivery date</span><span data-l="uz" class="tb">Topshirilgan sana</span></td><td class="v"><span class="fill" contenteditable="true" data-en="August 1, 2026" data-uz="2026-yil 1-avgust">August 1, 2026</span></td></tr>
+      <tr><td class="k"><span data-l="en">Duration</span><span data-l="uz" class="tb">Bajarilish muddati</span></td><td class="v"><span class="fill" contenteditable="true" data-en="1 month" data-uz="1 oy">1 month</span></td></tr>
+      <tr><td class="k"><span data-l="en">Total cost</span><span data-l="uz" class="tb">Umumiy narx</span></td><td class="v big">$800</td></tr>
+      <tr><td class="k"><span data-l="en">Payment status</span><span data-l="uz" class="tb">To'lov holati</span></td><td class="v"><span class="fill" contenteditable="true" data-en="Paid in full" data-uz="To'liq to'langan">Paid in full</span></td></tr>
+      <tr><td class="k"><span data-l="en">Payment method</span><span data-l="uz" class="tb">To'lov usuli</span></td><td class="v"><span class="fill" contenteditable="true" data-en="Bank card" data-uz="Bank kartasi">Bank card</span></td></tr>
+      <tr><td class="k"><span data-l="en">Payment date</span><span data-l="uz" class="tb">To'lov sanasi</span></td><td class="v"><span class="fill" contenteditable="true" data-en="August 8, 2026" data-uz="2026-yil 8-avgust">August 8, 2026</span></td></tr>
     </table>
 
   </div><!-- /sheet 1 -->
@@ -225,29 +227,28 @@ td.v{font-weight:600;color:var(--ink)}
   <div class="sheet">
     <img class="watermark" src="logo-mark.svg" alt="" aria-hidden="true"/>
 
-    <h2>Technical Support &amp; Maintenance <span>· Texnik xizmat va qo'llab-quvvatlash</span></h2>
+    <h2><span data-l="en">Technical support &amp; maintenance</span><span data-l="uz" class="tx">Texnik xizmat va qo'llab-quvvatlash</span></h2>
     <div class="scope">
       <ul>
-        <li>Hosting &amp; deployment (Vercel) <em>· hosting va joylashtirish</em></li>
-        <li>Bug fixes &amp; stability updates <em>· xatoliklarni tuzatish va barqarorlik</em></li>
-        <li>Content, course &amp; price updates on request <em>· kontent va narx yangilash</em></li>
-        <li>Support via Telegram / phone <em>· Telegram va telefon orqali yordam</em></li>
+        <li><span><span data-l="en">Hosting &amp; deployment (Vercel)</span><span data-l="uz" class="tx">Hosting va joylashtirish (Vercel)</span></span></li>
+        <li><span><span data-l="en">Bug fixes &amp; stability updates</span><span data-l="uz" class="tx">Xatolarni tuzatish va barqarorlik yangilanishlari</span></span></li>
+        <li><span><span data-l="en">Content, course &amp; price updates on request</span><span data-l="uz" class="tx">So'rov bo'yicha kontent, kurs va narxlarni yangilash</span></span></li>
+        <li><span><span data-l="en">Support via Telegram and phone</span><span data-l="uz" class="tx">Telegram va telefon orqali yordam</span></span></li>
       </ul>
       <table style="margin-top:.5rem">
-        <tr><td class="k">Support period <em>· Xizmat muddati</em></td><td class="v"><span class="fill" contenteditable="true">Unlimited · Cheksiz</span></td></tr>
-        <tr><td class="k">Support fee <em>· Xizmat haqi</em></td><td class="v"><span class="fill" contenteditable="true">Free for clients · Mijozlar uchun bepul</span></td></tr>
+        <tr><td class="k"><span data-l="en">Support period</span><span data-l="uz" class="tb">Xizmat muddati</span></td><td class="v"><span class="fill" contenteditable="true" data-en="Unlimited" data-uz="Cheksiz">Unlimited</span></td></tr>
+        <tr><td class="k"><span data-l="en">Support fee</span><span data-l="uz" class="tb">Xizmat haqi</span></td><td class="v"><span class="fill" contenteditable="true" data-en="Free for clients" data-uz="Mijozlar uchun bepul">Free for clients</span></td></tr>
       </table>
     </div>
 
-    <h2>Acceptance <span>· Qabul qilish</span></h2>
-    <div class="statement">The Client confirms that the web platform described above has been fully developed, delivered, tested and accepted. The Contractor confirms the agreed payment has been received in full. Both parties have no mutual claims.
-      <em>Buyurtmachi yuqorida ko'rsatilgan veb-platforma to'liq ishlab chiqilgani, topshirilgani va qabul qilinganini tasdiqlaydi. Bajaruvchi kelishilgan to'lov to'liq qabul qilinganini tasdiqlaydi. Tomonlarning bir-biriga da'vosi yo'q.</em></div>
+    <h2><span data-l="en">Acceptance</span><span data-l="uz" class="tx">Qabul qilish</span></h2>
+    <div class="statement"><span data-l="en">The Client confirms that the web platform described above has been fully developed, delivered, tested and accepted. The Contractor confirms that the agreed payment has been received in full. The parties have no claims against each other.</span><span data-l="uz" class="tb">Buyurtmachi yuqorida tavsiflangan veb-platforma to'liq ishlab chiqilgani, topshirilgani, sinovdan o'tkazilgani va qabul qilinganini tasdiqlaydi. Bajaruvchi kelishilgan to'lov to'liq olinganini tasdiqlaydi. Tomonlarning bir-biriga da'vosi yo'q.</span></div>
 
     <div class="verify">
       <svg class="qr-svg" viewBox="0 0 33 33" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="Verification QR"><path fill="#fff" d="M0 0h33v33h-33z"/><path stroke="#0d1b3e" d="M2 2.5h7M12 2.5h2M17 2.5h1M19 2.5h3M24 2.5h7M2 3.5h1M8 3.5h1M11 3.5h1M13 3.5h1M15 3.5h3M20 3.5h1M22 3.5h1M24 3.5h1M30 3.5h1M2 4.5h1M4 4.5h3M8 4.5h1M17 4.5h1M19 4.5h4M24 4.5h1M26 4.5h3M30 4.5h1M2 5.5h1M4 5.5h3M8 5.5h1M11 5.5h2M20 5.5h1M24 5.5h1M26 5.5h3M30 5.5h1M2 6.5h1M4 6.5h3M8 6.5h1M12 6.5h1M14 6.5h1M16 6.5h3M24 6.5h1M26 6.5h3M30 6.5h1M2 7.5h1M8 7.5h1M10 7.5h4M17 7.5h1M20 7.5h2M24 7.5h1M30 7.5h1M2 8.5h7M10 8.5h1M12 8.5h1M14 8.5h1M16 8.5h1M18 8.5h1M20 8.5h1M22 8.5h1M24 8.5h7M11 9.5h2M18 9.5h2M21 9.5h1M2 10.5h1M5 10.5h1M7 10.5h2M10 10.5h2M13 10.5h4M23 10.5h1M25 10.5h1M2 11.5h1M6 11.5h2M9 11.5h1M11 11.5h1M13 11.5h2M18 11.5h3M22 11.5h3M27 11.5h1M30 11.5h1M2 12.5h1M7 12.5h2M11 12.5h1M13 12.5h4M18 12.5h4M23 12.5h1M25 12.5h5M2 13.5h2M6 13.5h1M9 13.5h3M13 13.5h5M25 13.5h1M28 13.5h2M2 14.5h1M5 14.5h6M13 14.5h1M15 14.5h1M17 14.5h3M21 14.5h4M27 14.5h1M29 14.5h2M2 15.5h4M10 15.5h1M14 15.5h1M16 15.5h1M19 15.5h1M21 15.5h1M23 15.5h1M2 16.5h2M5 16.5h2M8 16.5h6M16 16.5h1M19 16.5h2M23 16.5h8M2 17.5h3M6 17.5h2M9 17.5h1M11 17.5h1M13 17.5h1M15 17.5h1M19 17.5h2M23 17.5h1M26 17.5h2M29 17.5h1M3 18.5h1M5 18.5h2M8 18.5h1M12 18.5h1M17 18.5h1M19 18.5h1M23 18.5h1M29 18.5h1M5 19.5h2M9 19.5h1M12 19.5h3M16 19.5h1M18 19.5h1M23 19.5h3M27 19.5h1M30 19.5h1M2 20.5h1M5 20.5h1M8 20.5h1M10 20.5h3M14 20.5h1M19 20.5h2M23 20.5h2M29 20.5h2M6 21.5h1M11 21.5h3M16 21.5h1M19 21.5h2M22 21.5h1M24 21.5h3M29 21.5h2M2 22.5h1M5 22.5h6M13 22.5h6M22 22.5h5M28 22.5h1M10 23.5h5M18 23.5h3M22 23.5h1M26 23.5h1M28 23.5h3M2 24.5h7M13 24.5h1M15 24.5h1M22 24.5h1M24 24.5h1M26 24.5h1M29 24.5h1M2 25.5h1M8 25.5h1M10 25.5h1M13 25.5h1M15 25.5h3M22 25.5h1M26 25.5h5M2 26.5h1M4 26.5h3M8 26.5h1M11 26.5h2M14 26.5h1M16 26.5h5M22 26.5h5M2 27.5h1M4 27.5h3M8 27.5h1M10 27.5h1M12 27.5h1M14 27.5h1M22 27.5h1M24 27.5h1M26 27.5h4M2 28.5h1M4 28.5h3M8 28.5h1M12 28.5h4M19 28.5h1M21 28.5h3M26 28.5h3M30 28.5h1M2 29.5h1M8 29.5h1M14 29.5h1M19 29.5h5M29 29.5h1M2 30.5h7M10 30.5h6M18 30.5h2M21 30.5h2M24 30.5h3M29 30.5h1"/></svg>
       <div class="vtext">
-        <b>Verify authenticity · Haqiqiylikni tekshiring</b>
-        <span>Scan to open the official document · Skanerlab rasmiy hujjatni oching</span>
+        <b><span data-l="en">Verify authenticity</span><span data-l="uz" class="tx">Haqiqiylikni tekshiring</span></b>
+        <span><span data-l="en">Scan to open the official document</span><span data-l="uz" class="tx">Rasmiy hujjatni ochish uchun skanerlang</span></span>
         <span class="vurl">uzleeder.uz/contract-shokirov.html</span>
       </div>
     </div>
@@ -257,23 +258,19 @@ td.v{font-weight:600;color:var(--ink)}
         <img class="sig" src="sign-founder.png" alt="Signature of Mekhriddin Abdualim, Founder of UzLeeder"/>
         <div class="line"></div>
         <div class="nm">Mekhriddin Abdualim</div>
-        <div class="rl">Contractor · Founder, UzLeeder<br><em>Bajaruvchi</em></div>
+        <div class="rl"><span data-l="en">Contractor · Founder, UzLeeder</span><span data-l="uz" class="tx">Bajaruvchi · UzLeeder asoschisi</span></div>
       </div>
       <div class="stamp"><img src="emblem-stamp.svg" alt="UzLeeder official stamp"/></div>
       <div class="sign">
         <div class="line"></div>
         <div class="nm">Shokirov Manuchehr</div>
-        <div class="rl">Client · Shokirov Math Academy<br><em>Buyurtmachi</em></div>
+        <div class="rl"><span data-l="en">Client · Shokirov Math Academy</span><span data-l="uz" class="tx">Buyurtmachi · Shokirov Math Academy</span></div>
       </div>
     </div>
 
   </div>
 </div>
 
-<script>
-  var d=new Date(),m=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  document.getElementById("today").textContent=m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
-</script>
 <script src="/print-kit.js" defer></script>
 </body>
 </html>

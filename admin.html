@@ -151,6 +151,20 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 
 /* ---------- cards ---------- */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.doc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.doc-card{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel-2);min-width:0}
+.doc-card-h{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.doc-card .t{font-weight:800;font-size:.9rem;line-height:1.3}
+.doc-card .d{font-size:.76rem;color:var(--muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.doc-langs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.doc-lang{display:flex;flex-direction:column;gap:2px;padding:9px 8px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--panel);color:var(--text);text-decoration:none;text-align:center;min-width:0;transition:border-color .15s,background .15s}
+.doc-lang b{font-size:.82rem;font-weight:800}
+.doc-lang span{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-lang:hover,.doc-lang:focus-visible{border-color:var(--gold);background:rgba(var(--gold-rgb),.08)}
+.doc-lang:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.doc-path{font-size:.68rem;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-open{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.doc-open .btn-sm{padding:0 8px}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .card-h h3{font-size:.95rem;font-weight:800}
 .card-h .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
@@ -2058,6 +2072,15 @@ function newDocument(from) {
   S.content.documents.push(d); changed();
   return d;
 }
+/* static contracts and certificates; each one opens in three language versions (doc-lang.js) */
+const BUILTIN_DOCS = [
+  ["contract-spacezero.html", "Contract", "SpaceZero Workspace — development agreement", "Client project: contract only"],
+  ["contract-shokirov.html", "Contract", "Shokirov Math Academy — completion act", "Check client permission before sharing"],
+  ["certificate-uzleeder-academy.html", "Certificate", "UzLeeder Academy — product certificate", "UzLeeder product: certificate only"],
+  ["certificate-markethub.html", "Certificate", "MarketHub — product certificate", "UzLeeder product"],
+  ["certificate.html", "Price list", "Official services & pricing", "For clients"]
+];
+const DOC_LANGS = [["en", "English", "English only"], ["uz", "O\u2018zbekcha", "Faqat o\u2018zbekcha"], ["both", "EN + UZ", "Both languages"]];
 VIEWS.documents = function (opts) {
   const list = S.content.documents;
   let html = head("Documents", "“UzLeeder Certified” documents made from the official template: logo, stamp, watermark, QR code to the official page. You write the content; the design is automatic and always uses the original Bold Red identity.",
@@ -2067,7 +2090,7 @@ VIEWS.documents = function (opts) {
   if (!list.length) html += '<div class="card" style="margin-bottom:16px">' + emptyBox("file", "No documents yet.", "Create one from the template — or open a project and press “Create certificate”.", '<button class="btn btn-gold" type="button" data-act="newDoc">' + ico("plus") + "New document</button>") + "</div>";
   html += '<div class="ed-list">' + list.map((d, i) => {
     const thumb = '<span class="act-ico gold">' + ico("award") + "</span>";
-    return '<article class="ed' + (d.archived ? " archived" : "") + '" data-ed="' + i + '">' + edHead(i, list.length, thumb, d.project || "New document", d.docNo, d.archived, "documents").replace('<span class="tools">', '<span class="tools"><button class="btn btn-ghost btn-sm" type="button" data-opendoc="' + i + '">' + ico("eye") + "Open / print</button>") +
+    return '<article class="ed' + (d.archived ? " archived" : "") + '" data-ed="' + i + '">' + edHead(i, list.length, thumb, d.project || "New document", d.docNo, d.archived, "documents").replace('<span class="tools">', '<span class="tools"><span class="doc-open" role="group" aria-label="Open / print">' + ico("eye") + DOC_LANGS.map(([l, label]) => '<button class="btn btn-ghost btn-sm" type="button" data-opendoc="' + i + '" data-lang="' + l + '" title="Open / print — ' + label + '">' + (l === "uz" ? "UZ" : l === "both" ? "EN+UZ" : "EN") + "</button>").join("") + "</span>") +
       '<div class="ed-b">' +
       '<div><label class="lbl">Type</label><select class="inp" data-f="kind">' + Object.keys(DOC_KIND).map(k => '<option value="' + k + '"' + (d.kind === k ? " selected" : "") + ">" + DOC_KIND[k] + "</option>").join("") + "</select></div>" +
       '<div><label class="lbl">Certificate number</label><input class="inp mono" data-f="docNo" value="' + esc(d.docNo) + '" maxlength="40"/><p class="hint">Link: /certified?d=<span class="mono" data-slug>' + esc(d.slug) + "</span></p></div>" +
@@ -2090,15 +2113,12 @@ VIEWS.documents = function (opts) {
       '<div class="full"><label class="lbl">Authenticity text — O\'zbekcha</label><textarea class="inp" data-f="authUz" rows="2">' + esc(d.authUz) + "</textarea></div>" +
       "</div></article>";
   }).join("") + "</div>";
-  html += '<div class="card" style="margin-top:16px"><div class="card-h"><h3>Built-in documents</h3><span class="k">static files</span></div><div class="list">' +
-    [
-      ["certificate-markethub.html", "MarketHub — product certificate"],
-      ["certificate.html", "Official services & pricing document"],
-      ["contract-shokirov.html", "Shokirov contract (check client permission before sharing)"],
-      ["contract-spacezero.html", "SpaceZero Workspace — development agreement (client project: contract only)"],
-      ["certificate-uzleeder-academy.html", "UzLeeder Academy — product certificate (UzLeeder product: certificate only)"]
-    ]
-      .map(([f, t]) => '<div class="row"><span class="act-ico">' + ico("file") + '</span><div class="grow"><div class="t">' + esc(t) + '</div><div class="d mono">/' + f + '</div></div><a class="btn btn-ghost btn-sm" href="/' + f + '" target="_blank" rel="noopener">' + ico("out") + "Open</a></div>").join("") + "</div></div>";
+  html += '<div class="card" style="margin-top:16px"><div class="card-h"><h3>Built-in documents</h3><span class="k">English · O\'zbekcha · EN + UZ</span></div>' +
+    '<p class="hint" style="margin:-6px 0 14px">Every contract and certificate opens in English, in Uzbek or in both languages. Pick a version, then print or save it as PDF.</p>' +
+    '<div class="doc-cards">' + BUILTIN_DOCS.map(([f, kind, t, note]) =>
+      '<article class="doc-card"><div class="doc-card-h"><span class="act-ico gold">' + ico(kind === "Certificate" ? "award" : "file") + '</span><div class="grow"><div class="t">' + esc(t) + '</div><div class="d"><span class="pill">' + esc(kind) + "</span> " + esc(note) + '</div></div></div>' +
+      '<div class="doc-langs">' + DOC_LANGS.map(([l, label, sub]) => '<a class="doc-lang" href="/' + f + (l === "en" ? "" : "?lang=" + l) + '" target="_blank" rel="noopener"><b>' + label + "</b><span>" + sub + "</span></a>").join("") + "</div>" +
+      '<div class="d mono doc-path">/' + f + "</div></article>").join("") + "</div></div>";
   $("#view").innerHTML = html;
   list.forEach((d, i) => {
     const ed = $('[data-ed="' + i + '"]');
@@ -2111,16 +2131,17 @@ VIEWS.documents = function (opts) {
   });
   if (opts.focus != null) { const el = $('[data-ed="' + opts.focus + '"]'); if (el) { el.scrollIntoView({ block: "center" }); const n = $('[data-f="project"]', el); if (n) n.focus(); } }
 };
-async function openDocument(i) {
+const langQ = (lang, sep) => (lang === "uz" || lang === "both" ? sep + "lang=" + lang : "");
+async function openDocument(i, lang) {
   const d = S.content.documents[i];
   if (!d || !d.project) return toast("Give the document a project name first.", "err");
   const published = (S.published && S.published.documents || []).some(x => x.slug === d.slug && JSON.stringify(x) === JSON.stringify(d));
   if (!published) {
     if (dirty() && !(await saveDraft(true))) return;
     if (S.demo) return toast("Opening documents needs the deployed site.", "info");
-    window.open("/certified?d=" + encodeURIComponent(d.slug) + "&preview=1", "_blank");
+    window.open("/certified?d=" + encodeURIComponent(d.slug) + "&preview=1" + langQ(lang, "&"), "_blank");
     toast("Opened the draft version — publish to make the link public.", "info");
-  } else window.open("/certified?d=" + encodeURIComponent(d.slug), "_blank");
+  } else window.open("/certified?d=" + encodeURIComponent(d.slug) + langQ(lang, "&"), "_blank");
 }
 
 /* ---- Testimonials ---- */
@@ -2974,7 +2995,7 @@ document.addEventListener("click", async e => {
   const act = t.closest("[data-act]"); if (act && actions[act.dataset.act]) { actions[act.dataset.act](); return; }
   const om = t.closest("[data-openmsg]"); if (om) { if (S.view !== "messages") go("messages", { open: om.dataset.openmsg }); else { S.msgOpen = om.dataset.openmsg; renderInbox(); } return; }
   const mf = t.closest("[data-mf]"); if (mf) { S.msgFilter = mf.dataset.mf; S.msgOpen = null; renderInbox(); return; }
-  const od = t.closest("[data-opendoc]"); if (od) { openDocument(+od.dataset.opendoc); return; }
+  const od = t.closest("[data-opendoc]"); if (od) { openDocument(+od.dataset.opendoc, od.dataset.lang); return; }
   const pc = t.closest("[data-projcert]"); if (pc) {
     const p = S.content.projects[+pc.dataset.projcert];
     const pick = o => (o && (o.en || Object.values(o)[0])) || "";

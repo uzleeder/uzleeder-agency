@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-uz="UzLeeder — Rasmiy xizmatlar va narxlar">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -88,6 +88,7 @@ tr:last-child td{border-bottom:none}
   .bar{display:none}
   .doc{box-shadow:none;margin:0;max-width:100%}
   @page{margin:8mm}
+  html[data-doc-lang=both] .doc{zoom:.9}   /* English + Uzbek: two A4 pages */
 }
 /* header: Bold Red company logo (icon + wordmark) */
 .logo-lockup{display:flex;align-items:center;gap:.75rem;text-align:left}
@@ -98,12 +99,13 @@ tr:last-child td{border-bottom:none}
 .head-for{font-family:'Segoe UI',system-ui,sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
 @media(max-width:560px){.logo-mark{width:46px;height:42px}.logo-lockup .brand{font-size:1.7rem}}
 </style>
+<script src="/doc-lang.js"></script>
 </head>
 <body>
 
 <div class="bar">
-  <p>UzLeeder — rasmiy xizmatlar va narxlar hujjati · chop etish yoki PDF qilib saqlash mumkin</p>
-  <button class="btn" onclick="window.print()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
+  <p><span data-l="en">UzLeeder — official services and pricing. Print it or save it as PDF.</span><span data-l="uz">UzLeeder — rasmiy xizmatlar va narxlar hujjati. Chop eting yoki PDF qilib saqlang.</span></p>
+  <button class="btn" type="button" data-print><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
 </div>
 
 <div class="doc">
@@ -115,68 +117,68 @@ tr:last-child td{border-bottom:none}
         <svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" fill="none" stroke="#e5243b" stroke-width="7" stroke-miterlimit="10"/><path d="M14 41 24 23l10 18" fill="none" stroke="#1c2233" stroke-width="5.5" stroke-miterlimit="10"/></svg>
         <div class="logo-text"><div class="brand"><span class="uz">Uz</span><span class="lr">Leeder</span></div><div class="brand-sub">For Leaders</div></div>
       </div>
-      <div class="doctitle">Official Services &amp; Pricing</div>
+      <div class="doctitle"><span data-l="en">Official Services &amp; Pricing</span><span data-l="uz" class="tb">Rasmiy xizmatlar va narxlar</span></div>
     </div>
 
     <div class="meta">
-      <span>Ref №: <b>UZL-2026-001</b></span>
-      <span>Issued: <b id="today"></b></span>
-      <span>Issued to: <b>_____________________</b></span>
+      <span><span data-l="en">Ref. No.</span><span data-l="uz" class="tx">Hujjat №</span>: <b>UZL-2026-001</b></span>
+      <span><span data-l="en">Issued</span><span data-l="uz" class="tx">Berilgan sana</span>: <b data-date="today"></b></span>
+      <span><span data-l="en">Issued to</span><span data-l="uz" class="tx">Kimga</span>: <b>_____________________</b></span>
     </div>
 
-    <p class="statement">This document is issued by <span class="n">UzLeeder</span> — the web-development brand of Mekhriddin Abdualim — and confirms the official services, capabilities and pricing offered to clients. All prices are in USD and valid at the date of issue.</p>
+    <p class="statement"><span data-l="en">This document is issued by <span class="n">UzLeeder</span> — the web-development brand of Mekhriddin Abdualim — and confirms the official services, capabilities and pricing offered to clients. All prices are in USD and valid at the date of issue.</span><span data-l="uz" class="tb">Ushbu hujjat Mekhriddin Abdualimning veb-ishlab chiqish brendi — <span class="n">UzLeeder</span> tomonidan berilgan va mijozlarga taklif etiladigan rasmiy xizmatlar, imkoniyatlar va narxlarni tasdiqlaydi. Barcha narxlar AQSh dollarida ko'rsatilgan va berilgan sanada amal qiladi.</span></p>
 
-    <h2>Services &amp; Pricing</h2>
+    <h2><span data-l="en">Services &amp; pricing</span><span data-l="uz" class="tx">Xizmatlar va narxlar</span></h2>
     <table>
-      <thead><tr><th>Service</th><th style="text-align:right">Price (USD)</th></tr></thead>
+      <thead><tr><th><span data-l="en">Service</span><span data-l="uz" class="tx">Xizmat</span></th><th style="text-align:right"><span data-l="en">Price (USD)</span><span data-l="uz" class="tx">Narx (USD)</span></th></tr></thead>
       <tbody>
-        <tr><td><span class="svc-name">Professional Websites</span><div class="svc-desc">Landing → full multi-page site with backend</div></td><td class="price">$200 – $4000+</td></tr>
-        <tr><td><span class="svc-name">Academy Website</span><div class="svc-desc">Courses, pricing, contact &amp; online registration</div></td><td class="price">$200 – $2000</td></tr>
-        <tr><td><span class="svc-name">Custom Web Design</span><div class="svc-desc">Unique branding, colors &amp; layout</div></td><td class="price">from $250</td></tr>
-        <tr><td><span class="svc-name">AI Agent &amp; API Integration</span><div class="svc-desc">Custom AI agents, chatbots &amp; API automation</div></td><td class="price">from $500</td></tr>
-        <tr><td><span class="svc-name">B2B Portal &amp; Platform</span><div class="svc-desc">Role-based panels, auth, database, dashboards</div></td><td class="price">from $1000</td></tr>
-        <tr><td><span class="svc-name">Telegram Bot &amp; Automation</span><div class="svc-desc">Bots &amp; no-code automations</div></td><td class="price">from $100</td></tr>
-        <tr><td><span class="svc-name">Logo Design</span><div class="svc-desc">Unique, professional brand logos</div></td><td class="price">from $15</td></tr>
-        <tr><td><span class="svc-name">AI Video &amp; Photo</span><div class="svc-desc">AI-generated media for ads &amp; social</div></td><td class="price">from $10</td></tr>
-        <tr><td><span class="svc-name">Email Writing</span><div class="svc-desc">Persuasive outreach &amp; sales emails</div></td><td class="price">from $10</td></tr>
-        <tr><td><span class="svc-name">Presentations</span><div class="svc-desc">Professional slide decks</div></td><td class="price">from $15</td></tr>
-        <tr><td><span class="svc-name">Website Maintenance</span><div class="svc-desc">Updates, fixes &amp; improvements</div></td><td class="price">Free for clients</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Professional Websites</span><span data-l="uz" class="tx">Professional veb-saytlar</span></span><div class="svc-desc"><span data-l="en">From a landing page to a full multi-page site with backend</span><span data-l="uz" class="tx">Landing sahifadan backendli to'liq ko'p sahifali saytgacha</span></div></td><td class="price">$200 – $4000+</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Academy Website</span><span data-l="uz" class="tx">O'quv markazi sayti</span></span><div class="svc-desc"><span data-l="en">Courses, pricing, contact &amp; online registration</span><span data-l="uz" class="tx">Kurslar, narxlar, aloqa va onlayn ro'yxatdan o'tish</span></div></td><td class="price">$200 – $2000</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Custom Web Design</span><span data-l="uz" class="tx">Individual veb-dizayn</span></span><div class="svc-desc"><span data-l="en">Unique branding, colours &amp; layout</span><span data-l="uz" class="tx">Noyob brending, ranglar va maket</span></div></td><td class="price" data-both="en" data-en="from $250" data-uz="$250 dan">from $250</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">AI Agent &amp; API Integration</span><span data-l="uz" class="tx">AI agent va API integratsiyasi</span></span><div class="svc-desc"><span data-l="en">Custom AI agents, chatbots &amp; API automation</span><span data-l="uz" class="tx">Maxsus AI agentlar, chatbotlar va API avtomatlashtirish</span></div></td><td class="price" data-both="en" data-en="from $500" data-uz="$500 dan">from $500</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">B2B Portal &amp; Platform</span><span data-l="uz" class="tx">B2B portal va platforma</span></span><div class="svc-desc"><span data-l="en">Role-based panels, sign-in, database, dashboards</span><span data-l="uz" class="tx">Rolli panellar, kirish tizimi, ma'lumotlar bazasi, boshqaruv panellari</span></div></td><td class="price" data-both="en" data-en="from $1000" data-uz="$1000 dan">from $1000</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Telegram Bot &amp; Automation</span><span data-l="uz" class="tx">Telegram bot va avtomatlashtirish</span></span><div class="svc-desc"><span data-l="en">Bots &amp; no-code automations</span><span data-l="uz" class="tx">Botlar va kodsiz avtomatlashtirish</span></div></td><td class="price" data-both="en" data-en="from $100" data-uz="$100 dan">from $100</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Logo Design</span><span data-l="uz" class="tx">Logotip dizayni</span></span><div class="svc-desc"><span data-l="en">Unique, professional brand logos</span><span data-l="uz" class="tx">Noyob, professional brend logotiplari</span></div></td><td class="price" data-both="en" data-en="from $15" data-uz="$15 dan">from $15</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">AI Video &amp; Photo</span><span data-l="uz" class="tx">AI video va foto</span></span><div class="svc-desc"><span data-l="en">AI-generated media for ads &amp; social media</span><span data-l="uz" class="tx">Reklama va ijtimoiy tarmoqlar uchun AI media</span></div></td><td class="price" data-both="en" data-en="from $10" data-uz="$10 dan">from $10</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Email Writing</span><span data-l="uz" class="tx">Email matnlari</span></span><div class="svc-desc"><span data-l="en">Persuasive outreach &amp; sales emails</span><span data-l="uz" class="tx">Ishontiruvchi taklif va savdo xatlari</span></div></td><td class="price" data-both="en" data-en="from $10" data-uz="$10 dan">from $10</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Presentations</span><span data-l="uz" class="tx">Taqdimotlar</span></span><div class="svc-desc"><span data-l="en">Professional slide decks</span><span data-l="uz" class="tx">Professional slaydlar</span></div></td><td class="price" data-both="en" data-en="from $15" data-uz="$15 dan">from $15</td></tr>
+        <tr><td><span class="svc-name"><span data-l="en">Website Maintenance</span><span data-l="uz" class="tx">Saytga texnik xizmat</span></span><div class="svc-desc"><span data-l="en">Updates, fixes &amp; improvements</span><span data-l="uz" class="tx">Yangilash, tuzatish va yaxshilash</span></div></td><td class="price" data-both="en" data-en="Free for clients" data-uz="Mijozlar uchun bepul">Free for clients</td></tr>
       </tbody>
     </table>
 
-    <h2>Website Packages</h2>
+    <h2><span data-l="en">Website packages</span><span data-l="uz" class="tx">Sayt paketlari</span></h2>
     <div class="plans">
-      <div class="plan"><div class="pn">Starter</div><div class="pp">$200</div><div class="pd">Landing site</div></div>
-      <div class="plan"><div class="pn">Professional</div><div class="pp">$600</div><div class="pd">Multi-page + CMS</div></div>
-      <div class="plan"><div class="pn">Custom</div><div class="pp">$1500+</div><div class="pd">Advanced + backend</div></div>
-      <div class="plan"><div class="pn">Enterprise</div><div class="pp">$4000+</div><div class="pd">Full-stack platform</div></div>
+      <div class="plan"><div class="pn" data-both="en" data-en="Starter" data-uz="Boshlang'ich">Starter</div><div class="pp">$200</div><div class="pd"><span data-l="en">Landing site</span><span data-l="uz" class="tb">Landing sayt</span></div></div>
+      <div class="plan"><div class="pn" data-both="en" data-en="Professional" data-uz="Professional">Professional</div><div class="pp">$600</div><div class="pd"><span data-l="en">Multi-page + CMS</span><span data-l="uz" class="tb">Ko'p sahifali + CMS</span></div></div>
+      <div class="plan"><div class="pn" data-both="en" data-en="Custom" data-uz="Individual">Custom</div><div class="pp">$1500+</div><div class="pd"><span data-l="en">Advanced + backend</span><span data-l="uz" class="tb">Kengaytirilgan + backend</span></div></div>
+      <div class="plan"><div class="pn" data-both="en" data-en="Enterprise" data-uz="Korporativ">Enterprise</div><div class="pp">$4000+</div><div class="pd"><span data-l="en">Full-stack platform</span><span data-l="uz" class="tb">To'liq stek platforma</span></div></div>
     </div>
 
-    <h2>What Every Client Gets</h2>
+    <h2><span data-l="en">What every client gets</span><span data-l="uz" class="tx">Har bir mijoz nimaga ega bo'ladi</span></h2>
     <div class="cols">
-      <div><span class="chk">✓</span> Modern, fully responsive design (mobile &amp; desktop)</div>
-      <div><span class="chk">✓</span> Multi-language support (UZ / EN / RU / TJ)</div>
-      <div><span class="chk">✓</span> Dark &amp; light theme</div>
-      <div><span class="chk">✓</span> AI-powered build for speed &amp; quality</div>
-      <div><span class="chk">✓</span> Telegram &amp; contact-form integration</div>
-      <div><span class="chk">✓</span> SEO-ready + fast delivery (3–5 days)</div>
-      <div><span class="chk">✓</span> Full-stack apps: auth, database, admin panels</div>
-      <div><span class="chk">✓</span> Free post-launch support</div>
+      <div><span class="chk">✓</span> <span><span data-l="en">Modern, fully responsive design (mobile &amp; desktop)</span><span data-l="uz" class="tb">Zamonaviy, to'liq moslashuvchan dizayn (telefon va kompyuter)</span></span></div>
+      <div><span class="chk">✓</span> <span><span data-l="en">Multi-language support (UZ / EN / RU / TJ)</span><span data-l="uz" class="tb">Ko'p tilli qo'llab-quvvatlash (UZ / EN / RU / TJ)</span></span></div>
+      <div><span class="chk">✓</span> <span><span data-l="en">Dark &amp; light theme</span><span data-l="uz" class="tb">Qorong'i va yorug' mavzu</span></span></div>
+      <div><span class="chk">✓</span> <span><span data-l="en">AI-powered build for speed &amp; quality</span><span data-l="uz" class="tb">Tezlik va sifat uchun AI yordamida ishlab chiqish</span></span></div>
+      <div><span class="chk">✓</span> <span><span data-l="en">Telegram &amp; contact-form integration</span><span data-l="uz" class="tb">Telegram va aloqa formasi integratsiyasi</span></span></div>
+      <div><span class="chk">✓</span> <span><span data-l="en">SEO-ready + fast delivery (3–5 days)</span><span data-l="uz" class="tb">SEO'ga tayyor + tez topshirish (3–5 kun)</span></span></div>
+      <div><span class="chk">✓</span> <span><span data-l="en">Full-stack apps: sign-in, database, admin panels</span><span data-l="uz" class="tb">To'liq stek ilovalar: kirish tizimi, baza, admin panellar</span></span></div>
+      <div><span class="chk">✓</span> <span><span data-l="en">Free post-launch support</span><span data-l="uz" class="tb">Ishga tushirilgandan keyin bepul yordam</span></span></div>
     </div>
 
-    <h2>Technologies</h2>
-    <p class="tools"><b>Languages &amp; frameworks:</b> HTML5 · CSS3 · JavaScript · TypeScript · Python · Node.js · Express · SQL / PostgreSQL · Git &amp; GitHub<br>
-    <b>AI &amp; tools:</b> Claude · ChatGPT · Cursor · Midjourney · ElevenLabs · Runway · n8n · Zapier and more<br>
-    <b>Platforms:</b> Google Workspace &amp; Microsoft 365 · Google Cloud · Firebase · Vercel · Netlify</p>
+    <h2><span data-l="en">Technologies</span><span data-l="uz" class="tx">Texnologiyalar</span></h2>
+    <p class="tools"><b><span data-l="en">Languages &amp; frameworks</span><span data-l="uz" class="tx">Tillar va freymvorklar</span>:</b> HTML5 · CSS3 · JavaScript · TypeScript · Python · Node.js · Express · SQL / PostgreSQL · Git &amp; GitHub<br>
+    <b><span data-l="en">AI &amp; tools</span><span data-l="uz" class="tx">AI va vositalar</span>:</b> Claude · ChatGPT · Cursor · Midjourney · ElevenLabs · Runway · n8n · Zapier <span data-l="en">and more</span><span data-l="uz" class="tx">va boshqalar</span><br>
+    <b><span data-l="en">Platforms</span><span data-l="uz" class="tx">Platformalar</span>:</b> Google Workspace &amp; Microsoft 365 · Google Cloud · Firebase · Vercel · Netlify</p>
 
-    <h2>Contact</h2>
+    <h2><span data-l="en">Contact</span><span data-l="uz" class="tx">Aloqa</span></h2>
     <div class="contact">
-      <div><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><b>Email:</b> uzleeder@gmail.com</div>
-      <div><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg><b>Phone:</b> +998 91 639 51 10</div>
+      <div><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg><b><span data-l="en">Email</span><span data-l="uz" class="tx">E-pochta</span>:</b> uzleeder@gmail.com</div>
+      <div><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg><b><span data-l="en">Phone</span><span data-l="uz" class="tx">Telefon</span>:</b> +998 91 639 51 10</div>
       <div><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg><b>Telegram:</b> @uzleeder</div>
       <div><svg class="ci ci-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.4.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.4-.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.5-.3M12 21.8h-.1a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.7-.2-.4a9.9 9.9 0 0 1-1.5-5.3C2 6.9 6.5 2.5 12 2.5c2.6 0 5.1 1 7 2.9a9.8 9.8 0 0 1 2.9 7c0 5.4-4.4 9.9-9.9 9.9M20.5 3.4A11.8 11.8 0 0 0 12 0C5.5 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.3-1.7a12 12 0 0 0 5.7 1.5c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg><b>WhatsApp:</b> +998 91 639 51 10</div>
       <div><svg class="ci ci-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1 .9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg><b>GitHub:</b> github.com/uzleeder</div>
-      <div><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg><b>Website:</b> uzleeder.uz</div>
+      <div><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg><b><span data-l="en">Website</span><span data-l="uz" class="tx">Veb-sayt</span>:</b> uzleeder.uz</div>
     </div>
 
     <div class="foot">
@@ -184,7 +186,7 @@ tr:last-child td{border-bottom:none}
         <img class="sig" src="sign-founder.png" alt="Signature of Mekhriddin Abdualim, Founder of UzLeeder"/>
         <div class="line"></div>
         <div class="nm">Mekhriddin Abdualim</div>
-        <div class="rl">Founder · UzLeeder · Tashkent, Uzbekistan</div>
+        <div class="rl"><span data-l="en">Founder · UzLeeder · Tashkent, Uzbekistan</span><span data-l="uz" class="tb">Asoschi · UzLeeder · Toshkent, O'zbekiston</span></div>
       </div>
       <div class="stamp"><img src="emblem-stamp.svg" alt="UzLeeder official stamp"/></div>
     </div>
@@ -192,11 +194,6 @@ tr:last-child td{border-bottom:none}
   </div>
 </div>
 
-<script>
-  var d = new Date();
-  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  document.getElementById("today").textContent = months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
-</script>
 <script src="/print-kit.js" defer></script>
 </body>
 </html>
