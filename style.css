@@ -1310,3 +1310,72 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 /* dark theme: small numerals in the accent colour are lifted a little toward white, so darker accents (Royal Purple) stay readable */
 :root[data-theme="dark"] :is(.pipe-panel-n,.method-n){color:color-mix(in srgb,var(--accent) 82%,#fff)}
 
+/* =====================================================================================================
+   GLASS EVERYWHERE (2026-11): the small elements get the same clear glass as the cards — a reflection,
+   a light tint in the template colour, a bright rim and a soft shadow, brighter on hover. Group A takes
+   the glass rim; group B (pills, statuses, options) keeps its own coloured border. Solid buttons keep
+   their colour and gain a soft reflection.
+   ===================================================================================================== */
+:root[data-theme="dark"]{
+  --gt-sheen:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.015) 55%,rgba(255,255,255,0));
+  --gt-tint:color-mix(in srgb,var(--glass-tint) 32%,transparent);--gt-tint-hover:color-mix(in srgb,color-mix(in srgb,var(--surface) 80%,var(--accent)) 48%,transparent);
+  --gt-line:color-mix(in srgb,var(--accent) 18%,rgba(255,255,255,.13));--gt-line-hover:color-mix(in srgb,var(--accent) 36%,rgba(255,255,255,.2));
+  --gt-hi:rgba(255,255,255,.12);--gt-shadow:0 8px 22px -12px color-mix(in srgb,var(--accent) 18%,rgba(0,0,0,.75));
+  --gt-shine:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 50%,rgba(255,255,255,0) 70%)}
+:root[data-theme="light"]{
+  --gt-sheen:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.22) 55%,rgba(255,255,255,.06));
+  --gt-tint:color-mix(in srgb,var(--glass-tint) 46%,transparent);--gt-tint-hover:color-mix(in srgb,color-mix(in srgb,var(--surface) 88%,var(--accent)) 64%,transparent);
+  --gt-line:color-mix(in srgb,var(--accent) 10%,rgba(255,255,255,.92));--gt-line-hover:color-mix(in srgb,var(--accent) 30%,rgba(255,255,255,.9));
+  --gt-hi:rgba(255,255,255,.95);--gt-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 8%,rgba(28,34,51,.07)),0 8px 20px -12px color-mix(in srgb,var(--accent) 14%,rgba(28,34,51,.28));
+  --gt-shine:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 50%,rgba(255,255,255,0) 70%)}
+
+/* group A — outline buttons, round header buttons, chips, form fields */
+:root[data-theme] :is(.btn-ghost,.lang-btn,.theme-btn,.menu-btn,.sc-play,.sc-case,.copy-btn,.footer-social a,.ai-flow li,.su-filters button:not([aria-pressed="true"]),
+  .mc-lang,.mc-tagbtn,a.mc-chip,.mc-f input,.mc-f select,.field input,.field textarea,.contact-form select,
+  .pp input:not([type=checkbox]):not([type=radio]):not([type=file]),.pp select,.pp textarea,.pa-link-row input){
+  background:var(--gt-sheen),var(--gt-tint);border-color:var(--gt-line);box-shadow:inset 0 1px 0 var(--gt-hi),var(--gt-shadow)}
+:root[data-theme] :is(.btn-ghost,.lang-btn,.theme-btn,.menu-btn,.sc-play,.sc-case,.copy-btn,.footer-social a,.su-filters button:not([aria-pressed="true"]),.mc-tagbtn,a.mc-chip):hover{
+  background:var(--gt-sheen),var(--gt-tint-hover);border-color:var(--gt-line-hover)}
+/* fields keep their accent focus ring */
+:root[data-theme] :is(.field input,.field textarea,.contact-form select,.mc-f input,.mc-f select,.pp input,.pp select,.pp textarea):focus{border-color:var(--accent);box-shadow:inset 0 1px 0 var(--gt-hi),0 0 0 3px rgba(var(--accent-rgb),.16)}
+
+/* group B — pills, statuses, badges, option tiles: glass body, their own coloured border stays */
+:root[data-theme] :is(.pill,.su-status,.tm-badge:not(.tm-badge-human),.mc-chip:not(a),.seg-radio span,.pa-tile span,.pp-chips li){
+  background:var(--gt-sheen),var(--gt-tint);box-shadow:inset 0 1px 0 var(--gt-hi),var(--gt-shadow)}
+:root[data-theme] .seg-radio input:checked+span{background:var(--gt-sheen),color-mix(in srgb,var(--accent) 16%,transparent);border-color:var(--accent)}
+
+/* solid buttons: same colour, plus a soft glass reflection and rim */
+:root[data-theme] :is(.btn-primary,.nav-cta,.su-filters button[aria-pressed="true"],.plan-badge,.tm-badge-human){
+  background-image:var(--gt-shine);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px -10px rgba(var(--accent-rgb),.45)}
+
+/* the Design page's "Glass" card option now gives this same clear glass (it used to be a flat 55% tint) */
+:root[data-ds-card="glass"] :is(.service,.method-step,.process li,.tm-card,.plan,.review,.cert-card,.founder-card,.price-more,.scope,.pipeline,.contact-form){
+  background:var(--glass-sheen) var(--glass-bg);border-color:var(--glass-line);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+  box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+
+/* every big card brightens a little under the pointer */
+@media (hover:hover){
+  :is(.service,.method-step,.tm-card,.plan,.review,.cert-card,.su-card,.vis-step,.mc-card,.mc-hit,.pp-principles li,.pp-chips li):hover{border-color:var(--gt-line-hover)}
+}
+/* Selection stays visible above the shared tile treatment. */
+:root[data-theme] :is(.pa-tile input:checked+span,.pa-choice input:checked+.pa-choice-in){
+  background:var(--gt-sheen),color-mix(in srgb,var(--accent) 16%,var(--surface));border-color:var(--accent)}
+/* Change the tokens rather than maintaining an incomplete list of fallback controls.
+   Hover and form fields then remain opaque too. */
+@media (prefers-reduced-transparency:reduce){
+  :root[data-theme]{--gt-tint:var(--surface);--gt-tint-hover:var(--surface);--gt-sheen:none}
+  :root[data-theme] .seg-radio input:checked+span{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root[data-theme]{--gt-tint:var(--surface);--gt-tint-hover:var(--surface)}
+}
+
+/* Project identity covers: typographic presentation, not simulated screenshots. */
+.work-project-cover{min-height:300px;aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center;background:var(--glass-sheen) var(--glass-bg);color:var(--text)}
+.work-project-cover strong{font-family:var(--display);font-size:clamp(24px,3vw,38px);line-height:1.15}
+.work-project-cover>span:last-child{color:var(--muted);font-size:14px}
+.work-cover-mark{display:grid;place-items:center;width:76px;height:76px;border-radius:20px;background:var(--gt-sheen),var(--gt-tint);border:1px solid var(--glass-line);color:var(--accent);font:700 24px var(--mono);box-shadow:inset 0 1px 0 var(--glass-hi),var(--gt-shadow)}
+
+.spacezero-animation{aspect-ratio:6/5;background:#0a0818}.spacezero-animation iframe{display:block;width:100%;height:100%;border:0}
+
+.case-animation{display:block;width:100%;aspect-ratio:16/10;border:0}
