@@ -269,6 +269,7 @@ h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.08;letter-spac
 .work-meta dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
 .work-meta dd{font-size:.9rem;font-weight:600}
 .work-meta dd small{font-weight:500;color:var(--muted)}
+.work-meta .wm-wide{grid-column:1/-1}
 .work-why{font-size:.95rem;margin-bottom:28px}
 .work-why b{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .work-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
