@@ -1,37 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="robots" content="noindex, nofollow"/>
-  <title>UzLeeder Academy | UzLeeder Product Certificate</title>
-  <link rel="stylesheet" href="/project-documents.css"/>
-  <script src="/print-kit.js" defer></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>UzLeeder — UzLeeder Academy · Product Certificate</title>
+<meta name="description" content="Product certificate: UzLeeder Academy, a personal learning platform designed and developed by UzLeeder."/>
+<link rel="icon" type="image/svg+xml" href="/icon.svg"/>
+<style>
+/* Same design as certificate-markethub.html (UzLeeder product certificates). */
+:root{--navy:#1c2233;--ink:#1c2233;--accent:#e01e37;--accent2:#f0384e;--paper:#ffffff;--line:#e4e6eb;--muted:#5e6b7d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia','Segoe UI',serif;background:#2a2f3a;color:var(--ink);line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{max-width:820px;margin:1.2rem auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 1rem;font-family:'Segoe UI',system-ui,sans-serif}
+.bar p{color:#cfd6e6;font-size:.82rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:#fff;border:none;border-radius:999px;padding:.6rem 1.3rem;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit}
+
+.doc{max-width:820px;margin:0 auto 2rem;background:var(--paper);position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.doc::before{content:'';position:absolute;inset:14px;border:2px solid var(--navy);pointer-events:none}
+.doc::after{content:'';position:absolute;inset:20px;border:1px solid rgba(224,30,55,.4);pointer-events:none}
+.watermark{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(62%,440px);opacity:.045;pointer-events:none}
+.inner{position:relative;padding:2.8rem 3.2rem 2.2rem}
+
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:1rem;border-bottom:2px solid var(--accent)}
+.brand{font-family:'Segoe UI',system-ui,sans-serif;font-size:1.5rem;font-weight:900;letter-spacing:.3px}
+.brand .uz{color:var(--navy)}.brand .lr{color:var(--accent)}
+.brand-sub{font-family:'Segoe UI',system-ui,sans-serif;font-size:.6rem;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:.15rem}
+.doctitle{font-family:'Segoe UI',system-ui,sans-serif;font-size:1rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:.9rem 0 0}
+.doctitle small{display:block;font-size:.66rem;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-top:.15rem;text-transform:none;font-style:italic}
+
+.meta{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;font-family:'Segoe UI',system-ui,sans-serif;font-size:.72rem;color:var(--muted);margin:.8rem 0 1.1rem;letter-spacing:.02em}
+.meta b{color:var(--ink)}
+
+.statement{text-align:center;font-size:.96rem;color:var(--ink);max-width:620px;margin:0 auto .4rem;font-style:italic}
+.statement .n{color:var(--accent);font-style:normal;font-weight:700}
+.statement em{display:block;color:var(--muted);font-size:.8rem;margin-top:.35rem}
+
+h2{font-family:'Segoe UI',system-ui,sans-serif;font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:1.4rem 0 .6rem;display:flex;align-items:center;gap:.7rem}
+h2 span{color:var(--muted);font-weight:700;text-transform:none;letter-spacing:.02em;font-style:italic;font-size:.72rem}
+h2::after{content:'';flex:1;height:1px;background:var(--line)}
+
+.prod{font-family:'Segoe UI',system-ui,sans-serif;font-size:.84rem;color:var(--ink)}
+.prod .pname{font-size:1.05rem;font-weight:900;color:var(--navy)}
+.prod .ptag{color:var(--muted);font-style:italic}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:.15rem 1.4rem;margin-top:.5rem;font-family:'Segoe UI',system-ui,sans-serif;font-size:.82rem}
+.feats div{display:flex;gap:.5rem;padding:.13rem 0}
+.feats div::before{content:'✓';color:var(--accent);font-weight:900}
+.feats em{color:var(--muted);font-style:italic}
+
+table{width:100%;border-collapse:collapse;font-family:'Segoe UI',system-ui,sans-serif;font-size:.84rem}
+td{padding:.4rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.k{width:38%;color:var(--muted);font-size:.8rem}
+td.k em{display:block;font-size:.68rem;font-style:italic;opacity:.8}
+td.v{font-weight:600;color:var(--ink)}
+.big{font-weight:900;color:var(--navy);font-size:1.05rem}
+.badge{display:inline-block;background:rgba(28,34,51,.07);color:var(--navy);border:1px solid rgba(28,34,51,.25);border-radius:999px;padding:.1rem .6rem;font-size:.72rem;font-weight:800}
+
+.authbox{font-family:'Segoe UI',system-ui,sans-serif;font-size:.82rem;color:var(--ink);background:rgba(224,30,55,.07);border-left:3px solid var(--accent);padding:.7rem .9rem;margin-top:.4rem;border-radius:0 6px 6px 0}
+.authbox em{display:block;color:var(--muted);font-style:italic;margin-top:.25rem;font-size:.76rem}
+
+.verify{display:flex;align-items:center;gap:1rem;margin-top:1.6rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:#fff}
+.verify svg{width:78px;height:78px;flex:none;border-radius:4px}
+.vtext{font-family:'Segoe UI',system-ui,sans-serif;display:flex;flex-direction:column;gap:.16rem}
+.vtext b{font-size:.82rem;color:var(--ink)}
+.vtext span{color:var(--muted);font-size:.74rem}
+.vtext .vurl{color:var(--accent);font-weight:700;word-break:break-all}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:2rem;padding-top:1.1rem;border-top:2px solid var(--accent);font-family:'Segoe UI',system-ui,sans-serif}
+.sign .line{width:210px;border-bottom:1.5px solid var(--ink);margin-bottom:.3rem}
+.sign .nm{font-weight:800;font-size:.88rem}
+.sign .rl{font-size:.7rem;color:var(--muted)}.sign .rl em{font-style:italic}
+.sign .sig{display:inline-block;vertical-align:bottom;height:80px;width:auto;max-width:230px;margin:0 0 -20px -4px;pointer-events:none;user-select:none}
+.stamp{width:122px;height:122px;position:relative;display:grid;place-items:center;text-align:center}
+.stamp img{width:100%;height:100%;display:block;transform:rotate(-8deg);opacity:.88;mix-blend-mode:multiply}
+
+.fill{border-bottom:1px dotted var(--muted);min-width:80px;display:inline-block;padding:0 4px;color:var(--navy);font-weight:700;cursor:text;outline:none}
+.fill:empty::before{content:attr(data-ph);color:#a9b2c0;font-weight:400;font-style:italic}
+.fill:focus{border-bottom-color:var(--accent);background:rgba(224,30,55,.08)}
+
+@media(max-width:680px){.inner{padding:2rem 1.3rem}.feats{grid-template-columns:1fr}.foot{flex-direction:column;align-items:center;gap:1.4rem;text-align:center}}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .doc{box-shadow:none;margin:0 auto;max-width:100%;zoom:.78}
+  .doc::before{inset:9px}.doc::after{inset:14px}
+  .fill{border-bottom:1px solid var(--ink)}
+  .inner{padding:1.3rem 1.9rem}
+  .head{padding-bottom:.55rem}
+  .brand{font-size:1.25rem}
+  .doctitle{font-size:.82rem;margin-top:.5rem}
+  .doctitle small{font-size:.6rem}
+  .meta{margin:.5rem 0 .55rem}
+  .statement{font-size:.82rem;margin-bottom:.5rem}
+  .statement em{font-size:.72rem;margin-top:.2rem}
+  h2{margin:.7rem 0 .35rem}
+  .feats{gap:.05rem 1.4rem}
+  .feats div{padding:.08rem 0}
+  td{padding:.2rem .5rem}
+  .authbox{padding:.5rem .8rem}
+  .verify{margin-top:.6rem;padding:.45rem .7rem}
+  .verify svg{width:62px;height:62px}
+  .foot{margin-top:.9rem;padding-top:.6rem}
+  .stamp{width:86px;height:86px}
+  @page{margin:8mm}
+}
+/* header: Bold Red company logo (icon + wordmark) */
+.logo-lockup{display:flex;align-items:center;gap:.75rem;text-align:left}
+.logo-mark{width:58px;height:53px;flex:none}
+.logo-lockup .brand{font-family:'Segoe UI',system-ui,sans-serif;font-size:2.1rem;font-weight:900;line-height:1;letter-spacing:-.01em}
+.logo-lockup .brand .uz{color:#1c2233}.logo-lockup .brand .lr{color:#e5243b}
+.logo-lockup .brand-sub{margin-top:.35rem;letter-spacing:.42em}
+.head-for{font-family:'Segoe UI',system-ui,sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
+@media(max-width:560px){.logo-mark{width:46px;height:42px}.logo-lockup .brand{font-size:1.7rem}}
+</style>
 </head>
 <body>
-  <nav class="document-toolbar" aria-label="Document actions"><a href="/#case-academy">Academy case study</a><button type="button" data-print>Print / Save PDF</button></nav>
-  <main class="document-sheet">
-    <div class="document-brand"><img src="/logo-mark-dark.svg" alt="" width="31" height="29"/>UzLeeder</div>
-    <header>
-      <p class="document-kicker">Product certificate · Issued by UzLeeder</p>
-      <h1>UzLeeder Academy</h1>
-      <p>Personal learning platform for Python and English.</p>
+
+<div class="bar">
+  <p>Versiya/sanani bosib to'ldiring → keyin Print / Save PDF</p>
+  <button class="btn" type="button" data-print><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> Print / Save PDF</button>
+</div>
+
+<div class="doc">
+  <img class="watermark" src="/logo-mark.svg" alt="" aria-hidden="true"/>
+  <div class="inner">
+
+    <header class="head">
+      <div class="logo-lockup" aria-label="UzLeeder">
+        <svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" fill="none" stroke="#e5243b" stroke-width="7" stroke-miterlimit="10"/><path d="M14 41 24 23l10 18" fill="none" stroke="#1c2233" stroke-width="5.5" stroke-miterlimit="10"/></svg>
+        <div class="logo-text"><div class="brand"><span class="uz">Uz</span><span class="lr">Leeder</span></div><div class="brand-sub">For Leaders</div></div>
+      </div>
+      <div class="head-for">UzLeeder Academy · Personal Learning Platform</div>
+      <h1 class="doctitle">Product Certificate — Authorship &amp; Ownership<small>Mahsulot sertifikati — mualliflik va egalik · UzLeeder Certified</small></h1>
     </header>
-    <dl class="document-meta">
-      <div><dt>Product by</dt><dd>UzLeeder</dd></div>
-      <div><dt>Design and development</dt><dd>Max</dd></div>
-      <div><dt>Product price</dt><dd>US$7,999</dd></div>
-      <div><dt>Product site</dt><dd><a href="https://academy.uzleeder.uz/">academy.uzleeder.uz</a></dd></div>
-    </dl>
-    <h2>Product scope</h2>
-    <ul>
-      <li>Daily study plans for Python and English</li>
-      <li>Browser-based coding practice and quizzes</li>
-      <li>A mistake bank and spaced review to revisit weak topics</li>
-    </ul>
-    <h2>Technology</h2>
-    <p>JavaScript · Progressive web app · Service Worker · IndexedDB · Pyodide</p>
-    <footer class="document-footer">This certificate documents UzLeeder Academy as a product developed by UzLeeder.</footer>
-  </main>
+
+    <div class="meta">
+      <span>Certificate №: <span class="fill" contenteditable="true" data-ph="UZL-…">UZL-AC-2026-01</span></span>
+      <span>Version: <span class="fill" contenteditable="true" data-ph="1.0">1.0</span></span>
+      <span>Issued / Sana: <b id="today"></b></span>
+    </div>
+
+    <p class="statement">This certifies that <span class="n">UzLeeder</span> — the technology brand of Mekhriddin Abdualim — is the author, developer and owner of the product described below.
+      <em>Ushbu hujjat quyida keltirilgan mahsulotning muallifi, ishlab chiquvchisi va egasi <b>UzLeeder</b> — Mekhriddin Abdualim brendi ekanini tasdiqlaydi.</em></p>
+
+    <h2>Product <span>· Mahsulot</span></h2>
+    <div class="prod">
+      <div class="pname">UzLeeder Academy</div>
+      <div class="ptag">A private learning OS for Python and English — Python va ingliz tili uchun shaxsiy o'quv tizimi</div>
+      <div class="feats">
+        <div>Daily study plans <em>· kunlik o'quv rejalari</em></div>
+        <div>Python and English lessons <em>· Python va ingliz tili darslari</em></div>
+        <div>Coding practice in the browser (Pyodide) <em>· brauzerda kod mashqi</em></div>
+        <div>Quizzes <em>· testlar</em></div>
+        <div>Mistake bank <em>· xatolar banki</em></div>
+        <div>Spaced reviews <em>· oraliqli takrorlash</em></div>
+        <div>Installable web app (PWA) <em>· o'rnatiladigan ilova</em></div>
+        <div>Authenticated access <em>· himoyalangan kirish</em></div>
+      </div>
+      <table style="margin-top:.6rem">
+        <tr><td class="k">Status <em>· Holati</em></td><td class="v"><span class="badge">Private application · Yopiq ilova</span></td></tr>
+        <tr><td class="k">Product site <em>· Mahsulot sayti</em></td><td class="v">academy.uzleeder.uz</td></tr>
+        <tr><td class="k">Technologies <em>· Texnologiyalar</em></td><td class="v">JavaScript · PWA · Service Worker · IndexedDB · Pyodide</td></tr>
+        <tr><td class="k">Release date <em>· Chiqarilgan sana</em></td><td class="v"><span class="fill" contenteditable="true" data-ph="month day, year"></span></td></tr>
+      </table>
+    </div>
+
+    <h2>Ownership &amp; licensing <span>· Egalik va litsenziya</span></h2>
+    <table>
+      <tr><td class="k">Ownership <em>· Egalik huquqi</em></td><td class="v">UzLeeder — Mekhriddin Abdualim (100%)</td></tr>
+      <tr><td class="k">Design &amp; development <em>· Dizayn va ishlab chiqish</em></td><td class="v">UzLeeder — product design and full-stack development</td></tr>
+      <tr><td class="k">Product price <em>· Mahsulot narxi</em></td><td class="v big">US$7,999</td></tr>
+    </table>
+
+    <h2>Authenticity <span>· Haqiqiylik</span></h2>
+    <div class="authbox">This certificate confirms the authenticity, authorship and ownership of UzLeeder Academy by UzLeeder. Any sale, transfer or licensing of this product is valid only with the written authorization of UzLeeder.
+      <em>Ushbu sertifikat UzLeeder Academy mahsulotining haqiqiyligi, mualliflik va egalik huquqi UzLeeder'ga tegishli ekanini tasdiqlaydi. Mahsulotni sotish, o'tkazish yoki litsenziyalash faqat UzLeeder yozma ruxsati bilan amal qiladi.</em></div>
+
+    <div class="verify">
+      <svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR code: uzleeder.uz/certificate-uzleeder-academy.html"><path fill="#fff" d="M0 0h37v37H0z"/><path fill="#0d1b3e" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM16 2h1v1h-1zM18 2h6v1h-6zM25 2h1v1h-1zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM16 3h1v1h-1zM18 3h3v1h-3zM24 3h3v1h-3zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h4v1h-4zM18 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM13 5h2v1h-2zM17 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h1v1h-1zM18 6h2v1h-2zM21 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h4v1h-4zM20 7h3v1h-3zM26 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h5v1h-5zM25 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM11 10h2v1h-2zM16 10h5v1h-5zM23 10h1v1h-1zM28 10h1v1h-1zM31 10h1v1h-1zM33 10h2v1h-2zM2 11h1v1h-1zM5 11h1v1h-1zM9 11h5v1h-5zM15 11h1v1h-1zM18 11h2v1h-2zM21 11h3v1h-3zM25 11h1v1h-1zM28 11h2v1h-2zM31 11h4v1h-4zM4 12h5v1h-5zM10 12h4v1h-4zM15 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM24 12h8v1h-8zM33 12h2v1h-2zM2 13h1v1h-1zM5 13h2v1h-2zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h1v1h-1zM17 13h3v1h-3zM22 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h1v1h-1zM5 14h4v1h-4zM10 14h3v1h-3zM16 14h3v1h-3zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h2v1h-2zM29 14h3v1h-3zM33 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h4v1h-4zM19 15h1v1h-1zM21 15h1v1h-1zM26 15h2v1h-2zM29 15h1v1h-1zM31 15h3v1h-3zM4 16h1v1h-1zM6 16h3v1h-3zM10 16h1v1h-1zM13 16h2v1h-2zM19 16h1v1h-1zM21 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM32 16h1v1h-1zM2 17h2v1h-2zM6 17h2v1h-2zM9 17h1v1h-1zM12 17h2v1h-2zM16 17h2v1h-2zM20 17h1v1h-1zM22 17h7v1h-7zM31 17h2v1h-2zM3 18h1v1h-1zM6 18h3v1h-3zM11 18h1v1h-1zM14 18h3v1h-3zM20 18h1v1h-1zM22 18h4v1h-4zM27 18h2v1h-2zM30 18h3v1h-3zM2 19h3v1h-3zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h1v1h-1zM16 19h2v1h-2zM20 19h1v1h-1zM23 19h1v1h-1zM25 19h2v1h-2zM28 19h1v1h-1zM30 19h2v1h-2zM34 19h1v1h-1zM4 20h1v1h-1zM7 20h2v1h-2zM12 20h2v1h-2zM15 20h4v1h-4zM20 20h1v1h-1zM23 20h2v1h-2zM26 20h1v1h-1zM29 20h2v1h-2zM32 20h2v1h-2zM4 21h1v1h-1zM10 21h3v1h-3zM14 21h1v1h-1zM19 21h4v1h-4zM24 21h3v1h-3zM30 21h1v1h-1zM33 21h2v1h-2zM3 22h1v1h-1zM5 22h1v1h-1zM7 22h5v1h-5zM16 22h3v1h-3zM22 22h2v1h-2zM25 22h1v1h-1zM27 22h1v1h-1zM31 22h2v1h-2zM34 22h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h3v1h-3zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h2v1h-2zM21 23h5v1h-5zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM6 24h6v1h-6zM14 24h1v1h-1zM16 24h2v1h-2zM19 24h2v1h-2zM22 24h2v1h-2zM25 24h5v1h-5zM31 24h1v1h-1zM33 24h2v1h-2zM3 25h1v1h-1zM5 25h2v1h-2zM10 25h3v1h-3zM15 25h3v1h-3zM21 25h1v1h-1zM24 25h1v1h-1zM29 25h3v1h-3zM2 26h1v1h-1zM4 26h2v1h-2zM7 26h6v1h-6zM15 26h1v1h-1zM19 26h1v1h-1zM21 26h2v1h-2zM26 26h5v1h-5zM33 26h1v1h-1zM10 27h2v1h-2zM13 27h1v1h-1zM15 27h4v1h-4zM21 27h1v1h-1zM23 27h1v1h-1zM25 27h2v1h-2zM30 27h2v1h-2zM2 28h7v1h-7zM10 28h2v1h-2zM15 28h2v1h-2zM18 28h5v1h-5zM24 28h3v1h-3zM28 28h1v1h-1zM30 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h5v1h-5zM18 29h3v1h-3zM22 29h5v1h-5zM30 29h4v1h-4zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM12 30h2v1h-2zM18 30h3v1h-3zM22 30h2v1h-2zM25 30h6v1h-6zM32 30h3v1h-3zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h3v1h-3zM16 31h1v1h-1zM18 31h2v1h-2zM22 31h3v1h-3zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM34 31h1v1h-1zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM13 32h1v1h-1zM15 32h1v1h-1zM17 32h2v1h-2zM20 32h1v1h-1zM24 32h1v1h-1zM27 32h3v1h-3zM31 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h5v1h-5zM19 33h3v1h-3zM25 33h3v1h-3zM29 33h2v1h-2zM34 33h1v1h-1zM2 34h7v1h-7zM10 34h3v1h-3zM15 34h1v1h-1zM18 34h3v1h-3zM22 34h2v1h-2zM25 34h1v1h-1zM30 34h1v1h-1zM32 34h1v1h-1z"/></svg>
+      <div class="vtext">
+        <b>Verify authenticity · Haqiqiylikni tekshiring</b>
+        <span>Scan to open the official certificate · Skanerlab rasmiy sertifikatni oching</span>
+        <span class="vurl">uzleeder.uz/certificate-uzleeder-academy.html</span>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="sign">
+        <img class="sig" src="/sign-founder.png" alt="Signature of Mekhriddin Abdualim, Founder of UzLeeder"/>
+        <div class="line"></div>
+        <div class="nm">Mekhriddin Abdualim</div>
+        <div class="rl">Founder &amp; Author · UzLeeder<br><em>Muallif · Tashkent, Uzbekistan</em></div>
+      </div>
+      <div class="stamp"><img src="/emblem-stamp.svg" alt="UzLeeder official stamp"/></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  var d=new Date(),m=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById("today").textContent=m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear();
+</script>
+<script src="/print-kit.js" defer></script>
 </body>
 </html>

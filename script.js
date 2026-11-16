@@ -3990,8 +3990,7 @@ CASE_STATIC.spacezero = {
  hero() { return {type:"animation",src:"projects/spacezero-intro/index.html",alt:"SpaceZero Workspace original globe animation"}; },
  gallery: [], links: [
    { href: "https://workspace.spacezero.uz/", key: "proj_view", primary: true, ext: true },
-   { href: "/certificate-spacezero.html", key: "proj_certificate", ext: true },
-   { href: "/contract-spacezero.html", key: "proj_contract_draft", ext: true }
+   { href: "/contract-spacezero.html", key: "proj_contract", ext: true }
  ]
 };
 CASE_STATIC.academy = {
@@ -4003,8 +4002,7 @@ CASE_STATIC.academy = {
   get gallery() { return this.media.image ? [{ type: "img", src: this.media.image, alt: "UzLeeder Academy — overview" }] : []; },
   links: [
     { href: "https://academy.uzleeder.uz/", key: "proj_view", primary: true, ext: true },
-    { href: "/certificate-uzleeder-academy.html", key: "proj_certificate", ext: true },
-    { href: "/contract-uzleeder-academy.html", key: "proj_contract_draft", ext: true }
+    { href: "/certificate-uzleeder-academy.html", key: "proj_certificate", ext: true }
   ]
 };
 // which Control Center project has which built-in case study

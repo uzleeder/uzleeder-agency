@@ -2095,10 +2095,8 @@ VIEWS.documents = function (opts) {
       ["certificate-markethub.html", "MarketHub — product certificate"],
       ["certificate.html", "Official services & pricing document"],
       ["contract-shokirov.html", "Shokirov contract (check client permission before sharing)"],
-      ["certificate-spacezero.html", "SpaceZero Workspace — project certificate"],
-      ["contract-spacezero.html", "SpaceZero Workspace — unsigned development agreement"],
-      ["certificate-uzleeder-academy.html", "UzLeeder Academy — product certificate"],
-      ["contract-uzleeder-academy.html", "UzLeeder Academy — unsigned product agreement"]
+      ["contract-spacezero.html", "SpaceZero Workspace — development agreement (client project: contract only)"],
+      ["certificate-uzleeder-academy.html", "UzLeeder Academy — product certificate (UzLeeder product: certificate only)"]
     ]
       .map(([f, t]) => '<div class="row"><span class="act-ico">' + ico("file") + '</span><div class="grow"><div class="t">' + esc(t) + '</div><div class="d mono">/' + f + '</div></div><a class="btn btn-ghost btn-sm" href="/' + f + '" target="_blank" rel="noopener">' + ico("out") + "Open</a></div>").join("") + "</div></div>";
   $("#view").innerHTML = html;
