@@ -479,7 +479,8 @@ const CASE_STATIC = {
   }
 };
 CASE_STATIC.spacezero = {
- title: "SpaceZero Workspace", statusKey: "own_client", service: "system",
+ title: "SpaceZero Workspace",
+ logo: '<div class="sz-logo" role="img" aria-label="SpaceZero Workspace logo"><span class="sz-logo-badge"><svg class="sz-logo-mk" aria-hidden="true"><use href="#sz-mark"/></svg></span><span class="sz-logo-text"><b>SPACEZERO</b><span><i></i>WORKSPACE<i></i></span></span></div>', statusKey: "own_client", service: "system",
  tech: ["Node.js", "Express", "EJS", "Prisma", "PostgreSQL"],
  hero() { return {type:"animation",src:"projects/spacezero-intro/index.html",alt:"SpaceZero Workspace original globe animation"}; },
  gallery: [], links: [
@@ -543,7 +544,7 @@ function renderCase(id) {
   caseBody.innerHTML =
     '<div class="case-top"><span>' + esc(t("cs_label")) + (category ? " · " + esc(category) : "") + '</span>' +
     '<button class="case-close" type="button" data-close aria-label="' + esc(t("cs_close")) + '"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>' +
-    '<header class="case-head">' + (category ? '<span class="pill">' + esc(category) + '</span>' : "") + '<h2 id="caseTitle">' + esc(title) + "</h2><p>" + esc(lead) + "</p>" +
+    '<header class="case-head">' + (s.logo || "") + (category ? '<span class="pill">' + esc(category) + '</span>' : "") + '<h2 id="caseTitle">' + esc(title) + "</h2><p>" + esc(lead) + "</p>" +
       (value ? '<p>' + esc(t(s.price ? "w_product_price" : "m_value")) + ' · <strong><bdi>' + esc(value) + '</bdi></strong></p>' : "") + '</header>' +
     '<div class="case-media">' + mediaHTML(s.hero.call(s), true) + "</div>" +
     '<div class="case-sections">' +
