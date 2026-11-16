@@ -3996,7 +3996,7 @@ const CASE_STATIC = {
 };
 CASE_STATIC.spacezero = {
  title: "SpaceZero Workspace",
- logo: '<div class="sz-logo" role="img" aria-label="SpaceZero — Celebrate your success"><svg class="szl-l" viewBox="0 0 520 124" aria-hidden="true" focusable="false"><use href="#sz-lockup-l"/></svg><svg class="szl-d" viewBox="0 0 520 124" aria-hidden="true" focusable="false"><use href="#sz-lockup-d"/></svg></div>', statusKey: "own_client", service: "system",
+ logo: '<div class="sz-logo" role="img" aria-label="SpaceZero — Celebrate your success"><svg class="szl-l" viewBox="0 0 610 124" aria-hidden="true" focusable="false"><use href="#sz-lockup-l"/></svg><svg class="szl-d" viewBox="0 0 610 124" aria-hidden="true" focusable="false"><use href="#sz-lockup-d"/></svg></div>', statusKey: "own_client", service: "system",
  tech: ["Node.js", "Express", "EJS", "Prisma", "PostgreSQL"],
  hero() { return {type:"animation",src:"projects/spacezero-intro/index.html",alt:"SpaceZero Workspace original globe animation"}; },
  gallery: [], links: [

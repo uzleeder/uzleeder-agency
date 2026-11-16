@@ -1385,8 +1385,8 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
    light surfaces, an outlined gold badge on dark ones; SPACEZERO with — WORKSPACE — underneath */
 /* SpaceZero official logo (client): navy mark + gold inline wordmark on light themes, ice mark on dark ones */
 .sz-logo{display:inline-block;margin:2px 0 14px;direction:ltr;line-height:0}
-.sz-logo svg{display:block;width:216px;height:auto}
+.sz-logo svg{display:block;width:244px;height:auto}
 .sz-logo .szl-d,:root[data-theme="dark"] .sz-logo .szl-l{display:none}
 :root[data-theme="dark"] .sz-logo .szl-d{display:block}
 .case-head .sz-logo{display:block;width:fit-content;margin-bottom:14px}
-.case-head .sz-logo svg{width:250px}
+.case-head .sz-logo svg{width:282px}

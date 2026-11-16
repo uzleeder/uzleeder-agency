@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600;700;800&display=swap"/>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&text=SPACEZRO&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400&text=CELEBRATYOUS%20&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300&text=CELEBRATYOUS%20&display=swap" rel="stylesheet"/>
 <style>
 /* Co-branded agreement. SpaceZero colours and fonts follow the SpaceZero logo guide (navy #14263E, gold #DCA878 /
    deep gold #A97B4F, Fraunces + Outfit; the "Certificate" logo version for print). UzLeeder keeps its own logo colours. */
@@ -57,7 +57,7 @@ body{font-family:var(--sans);background:#1a2233;color:var(--ink);line-height:1.5
 .cx{font-size:1.6rem;font-weight:300;color:var(--soft)}
 /* SpaceZero official logo on its dark plate (prints in colour) */
 .sz-logo{line-height:0}
-.sz-logo svg{display:block;width:14.5rem;height:auto}
+.sz-logo svg{display:block;width:16.5rem;height:auto}
 .kind{font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);margin-top:1rem}
 h1{font-family:var(--serif);font-weight:600;font-size:1.85rem;line-height:1.15;color:var(--deep);margin-top:.35rem;letter-spacing:-.005em}
 h1 small{display:block;font-family:var(--sans);font-size:.74rem;font-weight:500;font-style:italic;color:var(--muted);margin-top:.3rem;letter-spacing:.02em}
@@ -134,7 +134,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
   .sheet{padding:2.4rem 1.4rem 2rem}
   .parties,.mods,.signs{grid-template-columns:1fr}
   h1{font-size:1.45rem}
-  .uz-word{font-size:1.45rem}.sz-logo svg{width:12rem}
+  .uz-word{font-size:1.45rem}.sz-logo svg{width:13.5rem}
   .corner{display:none}
 }
 @media print{
@@ -142,6 +142,8 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
   .bar{display:none}
   /* each page fits one A4 sheet: text and spacing (all in rem) print at 80%, at the full printable width */
   html{font-size:12.8px}
+  html[data-doc-lang=both]{font-size:11.6px}   /* English + Uzbek: still two A4 pages */
+  html[data-doc-lang=both] .sheet{padding:7mm 9mm 6mm}
   .doc{max-width:100%;margin:0}
   .sheet{box-shadow:none;padding:9mm 10mm 7mm;break-inside:avoid}
   .sheet+.sheet{margin-top:0;break-before:page}
@@ -167,7 +169,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <!-- SpaceZero mark: globe, orbit and plane (from the SpaceZero logo guide, viewBox 25 -65 630 630) -->
-  <symbol id="sz-mark" viewBox="54 54 400 400"><path d="M368 192A137 137 0 1 0 370 312"/><path d="M322 152Q410 140 424 186"/><path d="M118 247C84 262 61 284 64 304C68 332 108 343 144 340C184 337 220 331 250 326"/><path d="M214 302L250 326L221 359"/><path d="M446 216L446 234L290 306L228 281L308 276L286 213L332 216L362 246L412 212Z"/></symbol><symbol id="sz-lockup-d" viewBox="0 0 520 124"><mask id="sz-lockup-d-zc" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="124"><text x="134" y="64" font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="54" letter-spacing="4" fill="#fff" stroke="#000" stroke-width="4.4"><tspan fill="none" stroke="none">SPACE</tspan><tspan>ZERO</tspan></text></mask><svg x="0" y="4" width="116" height="116" viewBox="54 54 400 400" fill="none" stroke="#dfeaf3" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><use href="#sz-mark"/></svg><g font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="54" letter-spacing="4"><text x="134" y="64" fill="none" stroke="#e3cf9c" stroke-width="1.9">SPACEZERO</text><text x="134" y="64" fill="#e3cf9c" mask="url(#sz-lockup-d-zc)"><tspan fill="none">SPACE</tspan><tspan>ZERO</tspan></text></g><text x="136" y="107" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="400" font-size="30" letter-spacing="1.2" fill="#e3cf9c">CELEBRATE YOUR SUCCESS</text></symbol><symbol id="sz-lockup-l" viewBox="0 0 520 124"><mask id="sz-lockup-l-zc" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="124"><text x="134" y="64" font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="54" letter-spacing="4" fill="#fff" stroke="#000" stroke-width="4.4"><tspan fill="none" stroke="none">SPACE</tspan><tspan>ZERO</tspan></text></mask><svg x="0" y="4" width="116" height="116" viewBox="54 54 400 400" fill="none" stroke="#14263e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><use href="#sz-mark"/></svg><g font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="54" letter-spacing="4"><text x="134" y="64" fill="none" stroke="#a3803a" stroke-width="1.9">SPACEZERO</text><text x="134" y="64" fill="#a3803a" mask="url(#sz-lockup-l-zc)"><tspan fill="none">SPACE</tspan><tspan>ZERO</tspan></text></g><text x="136" y="107" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="400" font-size="30" letter-spacing="1.2" fill="#a3803a">CELEBRATE YOUR SUCCESS</text></symbol>
+  <symbol id="sz-mark" viewBox="54 54 400 400"><path d="M368 192A137 137 0 1 0 370 312"/><path d="M322 152Q410 140 424 186"/><path d="M118 247C84 262 61 284 64 304C68 332 108 343 144 340C184 337 220 331 250 326"/><path d="M214 302L250 326L221 359"/><path d="M446 216L446 234L290 306L228 281L308 276L286 213L332 216L362 246L412 212Z"/></symbol><symbol id="sz-lockup-d" viewBox="0 0 610 124"><mask id="sz-lockup-d-zc" maskUnits="userSpaceOnUse" x="0" y="0" width="610" height="124"><text x="128" y="66" font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="62" letter-spacing="8" fill="#fff" stroke="#000" stroke-width="5"><tspan fill="none" stroke="none">SPAC</tspan><tspan>EZERO</tspan></text></mask><svg x="0" y="10" width="106" height="106" viewBox="54 54 400 400" fill="none" stroke="#c9e5f0" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><use href="#sz-mark"/></svg><g font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="62" letter-spacing="8"><text x="128" y="66" fill="none" stroke="#ede6ae" stroke-width="2.1">SPACEZERO</text><text x="128" y="66" fill="#ede6ae" mask="url(#sz-lockup-d-zc)"><tspan fill="none">SPAC</tspan><tspan>EZERO</tspan></text></g><text x="129" y="113" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="300" font-size="37" letter-spacing="1.2" fill="#ede6ae">CELEBRATE YOUR SUCCESS</text></symbol><symbol id="sz-lockup-l" viewBox="0 0 610 124"><mask id="sz-lockup-l-zc" maskUnits="userSpaceOnUse" x="0" y="0" width="610" height="124"><text x="128" y="66" font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="62" letter-spacing="8" fill="#fff" stroke="#000" stroke-width="5"><tspan fill="none" stroke="none">SPAC</tspan><tspan>EZERO</tspan></text></mask><svg x="0" y="10" width="106" height="106" viewBox="54 54 400 400" fill="none" stroke="#14263e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><use href="#sz-mark"/></svg><g font-family="Jost,'Segoe UI',sans-serif" font-weight="500" font-size="62" letter-spacing="8"><text x="128" y="66" fill="none" stroke="#a3803a" stroke-width="2.1">SPACEZERO</text><text x="128" y="66" fill="#a3803a" mask="url(#sz-lockup-l-zc)"><tspan fill="none">SPAC</tspan><tspan>EZERO</tspan></text></g><text x="129" y="113" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="300" font-size="37" letter-spacing="1.2" fill="#a3803a">CELEBRATE YOUR SUCCESS</text></symbol>
 </svg>
 
 <div class="bar">
@@ -192,7 +194,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
           <div><div class="uz-word"><span class="uz">Uz</span><span class="lr">Leeder</span></div><div class="uz-sub">For Leaders</div></div>
         </div>
         <span class="cx" aria-hidden="true">×</span>
-        <div class="sz-logo" role="img" aria-label="SpaceZero — Celebrate your success"><svg viewBox="0 0 520 124" aria-hidden="true"><use href="#sz-lockup-l"/></svg></div>
+        <div class="sz-logo" role="img" aria-label="SpaceZero — Celebrate your success"><svg viewBox="0 0 610 124" aria-hidden="true"><use href="#sz-lockup-l"/></svg></div>
       </div>
       <p class="kind"><span data-l="en">Client project</span><span data-l="uz" class="tx">Mijoz loyihasi</span></p>
       <h1><span data-l="en">Software Development Agreement</span><span data-l="uz" class="tb">Dasturiy ta'minot ishlab chiqish shartnomasi</span></h1>
@@ -251,15 +253,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
     </div>
     <p class="stack"><span><i><span data-l="en">Technologies</span><span data-l="uz" class="tx">Texnologiyalar</span></i> Node.js · Express · EJS · Prisma · PostgreSQL · Google Gemini API</span><span><i><span data-l="en">Detailed scope</span><span data-l="uz" class="tx">Batafsil hajm</span></i> <span class="fill" contenteditable="true" data-en="Annex 1" data-uz="1-ilova">Annex 1</span></span></p>
 
-    <div class="pagefoot"><span>UzLeeder × SpaceZero Group · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 1 / 3</span><span data-l="uz" class="tx">1 / 3-sahifa</span></span></div>
-  </section>
-
-  <!-- ===================== PAGE 2 ===================== -->
-  <section class="sheet" aria-label="Page 2">
-    <img class="watermark" src="/logo-mark.svg" alt="" aria-hidden="true"/>
-    <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
-
-    <h2 style="margin-top:.2rem"><span class="n">3</span><span data-l="en">Timeline &amp; payment</span><span data-l="uz" class="tx">Muddat va to'lov</span></h2>
+    <h2><span class="n">3</span><span data-l="en">Timeline &amp; payment</span><span data-l="uz" class="tx">Muddat va to'lov</span></h2>
     <table>
       <tr><td class="k"><span data-l="en">Start date</span><span data-l="uz" class="tb">Boshlanish sanasi</span></td><td class="v"><span class="fill" contenteditable="true" data-en="September 10, 2026" data-uz="2026-yil 10-sentabr">September 10, 2026</span></td></tr>
       <tr><td class="k"><span data-l="en">Delivery date</span><span data-l="uz" class="tb">Topshirish sanasi</span></td><td class="v"><span class="fill" contenteditable="true" data-en="November 20, 2026" data-uz="2026-yil 20-noyabr">November 20, 2026</span></td></tr>
@@ -268,24 +262,21 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
       <tr><td class="k"><span data-l="en">Payment method</span><span data-l="uz" class="tb">To'lov usuli</span></td><td class="v"><span class="fill" contenteditable="true" data-ph="bank transfer / card" data-ph-uz="bank o'tkazmasi / karta"></span></td></tr>
     </table>
 
-    <h2><span class="n">4</span><span data-l="en">Terms</span><span data-l="uz" class="tx">Shartlar</span></h2>
+    <div class="pagefoot"><span>UzLeeder × SpaceZero Group · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 1 / 2</span><span data-l="uz" class="tx">1 / 2-sahifa</span></span></div>
+  </section>
+
+  <!-- ===================== PAGE 2 ===================== -->
+  <section class="sheet" aria-label="Page 2">
+    <img class="watermark" src="/logo-mark.svg" alt="" aria-hidden="true"/>
+    <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
+
+    <h2 style="margin-top:.2rem"><span class="n">4</span><span data-l="en">Terms</span><span data-l="uz" class="tx">Shartlar</span></h2>
     <ol class="terms">
       <li><div><span data-l="en"><b>Delivery and acceptance.</b> The Developer hands over the platform, access and handover notes. The Client reviews it within <span class="fill" contenteditable="true" data-sync="review" data-ph="…">10</span> working days and either signs the acceptance act or lists the defects in writing; agreed defects are fixed and re-submitted.</span><span data-l="uz" class="tb"><b>Topshirish va qabul qilish.</b> Ishlab chiquvchi platformani, kirish ma'lumotlarini va topshirish yo'riqnomasini topshiradi. Buyurtmachi uni <span class="fill" contenteditable="true" data-sync="review" data-ph="…">10</span> ish kuni ichida tekshiradi va qabul-topshirish dalolatnomasini imzolaydi yoki kamchiliklarni yozma ravishda ko'rsatadi; kelishilgan kamchiliklar tuzatilib, qayta topshiriladi.</span></div></li>
       <li><div><span data-l="en"><b>Changes.</b> Work outside Annex 1 is done only after both parties agree its scope, price and timeline in writing.</span><span data-l="uz" class="tb"><b>O'zgarishlar.</b> 1-ilovadan tashqari ishlar faqat ularning hajmi, narxi va muddati ikki tomon o'rtasida yozma kelishilgandan keyin bajariladi.</span></div></li>
       <li><div><span data-l="en"><b>Rights.</b> After full payment the Client owns the source code and content made specifically for this project. The Developer keeps its pre-existing tools and components and grants the Client a free, permanent licence to use them inside the platform. The Developer may name the project in its portfolio without disclosing confidential data.</span><span data-l="uz" class="tb"><b>Huquqlar.</b> To'liq to'lovdan so'ng ushbu loyiha uchun maxsus yaratilgan dastur kodi va kontent Buyurtmachiga tegishli bo'ladi. Ishlab chiquvchi o'zining avvaldan mavjud vositalari va komponentlarini saqlab qoladi hamda Buyurtmachiga ulardan platforma ichida bepul va muddatsiz foydalanish huquqini beradi. Ishlab chiquvchi maxfiy ma'lumotlarni oshkor qilmagan holda loyihani o'z portfoliosida ko'rsatishi mumkin.</span></div></li>
       <li><div><span data-l="en"><b>Confidentiality and personal data.</b> Each party keeps the other's confidential information secret, including traveller and client details, fares, bookings, partner terms, and the GDS and other access credentials kept in the platform. Employee and client personal data is processed only for this project, under the Law of the Republic of Uzbekistan "On Personal Data", with access limited to the people who need it; at the end of the work it is returned or deleted as the Client instructs.</span><span data-l="uz" class="tb"><b>Maxfiylik va shaxsga doir ma'lumotlar.</b> Har bir tomon ikkinchi tomonning maxfiy ma'lumotlarini, jumladan sayohatchi va mijozlar ma'lumotlari, tariflar, bronlar, hamkorlik shartlari hamda platformada saqlanadigan GDS va boshqa kirish ma'lumotlarini sir saqlaydi. Xodimlar va mijozlarning shaxsga doir ma'lumotlari faqat ushbu loyiha uchun, O'zbekiston Respublikasining "Shaxsga doir ma'lumotlar to'g'risida"gi Qonuniga muvofiq ishlanadi va ularga faqat zarur shaxslar kira oladi; ish yakunida ular Buyurtmachi ko'rsatmasiga ko'ra qaytariladi yoki o'chiriladi.</span></div></li>
       <li><div><span data-l="en"><b>AI features.</b> Space AI and the AI practice tools send only the text each feature needs to the Google Gemini API, under an account chosen by the Client. Their answers support staff and never replace a supervisor's decision.</span><span data-l="uz" class="tb"><b>AI imkoniyatlari.</b> Space AI va AI mashq vositalari har bir funksiya uchun zarur matnnigina Buyurtmachi tanlagan hisob orqali Google Gemini API'ga yuboradi. Ularning javoblari xodimlarga yordam beradi va hech qachon rahbar qarorining o'rnini bosmaydi.</span></div></li>
-    </ol>
-
-    <div class="pagefoot"><span>UzLeeder × SpaceZero Group · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 2 / 3</span><span data-l="uz" class="tx">2 / 3-sahifa</span></span></div>
-  </section>
-
-  <!-- ===================== PAGE 3 ===================== -->
-  <section class="sheet" aria-label="Page 3">
-    <img class="watermark" src="/logo-mark.svg" alt="" aria-hidden="true"/>
-    <i class="corner tl" aria-hidden="true"></i><i class="corner tr" aria-hidden="true"></i><i class="corner bl" aria-hidden="true"></i><i class="corner br" aria-hidden="true"></i>
-
-    <ol class="terms" start="6" style="counter-reset:t 5;margin-top:.2rem">
       <li><div><span data-l="en"><b>Deployment and support.</b> UzLeeder deploys the platform together with its technical partner shohcodes. As an UzLeeder client, SpaceZero receives support free of charge and without time limit for any kind of issue with the platform.</span><span data-l="uz" class="tb"><b>Joylashtirish va qo'llab-quvvatlash.</b> Platformani UzLeeder o'zining texnik hamkori shohcodes bilan birga joylashtiradi. SpaceZero UzLeeder mijozi bo'lgani uchun platformadagi har qanday muammo bo'yicha qo'llab-quvvatlash bepul va muddatsiz beriladi.</span></div></li>
       <li><div><span data-l="en"><b>Termination.</b> Either party may end the agreement with <span class="fill" contenteditable="true" data-sync="notice" data-ph="…">15</span> days' written notice. The Client pays for the work completed up to that date and receives it.</span><span data-l="uz" class="tb"><b>Bekor qilish.</b> Har bir tomon <span class="fill" contenteditable="true" data-sync="notice" data-ph="…">15</span> kun oldin yozma ogohlantirib, shartnomani bekor qilishi mumkin. Buyurtmachi shu sanagacha bajarilgan ish uchun haq to'laydi va uni qabul qilib oladi.</span></div></li>
       <li><div><span data-l="en"><b>Disputes and governing law.</b> This agreement is governed by the laws of the Republic of Uzbekistan. Disputes are first settled by negotiation, then by the competent court in Tashkent.</span><span data-l="uz" class="tb"><b>Nizolar va qo'llaniladigan huquq.</b> Ushbu shartnoma O'zbekiston Respublikasi qonunchiligiga bo'ysunadi. Nizolar avval muzokaralar yo'li bilan, kelishuvga erishilmasa, Toshkent shahridagi vakolatli sud tomonidan hal qilinadi.</span></div></li>
@@ -321,7 +312,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
       </div>
     </div>
 
-    <div class="pagefoot"><span>UzLeeder × SpaceZero Group · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 3 / 3</span><span data-l="uz" class="tx">3 / 3-sahifa</span></span></div>
+    <div class="pagefoot"><span>UzLeeder × SpaceZero Group · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 2 / 2</span><span data-l="uz" class="tx">2 / 2-sahifa</span></span></div>
   </section>
 </div>
 
