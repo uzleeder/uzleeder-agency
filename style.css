@@ -1383,7 +1383,10 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 
 /* client logo on the SpaceZero card and case study — drawn per the SpaceZero logo guide: navy badge with a gold mark on
    light surfaces, an outlined gold badge on dark ones; SPACEZERO with — WORKSPACE — underneath */
-/* SpaceZero official logo (client): ice line mark and gold inline wordmark, always on its dark plate */
-.sz-plate{display:inline-flex;align-items:center;margin:2px 0 14px;padding:10px 16px 10px 12px;border-radius:14px;direction:ltr;background:linear-gradient(135deg,#101826,#1a2336);border:1px solid rgba(227,207,156,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -14px rgba(10,16,28,.7)}
-.sz-plate svg{display:block;width:208px;height:auto}
-.case-head .sz-plate{display:flex;width:fit-content;margin-bottom:14px}
+/* SpaceZero official logo (client): navy mark + gold inline wordmark on light themes, ice mark on dark ones */
+.sz-logo{display:inline-block;margin:2px 0 14px;direction:ltr;line-height:0}
+.sz-logo svg{display:block;width:216px;height:auto}
+.sz-logo .szl-d,:root[data-theme="dark"] .sz-logo .szl-l{display:none}
+:root[data-theme="dark"] .sz-logo .szl-d{display:block}
+.case-head .sz-logo{display:block;width:fit-content;margin-bottom:14px}
+.case-head .sz-logo svg{width:250px}
