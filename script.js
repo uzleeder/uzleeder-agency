@@ -133,7 +133,7 @@ const i18n = {
   "v_pause": "Pause video",
   "work_kicker": "Selected work",
   "work_title": "Real products. Real engineering.",
-  "port_sub": "Every project here is shipped, working software — the proof behind everything else on this page.",
+  "port_sub": "Selected projects and the systems behind them.",
   "certified": "UzLeeder Certified",
   "m_category": "Category",
   "m_role": "Role",
@@ -148,7 +148,7 @@ const i18n = {
   "w2_cat": "B2B SaaS · Travel",
   "w2_role": "Sole author: product, backend, security, UI",
   "w2_why": "Multi-company SaaS with role-based access, 2FA and a full audit log — plus a GDS itinerary reader that recognises 1,100+ airlines from raw PNR text.",
-  "next_k": "03 — Next",
+  "next_k": "05 — Next",
   "next_t": "Your product could be the next case study.",
   "build_kicker": "What I build",
   "build_title": "Systems, not just screens.",
@@ -355,40 +355,47 @@ const i18n = {
    },
    "academy": {
     "cat": "Education · Personal learning system · UzLeeder product",
-    "lead": "A private, single-learner study system — not a public LMS — with human-written courses and human feedback.",
-    "overview": "One student follows a fixed loop: plan → lesson → practice → quiz → mistake → repeat → mastery → project → feedback. Three staff roles — controller, teacher and English teacher — monitor, assign and review from a separate panel. The content is written, not generated: a 30-day Python course with 300 quiz questions, a 140-day IELTS 8.0 track with 20 weekly tests, 44 grammar topics with exercises, 72 IELTS-format reading passages, 600 vocabulary words, a 14-chapter DataCamp track, a 30-day speaking program and a 154-day daily schedule built around astronomically computed prayer times.",
-    "challenge": "Preparing for Python and IELTS 8.0 at the same time needs one place that plans every day, keeps lessons, practice and mistakes together, works without internet, and lets teachers assign and review — without the noise of a public course platform and without automatic AI scoring.",
-    "solution": "A framework-free progressive web app (~41,000 lines of JavaScript, most of it hand-written course content) with 9 Vercel serverless functions. It is offline-first: localStorage is always the source of truth and the cloud is a copy, so two devices merge instead of overwriting each other. Every route sits behind an HMAC-signed session cookie checked at the edge, and all four roles are enforced on the server. Every assignment and every piece of feedback is written by a human.",
-    "role": "Sole designer, architect and developer — built with an AI-assisted workflow, directed and validated by Max.",
-    "result": "Live at uzleeder-academy.vercel.app. Automated checks: API tests 72/72 passed, edge middleware tests 14/14 passed, schedule validation — every day template covers exactly 1,440 minutes with no overlaps, English track audit — 140/140 days and 20 weekly tests present.",
+    "lead": "A private learning OS for Python and English, with daily study plans, browser-based coding practice, quizzes, a mistake bank and spaced reviews.",
+    "overview": "A private learning OS for Python and English, with daily study plans, browser-based coding practice, quizzes, a mistake bank and spaced reviews.",
+    "challenge": "Studying programming and English in parallel means keeping lessons, practice and review on one daily plan.",
+    "solution": "A progressive web app with Python and English courses, browser-based coding practice, quizzes and a review queue.",
+    "role": "Product design and full-stack development",
+    "result": "It turns mistakes from lessons and quizzes into material to revisit, alongside a daily study plan.",
     "arch": [
      [
-      "Users",
-      "Student · controller · teacher · English teacher"
+      "Study",
+      "Daily plans · Python and English lessons"
      ],
      [
-      "App",
-      "Offline-first PWA — vanilla JavaScript, Service Worker, IndexedDB"
+      "Practice",
+      "Pyodide in the browser · quizzes"
      ],
      [
-      "Learning loop",
-      "Plan → lesson → practice → quiz → mistakes → mastery → project → feedback"
+      "Review",
+      "Mistake bank · spaced repetition"
+     ]
+    ]
+   },
+   "spacezero": {
+    "cat": "Internal workspace",
+    "lead": "An internal platform for employee onboarding, training assignments, call practice, skills tracking and office asset management.",
+    "overview": "An internal platform for employee onboarding, training assignments, call practice, skills tracking and office asset management.",
+    "challenge": "Employees need a single place to prepare for work, practise and track progress.",
+    "solution": "Role-based pages connect training, team management, skills and office operations.",
+    "role": "Full-stack development",
+    "result": "Connects onboarding, training, practice and operational records in one role-based workspace.",
+    "arch": [
+     [
+      "UI",
+      "EJS · JavaScript"
      ],
      [
-      "Security",
-      "HMAC-signed session cookie at the edge · roles enforced server-side · PBKDF2"
-     ],
-     [
-      "API",
-      "9 Vercel serverless functions"
+      "Server",
+      "Node.js · Express"
      ],
      [
       "Data",
-      "localStorage as source of truth → Neon Postgres copy · Vercel Blob for media"
-     ],
-     [
-      "Output",
-      "Human-written assignments and feedback — no AI scoring"
+      "Prisma · PostgreSQL"
      ]
     ]
    }
@@ -692,7 +699,21 @@ const i18n = {
   "su_all": "Explore the Startups page",
   "su_note": "“Research” means there is no public product yet. Figures in the decks are hypotheses, not results.",
   "form_code": "Request ID:",
-  "btn_view": "View projects"
+  "btn_view": "View projects",
+  "w_space_lead": "An internal platform for employee onboarding, training assignments, call practice, skills tracking and office asset management.",
+  "w_academy_lead": "A private learning OS for Python and English, with daily study plans, browser-based coding practice, quizzes, a mistake bank and spaced reviews.",
+  "w_space_cat": "Internal workspace",
+  "w_academy_cat": "Learning platform",
+  "w_academy_role": "Product design and full-stack development",
+  "w_academy_why": "It turns mistakes from lessons and quizzes into material to revisit, alongside a daily study plan.",
+  "w_product_price": "Product price",
+  "proj_contract_draft": "View contract draft",
+  "cs_status_academy": "Personal learning platform with authenticated access.",
+  "w_private": "Private application",
+  "w_space_role": "Full-stack development",
+  "w_space_value": "Not disclosed",
+  "w_space_why": "Connects onboarding, training, practice and operational records in one role-based workspace.",
+  "cs_status_spacezero": "Client application with authenticated access."
  },
  "uz": {
   "tag_live": "Faol",
@@ -813,7 +834,7 @@ const i18n = {
   "v_pause": "Videoni to'xtatish",
   "work_kicker": "Tanlangan ishlar",
   "work_title": "Haqiqiy mahsulotlar. Haqiqiy muhandislik.",
-  "port_sub": "Bu yerdagi har bir loyiha — topshirilgan, ishlab turgan dastur. Sahifadagi hamma narsaning isboti shu.",
+  "port_sub": "Tanlangan loyihalar va ularning asosidagi tizimlar.",
   "certified": "UzLeeder tasdiqlagan",
   "m_category": "Kategoriya",
   "m_role": "Rolim",
@@ -828,7 +849,7 @@ const i18n = {
   "w2_cat": "B2B SaaS · Sayohat",
   "w2_role": "Yagona muallif: mahsulot, backend, xavfsizlik, UI",
   "w2_why": "Rolli kirish, 2FA va to'liq audit jurnaliga ega ko'p kompaniyali SaaS — hamda PNR matnidan 1 100+ aviakompaniyani taniydigan GDS o'quvchisi.",
-  "next_k": "03 — Keyingisi",
+  "next_k": "05 — Keyingi",
   "next_t": "Keyingi case study sizning mahsulotingiz bo'lishi mumkin.",
   "build_kicker": "Nima quraman",
   "build_title": "Shunchaki ekranlar emas — tizimlar.",
@@ -1035,40 +1056,47 @@ const i18n = {
    },
    "academy": {
     "cat": "Ta'lim · Shaxsiy o'quv tizimi · UzLeeder mahsuloti",
-    "lead": "Bitta o'quvchi uchun yopiq o'quv tizimi — ommaviy LMS emas — kurslari va fikr-mulohazalari inson tomonidan yozilgan.",
-    "overview": "Bitta o'quvchi qat'iy sikl bo'yicha o'qiydi: reja → dars → mashq → test → xato → takror → o'zlashtirish → loyiha → fikr-mulohaza. Uchta xodim roli — nazoratchi, o'qituvchi va ingliz tili o'qituvchisi — alohida paneldan kuzatadi, topshiriq beradi va tekshiradi. Kontent yaratilmagan, yozilgan: 300 ta test savolli 30 kunlik Python kursi, 20 ta haftalik testli 140 kunlik IELTS 8.0 yo'nalishi, mashqli 44 ta grammatika mavzusi, IELTS formatidagi 72 ta o'qish matni, 600 ta so'z, 14 bobli DataCamp yo'nalishi, 30 kunlik speaking dasturi va astronomik hisoblangan namoz vaqtlari atrofida qurilgan 154 kunlik kundalik jadval.",
-    "challenge": "Python va IELTS 8.0 ga bir vaqtda tayyorlanish uchun har kunni rejalaydigan, dars, mashq va xatolarni bir joyda saqlaydigan, internetsiz ishlaydigan va o'qituvchilarga topshiriq berib tekshirishga imkon beradigan bitta joy kerak — ommaviy kurs platformasining shovqinisiz va AI avtomatik baholashisiz.",
-    "solution": "Frameworksiz progressiv veb-ilova (~41 000 qator JavaScript, asosan qo'lda yozilgan kurs kontenti) va 9 ta Vercel serverless funksiyasi. Offline-first: localStorage doim asosiy manba, bulut esa nusxa — shuning uchun ikki qurilma bir-birini o'chirmaydi, birlashadi. Har bir yo'l edge'da tekshiriladigan HMAC imzoli sessiya cookie'si ortida, to'rtala rol serverda nazorat qilinadi. Har bir topshiriq va har bir fikr-mulohazani inson yozadi.",
-    "role": "Yagona dizayner, arxitektor va dasturchi — AI yordamidagi jarayon bilan, Max yo'naltirgan va tekshirgan.",
-    "result": "uzleeder-academy.vercel.app manzilida ishlamoqda. Avtomatik tekshiruvlar: API testlari 72/72 o'tdi, edge middleware testlari 14/14 o'tdi, jadval tekshiruvi — har bir kun shabloni aniq 1 440 daqiqani qamraydi, ustma-ust tushish yo'q, ingliz tili yo'nalishi auditi — 140/140 kun va 20 ta haftalik test mavjud.",
+    "lead": "Python va ingliz tili uchun kunlik reja, brauzerda kod mashqlari, testlar, xatolar banki va oraliqli takrorlashga ega shaxsiy ta’lim tizimi.",
+    "overview": "Python va ingliz tili uchun kunlik reja, brauzerda kod mashqlari, testlar, xatolar banki va oraliqli takrorlashga ega shaxsiy ta’lim tizimi.",
+    "challenge": "Dasturlash va ingliz tilini bir vaqtda o‘rganish uchun darslar, mashqlar va takrorlashni yagona kunlik rejada jamlash kerak.",
+    "solution": "Python va ingliz tili kurslari, brauzerda kod yozish mashqlari, testlar va takrorlash navbatiga ega progressiv veb-ilova.",
+    "role": "Mahsulot dizayni va full-stack dasturlash",
+    "result": "Dars va testlardagi xatolarni kunlik reja bilan birga qayta ko‘rib chiqishga yordam beradi.",
     "arch": [
      [
-      "Foydalanuvchilar",
-      "O'quvchi · nazoratchi · o'qituvchi · ingliz tili o'qituvchisi"
+      "O‘rganish",
+      "Kunlik rejalar · Python va ingliz tili darslari"
      ],
      [
-      "Ilova",
-      "Offline-first PWA — vanilla JavaScript, Service Worker, IndexedDB"
+      "Mashq",
+      "Brauzerda Pyodide · testlar"
      ],
      [
-      "O'quv sikli",
-      "Reja → dars → mashq → test → xatolar → o'zlashtirish → loyiha → fikr-mulohaza"
+      "Takrorlash",
+      "Xatolar banki · oraliqli takrorlash"
+     ]
+    ]
+   },
+   "spacezero": {
+    "cat": "Ichki ish maydoni",
+    "lead": "Xodimlarni ishga tayyorlash, trening topshiriqlari, qo‘ng‘iroq mashqlari, ko‘nikmalar va ofis jihozlarini boshqarish uchun ichki platforma.",
+    "overview": "Xodimlarni ishga tayyorlash, trening topshiriqlari, qo‘ng‘iroq mashqlari, ko‘nikmalar va ofis jihozlarini boshqarish uchun ichki platforma.",
+    "challenge": "Xodimlarga ishga tayyorlanish, mashq qilish va rivojlanishni kuzatish uchun yagona joy kerak.",
+    "solution": "Rollarga mos sahifalar trening, jamoa, ko‘nikmalar va ofis ishlarini bog‘laydi.",
+    "role": "Full-stack dasturlash",
+    "result": "Ishga tayyorlash, trening, mashqlar va operatsion yozuvlarni rollarga asoslangan yagona ish maydonida birlashtiradi.",
+    "arch": [
+     [
+      "UI",
+      "EJS · JavaScript"
      ],
      [
-      "Xavfsizlik",
-      "Edge'da HMAC imzoli sessiya cookie · rollar serverda · PBKDF2"
+      "Server",
+      "Node.js · Express"
      ],
      [
-      "API",
-      "9 ta Vercel serverless funksiya"
-     ],
-     [
-      "Ma'lumotlar",
-      "localStorage asosiy manba → Neon Postgres nusxasi · media uchun Vercel Blob"
-     ],
-     [
-      "Natija",
-      "Inson yozgan topshiriq va fikr-mulohazalar — AI baholash yo'q"
+      "Data",
+      "Prisma · PostgreSQL"
      ]
     ]
    }
@@ -1372,7 +1400,21 @@ const i18n = {
   "su_all": "Startaplar sahifasini ochish",
   "su_note": "“Tadqiqot” — hali ochiq mahsulot yo'q degani. Taqdimotlardagi raqamlar natija emas, faraz.",
   "form_code": "So'rov raqami:",
-  "btn_view": "Loyihalarni ko'rish"
+  "btn_view": "Loyihalarni ko'rish",
+  "w_space_lead": "Xodimlarni ishga tayyorlash, trening topshiriqlari, qo‘ng‘iroq mashqlari, ko‘nikmalar va ofis jihozlarini boshqarish uchun ichki platforma.",
+  "w_academy_lead": "Python va ingliz tili uchun kunlik reja, brauzerda kod mashqlari, testlar, xatolar banki va oraliqli takrorlashga ega shaxsiy ta’lim tizimi.",
+  "w_space_cat": "Ichki ish maydoni",
+  "w_academy_cat": "Ta’lim platformasi",
+  "w_academy_role": "Mahsulot dizayni va full-stack dasturlash",
+  "w_academy_why": "Dars va testlardagi xatolarni kunlik reja bilan birga qayta ko‘rib chiqishga yordam beradi.",
+  "w_product_price": "Mahsulot narxi",
+  "proj_contract_draft": "Shartnoma loyihasini ko‘rish",
+  "cs_status_academy": "Hisobga kirish talab qilinadigan shaxsiy ta’lim platformasi.",
+  "w_private": "Yopiq ilova",
+  "w_space_role": "Full-stack dasturlash",
+  "w_space_value": "Oshkor qilinmagan",
+  "w_space_why": "Ishga tayyorlash, trening, mashqlar va operatsion yozuvlarni rollarga asoslangan yagona ish maydonida birlashtiradi.",
+  "cs_status_spacezero": "Kirish talab qilinadigan mijoz ilovasi."
  },
  "ru": {
   "tag_live": "Активен",
@@ -1493,7 +1535,7 @@ const i18n = {
   "v_pause": "Поставить видео на паузу",
   "work_kicker": "Избранные работы",
   "work_title": "Реальные продукты. Реальная инженерия.",
-  "port_sub": "Каждый проект здесь — запущенное, работающее ПО. Это доказательство всего остального на этой странице.",
+  "port_sub": "Избранные проекты и системы, на которых они построены.",
   "certified": "Сертифицировано UzLeeder",
   "m_category": "Категория",
   "m_role": "Роль",
@@ -1508,7 +1550,7 @@ const i18n = {
   "w2_cat": "B2B SaaS · Путешествия",
   "w2_role": "Единственный автор: продукт, backend, безопасность, UI",
   "w2_why": "Мультикомпанейский SaaS с ролевым доступом, 2FA и полным журналом аудита — плюс GDS-парсер, который распознаёт 1 100+ авиакомпаний по сырому тексту PNR.",
-  "next_k": "03 — Далее",
+  "next_k": "05 — Далее",
   "next_t": "Следующим кейсом может стать ваш продукт.",
   "build_kicker": "Что я создаю",
   "build_title": "Системы, а не просто экраны.",
@@ -1715,40 +1757,47 @@ const i18n = {
    },
    "academy": {
     "cat": "Образование · Личная учебная система · Продукт UzLeeder",
-    "lead": "Закрытая учебная система для одного ученика — не публичная LMS — с курсами и обратной связью, написанными людьми.",
-    "overview": "Один ученик проходит фиксированный цикл: план → урок → практика → тест → ошибка → повтор → освоение → проект → обратная связь. Три роли сотрудников — контролёр, преподаватель и преподаватель английского — наблюдают, назначают задания и проверяют их из отдельной панели. Контент написан, а не сгенерирован: 30-дневный курс Python с 300 вопросами, 140-дневная программа IELTS 8.0 с 20 еженедельными тестами, 44 темы грамматики с упражнениями, 72 текста для чтения в формате IELTS, 600 слов, 14 глав DataCamp, 30-дневная программа speaking и 154-дневное расписание, построенное вокруг астрономически рассчитанного времени намаза.",
-    "challenge": "Для одновременной подготовки к Python и IELTS 8.0 нужно одно место, которое планирует каждый день, хранит уроки, практику и ошибки вместе, работает без интернета и позволяет преподавателям назначать и проверять задания — без шума публичной платформы и без автоматической AI-оценки.",
-    "solution": "Прогрессивное веб-приложение без фреймворка (~41 000 строк JavaScript, в основном написанный вручную контент курсов) и 9 серверных функций Vercel. Offline-first: localStorage всегда основной источник, облако — копия, поэтому два устройства объединяются, а не перезаписывают друг друга. Каждый маршрут защищён сессионной cookie с HMAC-подписью, проверяемой на edge, все четыре роли проверяются на сервере. Каждое задание и каждый отзыв пишет человек.",
-    "role": "Единственный дизайнер, архитектор и разработчик — AI-ассистированная разработка под руководством и с проверкой Макса.",
-    "result": "Работает на uzleeder-academy.vercel.app. Автоматические проверки: тесты API 72/72, тесты edge middleware 14/14, проверка расписания — каждый шаблон дня покрывает ровно 1 440 минут без пересечений, аудит английской программы — 140/140 дней и 20 еженедельных тестов на месте.",
+    "lead": "Персональная система изучения Python и английского: план дня, программирование в браузере, тесты, банк ошибок и интервальное повторение.",
+    "overview": "Персональная система изучения Python и английского: план дня, программирование в браузере, тесты, банк ошибок и интервальное повторение.",
+    "challenge": "При одновременном изучении программирования и английского нужен общий план уроков, практики и повторения.",
+    "solution": "Прогрессивное веб-приложение с курсами Python и английского, программированием в браузере, тестами и очередью повторения.",
+    "role": "Дизайн продукта и full-stack разработка",
+    "result": "Ошибки из уроков и тестов становятся материалом для повторения, а ежедневный план помогает организовать занятия.",
     "arch": [
      [
-      "Пользователи",
-      "Ученик · контролёр · преподаватель · преподаватель английского"
+      "Учёба",
+      "Планы на день · уроки Python и английского"
      ],
      [
-      "Приложение",
-      "Offline-first PWA — vanilla JavaScript, Service Worker, IndexedDB"
+      "Практика",
+      "Pyodide в браузере · тесты"
      ],
      [
-      "Учебный цикл",
-      "План → урок → практика → тест → ошибки → освоение → проект → отзыв"
+      "Повторение",
+      "Банк ошибок · интервальное повторение"
+     ]
+    ]
+   },
+   "spacezero": {
+    "cat": "Внутреннее рабочее пространство",
+    "lead": "Внутренняя платформа для адаптации сотрудников, учебных заданий, практики звонков, отслеживания навыков и управления офисным оборудованием.",
+    "overview": "Внутренняя платформа для адаптации сотрудников, учебных заданий, практики звонков, отслеживания навыков и управления офисным оборудованием.",
+    "challenge": "Сотрудникам нужно единое место для подготовки, практики и отслеживания прогресса.",
+    "solution": "Страницы по ролям связывают обучение, команды, навыки и офисные операции.",
+    "role": "Full-stack разработка",
+    "result": "Объединяет адаптацию, обучение, практику и рабочие записи в одном пространстве с доступом по ролям.",
+    "arch": [
+     [
+      "UI",
+      "EJS · JavaScript"
      ],
      [
-      "Безопасность",
-      "Сессионная cookie с HMAC на edge · роли на сервере · PBKDF2"
+      "Server",
+      "Node.js · Express"
      ],
      [
-      "API",
-      "9 серверных функций Vercel"
-     ],
-     [
-      "Данные",
-      "localStorage как источник → копия в Neon Postgres · Vercel Blob для медиа"
-     ],
-     [
-      "Результат",
-      "Задания и отзывы пишут люди — без AI-оценки"
+      "Data",
+      "Prisma · PostgreSQL"
      ]
     ]
    }
@@ -2052,7 +2101,21 @@ const i18n = {
   "su_all": "Открыть страницу стартапов",
   "su_note": "«Исследование» значит, что публичного продукта пока нет. Цифры в презентациях — гипотезы, а не результаты.",
   "form_code": "Номер заявки:",
-  "btn_view": "Смотреть проекты"
+  "btn_view": "Смотреть проекты",
+  "w_space_lead": "Внутренняя платформа для адаптации сотрудников, учебных заданий, практики звонков, отслеживания навыков и управления офисным оборудованием.",
+  "w_academy_lead": "Персональная система изучения Python и английского: план дня, программирование в браузере, тесты, банк ошибок и интервальное повторение.",
+  "w_space_cat": "Внутреннее рабочее пространство",
+  "w_academy_cat": "Учебная платформа",
+  "w_academy_role": "Дизайн продукта и full-stack разработка",
+  "w_academy_why": "Ошибки из уроков и тестов становятся материалом для повторения, а ежедневный план помогает организовать занятия.",
+  "w_product_price": "Цена продукта",
+  "proj_contract_draft": "Открыть проект договора",
+  "cs_status_academy": "Персональная учебная платформа с доступом после входа.",
+  "w_private": "Закрытое приложение",
+  "w_space_role": "Full-stack разработка",
+  "w_space_value": "Не раскрывается",
+  "w_space_why": "Объединяет адаптацию, обучение, практику и рабочие записи в одном пространстве с доступом по ролям.",
+  "cs_status_spacezero": "Клиентское приложение с авторизацией."
  },
  "fa": {
   "tag_live": "فعال",
@@ -2173,7 +2236,7 @@ const i18n = {
   "v_pause": "توقف ویدیو",
   "work_kicker": "کارهای منتخب",
   "work_title": "محصولات واقعی. مهندسی واقعی.",
-  "port_sub": "هر پروژهٔ این‌جا نرم‌افزاری تحویل‌شده و کارا است — گواه همهٔ چیزهای دیگر این صفحه.",
+  "port_sub": "پروژه‌های منتخب و سیستم‌های پشت آن‌ها.",
   "certified": "تأییدشده توسط UzLeeder",
   "m_category": "دسته",
   "m_role": "نقش",
@@ -2188,7 +2251,7 @@ const i18n = {
   "w2_cat": "B2B SaaS · سفر",
   "w2_role": "نویسندهٔ یگانه: محصول، بک‌اند، امنیت، UI",
   "w2_why": "SaaS چندشرکتی با دسترسی نقش‌محور، 2FA و گزارش کامل ممیزی — به‌همراه خوانندهٔ GDS که بیش از ۱٬۱۰۰ ایرلاین را از متن خام PNR تشخیص می‌دهد.",
-  "next_k": "03 — بعدی",
+  "next_k": "05 — بعدی",
   "next_t": "محصول شما می‌تواند مطالعهٔ موردی بعدی باشد.",
   "build_kicker": "چه می‌سازم",
   "build_title": "سیستم، نه فقط صفحه.",
@@ -2462,40 +2525,47 @@ const i18n = {
    },
    "academy": {
     "cat": "آموزش · سامانهٔ یادگیری شخصی · محصول UzLeeder",
-    "lead": "سامانهٔ آموزشی خصوصی برای یک یادگیرنده — نه یک LMS عمومی — با دوره‌ها و بازخوردهایی که انسان نوشته است.",
-    "overview": "یک دانش‌آموز چرخه‌ای ثابت را دنبال می‌کند: برنامه ← درس ← تمرین ← آزمون ← اشتباه ← تکرار ← تسلط ← پروژه ← بازخورد. سه نقش کارکنان — ناظر، معلم و معلم زبان انگلیسی — از پنلی جداگانه پایش، تکلیف و بازبینی می‌کنند. محتوا نوشته شده، نه تولیدشده: دورهٔ ۳۰ روزهٔ پایتون با ۳۰۰ سؤال، مسیر ۱۴۰ روزهٔ IELTS 8.0 با ۲۰ آزمون هفتگی، ۴۴ موضوع گرامر با تمرین، ۷۲ متن خواندن در قالب IELTS، ۶۰۰ واژه، مسیر ۱۴ فصلی DataCamp، برنامهٔ ۳۰ روزهٔ speaking و برنامهٔ روزانهٔ ۱۵۴ روزه بر پایهٔ اوقات نماز محاسبه‌شده به‌صورت نجومی.",
-    "challenge": "آمادگی هم‌زمان برای پایتون و IELTS 8.0 به یک جا نیاز دارد که هر روز را برنامه‌ریزی کند، درس و تمرین و اشتباه‌ها را کنار هم نگه دارد، بدون اینترنت کار کند و به معلمان اجازهٔ تکلیف و بازبینی بدهد — بدون شلوغی یک پلتفرم عمومی و بدون نمره‌دهی خودکار هوش مصنوعی.",
-    "solution": "یک وب‌اپلیکیشن پیش‌رونده بدون فریم‌ورک (حدود ۴۱٬۰۰۰ خط جاوااسکریپت، بیشتر محتوای دستیِ دوره‌ها) و ۹ تابع serverless در Vercel. Offline-first است: localStorage همیشه منبع اصلی است و ابر یک نسخه — پس دو دستگاه به‌جای بازنویسی، ادغام می‌شوند. هر مسیر پشت کوکی نشستِ امضاشده با HMAC است که در edge بررسی می‌شود و هر چهار نقش در سرور اعمال می‌شوند. هر تکلیف و هر بازخورد را انسان می‌نویسد.",
-    "role": "تنها طراح، معمار و توسعه‌دهنده — با گردش‌کار به‌کمک هوش مصنوعی، با هدایت و اعتبارسنجی مکس.",
-    "result": "در uzleeder-academy.vercel.app فعال است. بررسی‌های خودکار: آزمون‌های API ‏۷۲/۷۲، آزمون‌های edge middleware ‏۱۴/۱۴، اعتبارسنجی برنامه — هر قالب روز دقیقاً ۱٬۴۴۰ دقیقه بدون هم‌پوشانی، ممیزی مسیر انگلیسی — ۱۴۰/۱۴۰ روز و ۲۰ آزمون هفتگی.",
+    "lead": "سیستم یادگیری خصوصی پایتون و انگلیسی با برنامه روزانه، تمرین کدنویسی در مرورگر، آزمون، بانک اشتباهات و مرور فاصله‌دار.",
+    "overview": "سیستم یادگیری خصوصی پایتون و انگلیسی با برنامه روزانه، تمرین کدنویسی در مرورگر، آزمون، بانک اشتباهات و مرور فاصله‌دار.",
+    "challenge": "یادگیری همزمان برنامه‌نویسی و انگلیسی به برنامه‌ای روزانه برای درس، تمرین و مرور نیاز دارد.",
+    "solution": "یک وب‌اپ پیش‌رونده با دوره‌های پایتون و انگلیسی، تمرین کدنویسی در مرورگر، آزمون‌ها و صف مرور.",
+    "role": "طراحی محصول و توسعه فول‌استک",
+    "result": "اشتباه‌های درس‌ها و آزمون‌ها برای مرور دوباره در کنار برنامه مطالعه روزانه ثبت می‌شوند.",
     "arch": [
      [
-      "کاربران",
-      "دانش‌آموز · ناظر · معلم · معلم انگلیسی"
+      "یادگیری",
+      "برنامه روزانه · درس‌های پایتون و انگلیسی"
      ],
      [
-      "اپلیکیشن",
-      "PWA آفلاین‌محور — جاوااسکریپت خالص، Service Worker، IndexedDB"
+      "تمرین",
+      "Pyodide در مرورگر · آزمون‌ها"
      ],
      [
-      "چرخهٔ یادگیری",
-      "برنامه ← درس ← تمرین ← آزمون ← اشتباه‌ها ← تسلط ← پروژه ← بازخورد"
+      "مرور",
+      "بانک اشتباهات · مرور فاصله‌دار"
+     ]
+    ]
+   },
+   "spacezero": {
+    "cat": "فضای کاری داخلی",
+    "lead": "پلتفرم داخلی برای آماده‌سازی کارکنان، تکالیف آموزشی، تمرین تماس، پیگیری مهارت‌ها و مدیریت تجهیزات دفتر.",
+    "overview": "پلتفرم داخلی برای آماده‌سازی کارکنان، تکالیف آموزشی، تمرین تماس، پیگیری مهارت‌ها و مدیریت تجهیزات دفتر.",
+    "challenge": "کارکنان به محلی واحد برای آمادگی، تمرین و پیگیری پیشرفت نیاز دارند.",
+    "solution": "صفحات مبتنی بر نقش، آموزش، تیم‌ها، مهارت‌ها و عملیات دفتر را به هم متصل می‌کنند.",
+    "role": "توسعه فول‌استک",
+    "result": "آماده‌سازی، آموزش، تمرین و سوابق عملیاتی را در فضای کاری واحد با دسترسی مبتنی بر نقش پیوند می‌دهد.",
+    "arch": [
+     [
+      "UI",
+      "EJS · JavaScript"
      ],
      [
-      "امنیت",
-      "کوکی نشست امضاشده با HMAC در edge · نقش‌ها در سرور · PBKDF2"
+      "Server",
+      "Node.js · Express"
      ],
      [
-      "API",
-      "۹ تابع serverless در Vercel"
-     ],
-     [
-      "داده",
-      "localStorage منبع اصلی ← نسخه در Neon Postgres · Vercel Blob برای رسانه"
-     ],
-     [
-      "خروجی",
-      "تکلیف و بازخورد نوشتهٔ انسان — بدون نمره‌دهی هوش مصنوعی"
+      "Data",
+      "Prisma · PostgreSQL"
      ]
     ]
    }
@@ -2732,7 +2802,21 @@ const i18n = {
   "su_all": "مشاهدهٔ صفحهٔ استارتاپ‌ها",
   "su_note": "«پژوهش» یعنی هنوز محصول عمومی وجود ندارد. اعداد ارائه‌ها فرضیه‌اند، نه نتیجه.",
   "form_code": "شمارهٔ درخواست:",
-  "btn_view": "دیدن پروژه‌ها"
+  "btn_view": "دیدن پروژه‌ها",
+  "w_space_lead": "پلتفرم داخلی برای آماده‌سازی کارکنان، تکالیف آموزشی، تمرین تماس، پیگیری مهارت‌ها و مدیریت تجهیزات دفتر.",
+  "w_academy_lead": "سیستم یادگیری خصوصی پایتون و انگلیسی با برنامه روزانه، تمرین کدنویسی در مرورگر، آزمون، بانک اشتباهات و مرور فاصله‌دار.",
+  "w_space_cat": "فضای کاری داخلی",
+  "w_academy_cat": "پلتفرم یادگیری",
+  "w_academy_role": "طراحی محصول و توسعه فول‌استک",
+  "w_academy_why": "اشتباه‌های درس‌ها و آزمون‌ها برای مرور دوباره در کنار برنامه مطالعه روزانه ثبت می‌شوند.",
+  "w_product_price": "قیمت محصول",
+  "proj_contract_draft": "مشاهده پیش‌نویس قرارداد",
+  "cs_status_academy": "پلتفرم یادگیری شخصی با دسترسی پس از ورود.",
+  "w_private": "برنامه خصوصی",
+  "w_space_role": "توسعه فول‌استک",
+  "w_space_value": "اعلام نشده",
+  "w_space_why": "آماده‌سازی، آموزش، تمرین و سوابق عملیاتی را در فضای کاری واحد با دسترسی مبتنی بر نقش پیوند می‌دهد.",
+  "cs_status_spacezero": "برنامه مشتری با ورود احراز هویت‌شده."
  },
  "ar": {
   "tag_live": "مباشر",
@@ -2853,7 +2937,7 @@ const i18n = {
   "v_pause": "إيقاف الفيديو",
   "work_kicker": "أعمال مختارة",
   "work_title": "منتجات حقيقية. هندسة حقيقية.",
-  "port_sub": "كل مشروع هنا برنامج مُسلَّم يعمل فعلًا — وهو الدليل على كل ما في هذه الصفحة.",
+  "port_sub": "مشاريع مختارة والأنظمة التي تقوم عليها.",
   "certified": "معتمد من UzLeeder",
   "m_category": "الفئة",
   "m_role": "الدور",
@@ -2868,7 +2952,7 @@ const i18n = {
   "w2_cat": "B2B SaaS · سفر",
   "w2_role": "المؤلف الوحيد: المنتج، الخلفية، الأمان، الواجهة",
   "w2_why": "منصة SaaS متعددة الشركات بصلاحيات حسب الأدوار و2FA وسجل تدقيق كامل — إضافة إلى قارئ GDS يتعرف على أكثر من 1,100 شركة طيران من نص PNR الخام.",
-  "next_k": "03 — التالي",
+  "next_k": "05 — التالي",
   "next_t": "قد يكون منتجك دراسة الحالة القادمة.",
   "build_kicker": "ماذا أبني",
   "build_title": "أنظمة، لا مجرد شاشات.",
@@ -3142,40 +3226,47 @@ const i18n = {
    },
    "academy": {
     "cat": "التعليم · نظام تعلّم شخصي · منتج UzLeeder",
-    "lead": "نظام دراسي خاص لمتعلّم واحد — وليس منصة تعليم عامة — بدورات وملاحظات يكتبها البشر.",
-    "overview": "يتبع طالب واحد حلقة ثابتة: خطة ← درس ← تدريب ← اختبار ← خطأ ← تكرار ← إتقان ← مشروع ← ملاحظات. ثلاثة أدوار للموظفين — المراقب والمعلّم ومعلّم الإنجليزية — تتابع وتكلّف وتراجع من لوحة منفصلة. المحتوى مكتوب وليس مولّدًا: دورة بايثون لمدة 30 يومًا مع 300 سؤال، ومسار IELTS 8.0 لمدة 140 يومًا مع 20 اختبارًا أسبوعيًا، و44 موضوعًا في القواعد مع تمارين، و72 نصًا للقراءة بصيغة IELTS، و600 كلمة، ومسار DataCamp من 14 فصلًا، وبرنامج محادثة لمدة 30 يومًا، وجدول يومي لمدة 154 يومًا مبني حول أوقات الصلاة المحسوبة فلكيًا.",
-    "challenge": "يتطلب الاستعداد لبايثون وIELTS 8.0 معًا مكانًا واحدًا يخطط لكل يوم، ويجمع الدروس والتدريب والأخطاء، ويعمل دون إنترنت، ويسمح للمعلمين بالتكليف والمراجعة — دون ضجيج منصة عامة ودون تقييم آلي بالذكاء الاصطناعي.",
-    "solution": "تطبيق ويب تقدّمي دون إطار عمل (نحو 41,000 سطر JavaScript، معظمها محتوى دورات مكتوب يدويًا) و9 دوال serverless على Vercel. يعمل دون اتصال أولًا: localStorage هو المصدر الأساسي دائمًا والسحابة نسخة، لذلك يندمج جهازان بدل أن يكتب أحدهما فوق الآخر. كل مسار محمي بملف تعريف جلسة موقّع بـ HMAC يُفحص على الحافة، وتُفرض الأدوار الأربعة على الخادم. كل تكليف وكل ملاحظة يكتبها إنسان.",
-    "role": "المصمم والمهندس والمطوّر الوحيد — بسير عمل بمساعدة الذكاء الاصطناعي، بتوجيه ماكس وتحقّقه.",
-    "result": "يعمل على uzleeder-academy.vercel.app. الفحوص الآلية: اختبارات API ‏72/72، واختبارات edge middleware ‏14/14، والتحقق من الجدول — كل قالب يوم يغطي 1,440 دقيقة بالضبط دون تداخل، وتدقيق مسار الإنجليزية — 140/140 يومًا و20 اختبارًا أسبوعيًا.",
+    "lead": "نظام تعلم شخصي لبايثون والإنجليزية مع خطة يومية وتدريب برمجي في المتصفح واختبارات وسجل للأخطاء ومراجعة متباعدة.",
+    "overview": "نظام تعلم شخصي لبايثون والإنجليزية مع خطة يومية وتدريب برمجي في المتصفح واختبارات وسجل للأخطاء ومراجعة متباعدة.",
+    "challenge": "يتطلب تعلم البرمجة والإنجليزية معًا خطة يومية تجمع الدروس والتدريب والمراجعة.",
+    "solution": "تطبيق ويب تقدمي يضم دورات بايثون والإنجليزية وتدريبًا برمجيًا في المتصفح واختبارات وقائمة للمراجعة.",
+    "role": "تصميم المنتج وتطويره المتكامل",
+    "result": "تتحول أخطاء الدروس والاختبارات إلى مواد للمراجعة ضمن خطة دراسة يومية.",
     "arch": [
      [
-      "المستخدمون",
-      "طالب · مراقب · معلّم · معلّم إنجليزية"
+      "التعلم",
+      "خطط يومية · دروس بايثون والإنجليزية"
      ],
      [
-      "التطبيق",
-      "PWA يعمل دون اتصال — JavaScript خالص وService Worker وIndexedDB"
+      "التدريب",
+      "Pyodide في المتصفح · اختبارات"
      ],
      [
-      "حلقة التعلّم",
-      "خطة ← درس ← تدريب ← اختبار ← أخطاء ← إتقان ← مشروع ← ملاحظات"
+      "المراجعة",
+      "سجل الأخطاء · مراجعة متباعدة"
+     ]
+    ]
+   },
+   "spacezero": {
+    "cat": "مساحة عمل داخلية",
+    "lead": "منصة داخلية لتهيئة الموظفين والمهام التدريبية والتدرب على المكالمات وتتبع المهارات وإدارة معدات المكتب.",
+    "overview": "منصة داخلية لتهيئة الموظفين والمهام التدريبية والتدرب على المكالمات وتتبع المهارات وإدارة معدات المكتب.",
+    "challenge": "يحتاج الموظفون إلى مكان واحد للاستعداد للعمل والتدرب وتتبع التقدم.",
+    "solution": "تربط الصفحات حسب الدور التدريب والفرق والمهارات وعمليات المكتب.",
+    "role": "تطوير متكامل",
+    "result": "يجمع التهيئة والتدريب والممارسة والسجلات التشغيلية في مساحة واحدة بصلاحيات حسب الدور.",
+    "arch": [
+     [
+      "UI",
+      "EJS · JavaScript"
      ],
      [
-      "الأمان",
-      "جلسة موقّعة بـ HMAC على الحافة · الأدوار على الخادم · PBKDF2"
+      "Server",
+      "Node.js · Express"
      ],
      [
-      "API",
-      "9 دوال serverless على Vercel"
-     ],
-     [
-      "البيانات",
-      "localStorage مصدرًا أساسيًا ← نسخة في Neon Postgres · Vercel Blob للوسائط"
-     ],
-     [
-      "المخرجات",
-      "تكليفات وملاحظات يكتبها البشر — دون تقييم بالذكاء الاصطناعي"
+      "Data",
+      "Prisma · PostgreSQL"
      ]
     ]
    }
@@ -3412,7 +3503,21 @@ const i18n = {
   "su_all": "استكشف صفحة الشركات الناشئة",
   "su_note": "«بحث» يعني أنه لا يوجد منتج عام بعد. الأرقام في العروض فرضيات وليست نتائج.",
   "form_code": "رقم الطلب:",
-  "btn_view": "شاهد المشاريع"
+  "btn_view": "شاهد المشاريع",
+  "w_space_lead": "منصة داخلية لتهيئة الموظفين والمهام التدريبية والتدرب على المكالمات وتتبع المهارات وإدارة معدات المكتب.",
+  "w_academy_lead": "نظام تعلم شخصي لبايثون والإنجليزية مع خطة يومية وتدريب برمجي في المتصفح واختبارات وسجل للأخطاء ومراجعة متباعدة.",
+  "w_space_cat": "مساحة عمل داخلية",
+  "w_academy_cat": "منصة تعليمية",
+  "w_academy_role": "تصميم المنتج وتطويره المتكامل",
+  "w_academy_why": "تتحول أخطاء الدروس والاختبارات إلى مواد للمراجعة ضمن خطة دراسة يومية.",
+  "w_product_price": "سعر المنتج",
+  "proj_contract_draft": "عرض مسودة العقد",
+  "cs_status_academy": "منصة تعلم شخصية تتطلب تسجيل الدخول.",
+  "w_private": "تطبيق خاص",
+  "w_space_role": "تطوير متكامل",
+  "w_space_value": "غير معلنة",
+  "w_space_why": "يجمع التهيئة والتدريب والممارسة والسجلات التشغيلية في مساحة واحدة بصلاحيات حسب الدور.",
+  "cs_status_spacezero": "تطبيق عميل يتطلب تسجيل الدخول."
  }
 };
 
@@ -3579,6 +3684,7 @@ function applyLang(lang) {
   refreshCounts();
   updateProof();
   renderStartups();
+  applyBuiltinProjectEdits();
   if (window.__cmsProjects) translateProjects();
   if (window.__cmsTeam) translateTeam();
   if (window.__cmsReviews) translateReviews();
@@ -3623,7 +3729,7 @@ function restartTyping() {
 
 /* ===== Theme ===== */
 let theme = root.getAttribute("data-theme") || "dark";
-function applyTheme(next) {
+function applyTheme(next, persist = false) {
   theme = next === "light" ? "light" : "dark";
   root.setAttribute("data-theme", theme);
   const meta = $("#themeColor");
@@ -3633,9 +3739,9 @@ function applyTheme(next) {
     const src = img.getAttribute("data-" + theme);
     if (src && img.getAttribute("src") !== src) img.setAttribute("src", src);
   });
-  try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  if (persist) try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
 }
-$("#themeToggle").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
+$("#themeToggle").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark", true));
 
 /* ===== Navigation: scrolled state, progress, mobile menu, active link ===== */
 const nav = $("#navbar");
@@ -3878,13 +3984,28 @@ const CASE_STATIC = {
     ]
   }
 };
+CASE_STATIC.spacezero = {
+ title: "SpaceZero Workspace", statusKey: "own_client", service: "system",
+ tech: ["Node.js", "Express", "EJS", "Prisma", "PostgreSQL"],
+ hero() { return {type:"animation",src:"projects/spacezero-intro/index.html",alt:"SpaceZero Workspace original globe animation"}; },
+ gallery: [], links: [
+   { href: "https://workspace.spacezero.uz/", key: "proj_view", primary: true, ext: true },
+   { href: "/certificate-spacezero.html", key: "proj_certificate", ext: true },
+   { href: "/contract-spacezero.html", key: "proj_contract_draft", ext: true }
+ ]
+};
 CASE_STATIC.academy = {
-  title: "UzLeeder Academy", statusKey: "st_live_own", statusCls: "pill-live", service: "system",
-  tech: ["Vanilla JavaScript", "PWA", "Service Worker", "IndexedDB", "Vercel Serverless Functions", "Vercel Edge Middleware", "Neon Postgres", "Vercel Blob", "Web Crypto (PBKDF2, HMAC)", "Pyodide", "SVG"],
-  media: { video: "/api/media/med_mui0q5kipfy5aiau.mp4", image: "/api/media/med_mui0pjiofm744u73.png" },
+  title: "UzLeeder Academy", statusKey: "own_uzleeder", service: "system",
+  price: "US$7,999",
+  tech: ["JavaScript", "PWA", "Service Worker", "IndexedDB", "Pyodide"],
+  media: { video: "", image: "/projects/uzleeder-academy-cover.png" },
   hero() { return this.media.video ? { type: "video", src: this.media.video, poster: this.media.image, alt: "UzLeeder Academy walkthrough" } : { type: "img", src: this.media.image, alt: "UzLeeder Academy" }; },
   get gallery() { return this.media.image ? [{ type: "img", src: this.media.image, alt: "UzLeeder Academy — overview" }] : []; },
-  links: [{ href: "https://uzleeder-academy.vercel.app", key: "proj_view", primary: true, ext: true }]
+  links: [
+    { href: "https://academy.uzleeder.uz/", key: "proj_view", primary: true, ext: true },
+    { href: "/certificate-uzleeder-academy.html", key: "proj_certificate", ext: true },
+    { href: "/contract-uzleeder-academy.html", key: "proj_contract_draft", ext: true }
+  ]
 };
 // which Control Center project has which built-in case study
 const CASE_MATCH = { academy: p => /uzleeder-academy\.vercel\.app/i.test(p.link || "") || /^uzleeder academy$/i.test((p.title || "").trim()) };
@@ -3892,8 +4013,15 @@ const caseFor = p => Object.keys(CASE_MATCH).find(id => CASE_MATCH[id](p)) || ""
 const caseDialog = $("#caseDialog");
 const caseBody = $("#caseBody");
 let openCaseId = null, caseOpener = null;
+let builtinProjectEdits = {};
+const editedProjectText = (edit, key, fallback) => {
+  const value = edit[key]?.[curLang];
+  return typeof value === "string" ? value : fallback;
+};
+const safeProjectLink = value => typeof value === "string" && /^(?:https?:\/\/[^\s/\\]+|\/(?![\/\\]))/i.test(value) && !/[\s\\]/.test(value);
 
 function mediaHTML(m, autoplay) {
+  if (m.type === "animation") return '<iframe class="case-animation" src="' + esc(m.src) + '" title="' + esc(m.alt) + '" loading="lazy"></iframe>';
   if (m.type === "video") {
     return '<video src="' + esc(m.src) + '" poster="' + esc(m.poster) + '" muted loop playsinline controls preload="metadata"' +
       (autoplay && !reduceMotion ? " autoplay" : "") + ' aria-label="' + esc(m.alt) + '"></video>';
@@ -3903,28 +4031,40 @@ function mediaHTML(m, autoplay) {
 function renderCase(id) {
   const s = CASE_STATIC[id], c = (t("cases") || {})[id];
   if (!s || !c) return;
+  const edit = builtinProjectEdits[id] || {};
+  const title = edit.title || s.title;
+  const category = editedProjectText(edit, "cat", c.cat);
+  const lead = editedProjectText(edit, "lead", c.lead);
+  const role = editedProjectText(edit, "role", c.role);
+  const tech = typeof edit.tech === "string" ? edit.tech.split("·").map(item => item.trim()).filter(Boolean) : s.tech;
+  const value = edit.value ?? s.price;
   const sec = (n, key, inner) => '<section class="case-sec"><h3><span>' + n + "</span>" + esc(t(key)) + "</h3><div>" + inner + "</div></section>";
   const arch = '<div class="arch">' + c.arch.map((row, i) =>
     (i ? '<span class="arch-arrow" aria-hidden="true"></span>' : "") +
     '<div class="arch-node"><b>' + esc(row[0]) + "</b><span>" + esc(row[1]) + "</span></div>").join("") + "</div>";
-  const links = s.links.map(l => '<a class="' + (l.primary ? "btn btn-primary" : "btn btn-ghost") + '" href="' + esc(l.href) + '"' +
-    (l.ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(t(l.key)) + '<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>').join("");
+  const links = s.links.map(l => {
+    if (l.primary && edit.link === "") return "";
+    const href = l.primary && safeProjectLink(edit.link) ? edit.link : l.href;
+    return '<a class="btn btn-ghost" href="' + esc(href) + '"' +
+      (l.ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(t(l.key)) + '<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>';
+  }).join("");
   caseBody.innerHTML =
-    '<div class="case-top"><span>' + esc(t("cs_label")) + " · " + esc(c.cat) + '</span>' +
+    '<div class="case-top"><span>' + esc(t("cs_label")) + (category ? " · " + esc(category) : "") + '</span>' +
     '<button class="case-close" type="button" data-close aria-label="' + esc(t("cs_close")) + '"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>' +
-    '<header class="case-head"><span class="pill">' + esc(c.cat) + '</span><h2 id="caseTitle">' + esc(s.title) + "</h2><p>" + esc(c.lead) + "</p></header>" +
+    '<header class="case-head">' + (category ? '<span class="pill">' + esc(category) + '</span>' : "") + '<h2 id="caseTitle">' + esc(title) + "</h2><p>" + esc(lead) + "</p>" +
+      (value ? '<p>' + esc(t(s.price ? "w_product_price" : "m_value")) + ' · <strong><bdi>' + esc(value) + '</bdi></strong></p>' : "") + '</header>' +
     '<div class="case-media">' + mediaHTML(s.hero.call(s), true) + "</div>" +
     '<div class="case-sections">' +
       sec("01", "cs_overview", "<p>" + esc(c.overview) + "</p>") +
       sec("02", "cs_challenge", "<p>" + esc(c.challenge) + "</p>") +
       sec("03", "cs_solution", "<p>" + esc(c.solution) + "</p>") +
       sec("04", "cs_arch", arch) +
-      sec("05", "cs_tech", "<ul>" + s.tech.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>") +
-      sec("06", "cs_role", "<p>" + esc(c.role) + "</p>") +
+      (tech.length ? sec("05", "cs_tech", "<ul>" + tech.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>") : "") +
+      (role ? sec("06", "cs_role", "<p>" + esc(role) + "</p>") : "") +
       sec("07", "cs_result", "<p>" + esc(c.result) + '</p><div class="case-gallery">' + s.gallery.map(m => mediaHTML(m, false)).join("") + "</div>") +
       sec("08", "cs_status", '<p><span class="pill ' + (s.statusCls || "") + '">' + esc(t(s.statusKey)) + "</span></p><p>" + esc(t("cs_status_" + id)) + "</p>") +
       '<div class="case-actions"><a class="btn btn-primary" href="#contact" data-close data-service="' + esc(s.service) + '" data-source="project_page">' + esc(t("cs_cta")) + '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>' +
-        links.replace(/btn btn-primary/g, "btn btn-ghost") + "</div>" +
+        links + "</div>" +
     "</div>";
 }
 function openCase(id, opener) {
@@ -4115,6 +4255,37 @@ const CMS_TAGS = {
   demo: { cls: "", key: "st_demo" }, dev: { cls: "", key: "st_dev" }, private: { cls: "", key: "st_private" }, concept: { cls: "", key: "st_concept" }, archived: { cls: "", key: "st_archived" },
   live: { cls: "pill-live", key: "tag_live" }, sale: { cls: "pill-sale", key: "tag_sale" }, soon: { cls: "", key: "tag_soon" }
 };
+function applyBuiltinProjectEdits() {
+  $$("#workList [data-case]").forEach(card => {
+    const edit = builtinProjectEdits[card.dataset.case];
+    if (!edit) return;
+    if (typeof edit.title === "string" && edit.title) $(".work-title", card).textContent = edit.title;
+    const lead = $(".work-lead", card);
+    const description = editedProjectText(edit, "lead");
+    if (description !== undefined) lead.textContent = description;
+    lead.hidden = !lead.textContent;
+    $$("[data-project-field]", card).forEach(field => {
+      const key = field.dataset.projectField;
+      const value = key === "cat" || key === "role" ? editedProjectText(edit, key) : edit[key];
+      if (typeof value === "string") field.textContent = value;
+      field.parentElement.hidden = !field.textContent.trim();
+    });
+    const why = $(".work-why", card), whyText = $("span", why);
+    const result = editedProjectText(edit, "why");
+    if (result !== undefined) whyText.textContent = result;
+    why.hidden = !whyText.textContent;
+    if (edit.link === "" || safeProjectLink(edit.link)) {
+      const primary = $(".work-actions a.btn", card);
+      if (edit.link) primary.href = edit.link;
+      primary.hidden = !edit.link;
+      const cover = $("a.media-frame", card);
+      if (cover) {
+        if (edit.link) cover.href = edit.link; else cover.removeAttribute("href");
+        cover.setAttribute("aria-label", $(".work-title", card).textContent);
+      }
+    }
+  });
+}
 function translateProjects() {
   const list = window.__cmsProjects || [];
   $$("#workList [data-cmsproj]").forEach(card => {
@@ -4141,7 +4312,7 @@ function renderProjects(list, hide) {
   hide = hide || {};
   $$("[data-case]", wrap).forEach(a => { a.hidden = !!hide[a.dataset.case]; });
   $$("[data-cmsproj]", wrap).forEach(a => a.remove());
-  list = (list || []).filter(p => p && !p.archived);
+  list = (list || []).filter(p => p && !p.archived && !(caseFor(p) && $('[data-case="' + caseFor(p) + '"]', wrap)));
   window.__cmsProjects = list;
   const builtIn = $$("[data-case]", wrap).filter(a => !a.hidden);
   builtIn.forEach((a, i) => { a.classList.toggle("reverse", i % 2 === 1); const n = $(".work-num", a); if (n) n.textContent = String(i + 1).padStart(2, "0"); });
@@ -4416,6 +4587,7 @@ async function loadRemoteContent() {
       Object.keys(LABELS).forEach(l => { if (content.overrides[l]) Object.assign(i18n[l], content.overrides[l]); });
     }
     const hideBuiltin = content.settings && content.settings.hideBuiltin;
+    builtinProjectEdits = content.settings?.builtinProjects || {};
     if ((Array.isArray(content.projects) && content.projects.length) || hideBuiltin) renderProjects(content.projects, hideBuiltin);
     if (Array.isArray(content.team) && content.team.length) renderTeam(content.team);
     if (Array.isArray(content.certificates)) renderCerts(content.certificates);

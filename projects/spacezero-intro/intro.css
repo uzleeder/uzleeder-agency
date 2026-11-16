@@ -1,0 +1,90 @@
+/* Full-screen brand introduction. All styling is isolated from the application. */
+.workspace-intro--premium {
+  background: radial-gradient(ellipse at 50% 36%, #2c2557 0%, #17142f 40%, #0a0818 78%);
+  isolation: isolate;
+}
+.workspace-intro--premium::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, #cac6e6 0.6px, transparent 1px);
+  background-size: 87px 93px; opacity: .1;
+  mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+.intro-frame { position: absolute; inset: 30px 36px; border: 1px solid #ffffff0c; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; padding: 20px; color: #8b86ab; font-size: 8px; letter-spacing: .24em; }
+.intro-orbits { position: absolute; width: min(1100px, 130vw); height: 100%; pointer-events: none; stroke: #dca87824; stroke-width: .65; }
+.intro-orbits > circle:not(.intro-star) { stroke: #9891d016; stroke-dasharray: 2 9; }
+.intro-orbits .intro-star { fill: #e8bb90; stroke: none; }
+.workspace-intro--premium .workspace-intro__halo { width: min(520px, 90vw); border-color: #dca87814; box-shadow: none; opacity: .7; animation: intro-orbit 26s linear infinite, intro-halo-breathe 5s ease-in-out infinite; }
+.workspace-intro--premium .workspace-intro__halo::before { inset: -50px; border-color: #cac6e60e; }
+@keyframes intro-halo-breathe { 0%, 100% { opacity: .55; } 50% { opacity: .85; } }
+.workspace-intro--premium .workspace-intro__center { width: min(440px, calc(100vw - 64px)); }
+.workspace-intro--premium .workspace-intro__eyebrow {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 34px;
+  padding: 7px 16px; border-radius: 999px; border: 1px solid #dca87828; background: #dca87810;
+  font-size: 8px; letter-spacing: .32em; color: #e8bb90; width: fit-content;
+}
+.workspace-intro__eyebrow > span { width: 4px; height: 4px; border-radius: 50%; background: #dca878; box-shadow: 0 0 12px #dca878; animation: intro-pulse 2.4s ease-in-out infinite; }
+@keyframes intro-pulse { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.15); } }
+.workspace-intro--premium .brand-mark { gap: 26px; }
+.workspace-intro--premium .brand-mark-box {
+  position: relative; width: 88px; height: 88px; border-radius: 26px; transform: rotate(-8deg);
+  background: linear-gradient(145deg, #dca87822, #dca87806); border-color: #dca87866;
+  box-shadow: inset 0 1px 0 #ffffff26, 0 0 70px #dca87816, 0 26px 50px #05041280;
+}
+.workspace-intro--premium .brand-mark-box svg { transform: rotate(8deg); width: 42px; height: 42px; color: #e8bb90; }
+.workspace-intro--premium .brand-mark-box svg.space-ai-mark { transform: rotate(8deg); width: 54px; height: 54px; }
+.workspace-intro--premium .brand-mark-dash { width: 22px; }
+.workspace-intro--premium .brand-mark-word {
+  font-family: 'Fraunces', Georgia, serif; font-size: clamp(30px, 7.5vw, 46px); font-weight: 600;
+  letter-spacing: .04em; line-height: 1.25; color: #f7f5ff;
+}
+.workspace-intro--premium .brand-mark-rule { width: 56%; margin: 12px auto 13px; background: linear-gradient(90deg, transparent, #dca87890, transparent); }
+.workspace-intro--premium .brand-mark-sub { font-size: 10px; letter-spacing: .65em; padding-left: .65em; color: #d9c9ea; }
+.intro-tagline { margin: 24px 0 0; font-size: 13px; letter-spacing: .025em; color: #b3aed4; font-weight: 300; }
+.workspace-intro--premium .workspace-intro__loading { margin: 40px auto 0; padding: 0; max-width: 310px; border: none; background: none; }
+.workspace-intro--premium .workspace-intro__labels { align-items: baseline; margin-bottom: 14px; font-size: 8px; letter-spacing: .15em; color: #a29fc2; }
+.workspace-intro--premium .workspace-intro__labels [data-intro-percent] { font-size: 21px; font-weight: 300; letter-spacing: -.04em; color: #e8bb90; font-variant-numeric: tabular-nums; }
+.workspace-intro--premium .workspace-intro__track { height: 2px; overflow: visible; background: #ffffff10; }
+.workspace-intro--premium .workspace-intro__fill { position: relative; background: linear-gradient(90deg, #a97b4f, #f0dcc0); box-shadow: 0 0 16px #dca87850; }
+.workspace-intro--premium .workspace-intro__fill::after { content: ''; position: absolute; right: 0; top: -1px; width: 4px; height: 4px; border-radius: 50%; background: #f8ecd8; box-shadow: 0 0 10px #e8bb90; }
+.workspace-intro--premium .workspace-intro__motto { margin-top: 23px; font-size: 7px; letter-spacing: .24em; color: #8b86ab; }
+.workspace-intro--premium .workspace-intro__credit { bottom: max(51px, env(safe-area-inset-bottom)); font-size: 10px; color: #efedf9; }
+@media (max-width: 480px) {
+  .intro-frame { inset: 16px; padding: 16px 12px; }
+  .intro-frame span:last-child { display: none; }
+  .workspace-intro--premium .workspace-intro__credit { bottom: 35px; }
+}
+@media (max-height: 620px) {
+  .workspace-intro--premium .workspace-intro__eyebrow { margin-bottom: 16px; }
+  .workspace-intro--premium .brand-mark { flex-direction: row; gap: 18px; }
+  .workspace-intro--premium .brand-mark-box { width: 58px; height: 58px; border-radius: 18px; }
+  .workspace-intro--premium .brand-mark-word { font-size: clamp(22px, 5vw, 32px); }
+  .workspace-intro--premium .workspace-intro__loading { margin-top: 22px; }
+  .intro-tagline { margin-top: 15px; }
+  .workspace-intro--premium .workspace-intro__credit { bottom: 24px; }
+  .intro-frame { inset: 12px; padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace-intro--premium .workspace-intro__halo { animation: none; }
+  .workspace-intro__eyebrow > span { animation: none; }
+}
+/* the logo's second line: "- WORKSPACE -" in the site gold */
+.workspace-intro--premium .brand-mark-sub { gap: 10px; color: #e8bb90; }
+
+/* the big globe (partials/intro, drawn by intro.js): it takes the logo badge's place on this screen */
+.workspace-intro--globe .brand-mark-box { display: none; }
+.workspace-intro--globe .workspace-intro__eyebrow { margin-bottom: 10px; }
+.intro-globe { display: block; width: min(480px, 92vw); height: auto; margin: -6px auto 0; overflow: visible; }
+.intro-globe .ig-orbit { fill: none; stroke: #dca878; stroke-opacity: .22; stroke-width: 1; }
+.intro-globe .ig-orbit--front { stroke-opacity: .3; }
+.intro-globe .ig-trail { fill: none; stroke: #f0c890; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(240,200,144,.75)); }
+.intro-globe .ig-atmos { fill: none; stroke: #8f89d6; stroke-opacity: .14; stroke-width: 10; filter: blur(5px); }
+.intro-globe .ig-grid { fill: none; stroke: #c9c4ea; stroke-opacity: .2; stroke-width: .6; }
+.intro-globe .ig-land { fill: #8ea2f0; fill-opacity: 0; fill-rule: evenodd; transition: fill-opacity .45s ease; }
+.intro-globe.has-land .ig-land { fill-opacity: .16; }
+.intro-globe .ig-borders { fill: none; stroke: #c3cdfa; stroke-opacity: .5; stroke-width: .5; stroke-linejoin: round; }
+.intro-globe .ig-uz { fill: #e2ad7a; fill-opacity: .85; stroke: #fbe3bd; stroke-width: .8; stroke-linejoin: round; filter: drop-shadow(0 0 4px rgba(240,200,144,.6)); }
+.intro-globe .ig-rim { fill: none; stroke: #b9b2e6; stroke-opacity: .45; stroke-width: 1; }
+.intro-globe .ig-plane use { fill: #e8bb90; stroke: #f0dcc0; stroke-width: .6; stroke-linejoin: round; filter: drop-shadow(0 3px 5px #05041280); }
+@media (max-height: 760px) { .intro-globe { width: min(400px, 92vw); } }
+@media (max-height: 620px) { .intro-globe { width: min(300px, 80vw); } }
+

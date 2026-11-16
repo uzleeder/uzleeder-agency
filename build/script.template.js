@@ -178,6 +178,7 @@ function applyLang(lang) {
   refreshCounts();
   updateProof();
   renderStartups();
+  applyBuiltinProjectEdits();
   if (window.__cmsProjects) translateProjects();
   if (window.__cmsTeam) translateTeam();
   if (window.__cmsReviews) translateReviews();
@@ -222,7 +223,7 @@ function restartTyping() {
 
 /* ===== Theme ===== */
 let theme = root.getAttribute("data-theme") || "dark";
-function applyTheme(next) {
+function applyTheme(next, persist = false) {
   theme = next === "light" ? "light" : "dark";
   root.setAttribute("data-theme", theme);
   const meta = $("#themeColor");
@@ -232,9 +233,9 @@ function applyTheme(next) {
     const src = img.getAttribute("data-" + theme);
     if (src && img.getAttribute("src") !== src) img.setAttribute("src", src);
   });
-  try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+  if (persist) try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
 }
-$("#themeToggle").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark"));
+$("#themeToggle").addEventListener("click", () => applyTheme(theme === "dark" ? "light" : "dark", true));
 
 /* ===== Navigation: scrolled state, progress, mobile menu, active link ===== */
 const nav = $("#navbar");
@@ -477,13 +478,28 @@ const CASE_STATIC = {
     ]
   }
 };
+CASE_STATIC.spacezero = {
+ title: "SpaceZero Workspace", statusKey: "own_client", service: "system",
+ tech: ["Node.js", "Express", "EJS", "Prisma", "PostgreSQL"],
+ hero() { return {type:"animation",src:"projects/spacezero-intro/index.html",alt:"SpaceZero Workspace original globe animation"}; },
+ gallery: [], links: [
+   { href: "https://workspace.spacezero.uz/", key: "proj_view", primary: true, ext: true },
+   { href: "/certificate-spacezero.html", key: "proj_certificate", ext: true },
+   { href: "/contract-spacezero.html", key: "proj_contract_draft", ext: true }
+ ]
+};
 CASE_STATIC.academy = {
-  title: "UzLeeder Academy", statusKey: "st_live_own", statusCls: "pill-live", service: "system",
-  tech: ["Vanilla JavaScript", "PWA", "Service Worker", "IndexedDB", "Vercel Serverless Functions", "Vercel Edge Middleware", "Neon Postgres", "Vercel Blob", "Web Crypto (PBKDF2, HMAC)", "Pyodide", "SVG"],
-  media: { video: "/api/media/med_mui0q5kipfy5aiau.mp4", image: "/api/media/med_mui0pjiofm744u73.png" },
+  title: "UzLeeder Academy", statusKey: "own_uzleeder", service: "system",
+  price: "US$7,999",
+  tech: ["JavaScript", "PWA", "Service Worker", "IndexedDB", "Pyodide"],
+  media: { video: "", image: "/projects/uzleeder-academy-cover.png" },
   hero() { return this.media.video ? { type: "video", src: this.media.video, poster: this.media.image, alt: "UzLeeder Academy walkthrough" } : { type: "img", src: this.media.image, alt: "UzLeeder Academy" }; },
   get gallery() { return this.media.image ? [{ type: "img", src: this.media.image, alt: "UzLeeder Academy — overview" }] : []; },
-  links: [{ href: "https://uzleeder-academy.vercel.app", key: "proj_view", primary: true, ext: true }]
+  links: [
+    { href: "https://academy.uzleeder.uz/", key: "proj_view", primary: true, ext: true },
+    { href: "/certificate-uzleeder-academy.html", key: "proj_certificate", ext: true },
+    { href: "/contract-uzleeder-academy.html", key: "proj_contract_draft", ext: true }
+  ]
 };
 // which Control Center project has which built-in case study
 const CASE_MATCH = { academy: p => /uzleeder-academy\.vercel\.app/i.test(p.link || "") || /^uzleeder academy$/i.test((p.title || "").trim()) };
@@ -491,8 +507,15 @@ const caseFor = p => Object.keys(CASE_MATCH).find(id => CASE_MATCH[id](p)) || ""
 const caseDialog = $("#caseDialog");
 const caseBody = $("#caseBody");
 let openCaseId = null, caseOpener = null;
+let builtinProjectEdits = {};
+const editedProjectText = (edit, key, fallback) => {
+  const value = edit[key]?.[curLang];
+  return typeof value === "string" ? value : fallback;
+};
+const safeProjectLink = value => typeof value === "string" && /^(?:https?:\/\/[^\s/\\]+|\/(?![\/\\]))/i.test(value) && !/[\s\\]/.test(value);
 
 function mediaHTML(m, autoplay) {
+  if (m.type === "animation") return '<iframe class="case-animation" src="' + esc(m.src) + '" title="' + esc(m.alt) + '" loading="lazy"></iframe>';
   if (m.type === "video") {
     return '<video src="' + esc(m.src) + '" poster="' + esc(m.poster) + '" muted loop playsinline controls preload="metadata"' +
       (autoplay && !reduceMotion ? " autoplay" : "") + ' aria-label="' + esc(m.alt) + '"></video>';
@@ -502,28 +525,40 @@ function mediaHTML(m, autoplay) {
 function renderCase(id) {
   const s = CASE_STATIC[id], c = (t("cases") || {})[id];
   if (!s || !c) return;
+  const edit = builtinProjectEdits[id] || {};
+  const title = edit.title || s.title;
+  const category = editedProjectText(edit, "cat", c.cat);
+  const lead = editedProjectText(edit, "lead", c.lead);
+  const role = editedProjectText(edit, "role", c.role);
+  const tech = typeof edit.tech === "string" ? edit.tech.split("·").map(item => item.trim()).filter(Boolean) : s.tech;
+  const value = edit.value ?? s.price;
   const sec = (n, key, inner) => '<section class="case-sec"><h3><span>' + n + "</span>" + esc(t(key)) + "</h3><div>" + inner + "</div></section>";
   const arch = '<div class="arch">' + c.arch.map((row, i) =>
     (i ? '<span class="arch-arrow" aria-hidden="true"></span>' : "") +
     '<div class="arch-node"><b>' + esc(row[0]) + "</b><span>" + esc(row[1]) + "</span></div>").join("") + "</div>";
-  const links = s.links.map(l => '<a class="' + (l.primary ? "btn btn-primary" : "btn btn-ghost") + '" href="' + esc(l.href) + '"' +
-    (l.ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(t(l.key)) + '<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>').join("");
+  const links = s.links.map(l => {
+    if (l.primary && edit.link === "") return "";
+    const href = l.primary && safeProjectLink(edit.link) ? edit.link : l.href;
+    return '<a class="btn btn-ghost" href="' + esc(href) + '"' +
+      (l.ext ? ' target="_blank" rel="noopener"' : "") + ">" + esc(t(l.key)) + '<svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>';
+  }).join("");
   caseBody.innerHTML =
-    '<div class="case-top"><span>' + esc(t("cs_label")) + " · " + esc(c.cat) + '</span>' +
+    '<div class="case-top"><span>' + esc(t("cs_label")) + (category ? " · " + esc(category) : "") + '</span>' +
     '<button class="case-close" type="button" data-close aria-label="' + esc(t("cs_close")) + '"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>' +
-    '<header class="case-head"><span class="pill">' + esc(c.cat) + '</span><h2 id="caseTitle">' + esc(s.title) + "</h2><p>" + esc(c.lead) + "</p></header>" +
+    '<header class="case-head">' + (category ? '<span class="pill">' + esc(category) + '</span>' : "") + '<h2 id="caseTitle">' + esc(title) + "</h2><p>" + esc(lead) + "</p>" +
+      (value ? '<p>' + esc(t(s.price ? "w_product_price" : "m_value")) + ' · <strong><bdi>' + esc(value) + '</bdi></strong></p>' : "") + '</header>' +
     '<div class="case-media">' + mediaHTML(s.hero.call(s), true) + "</div>" +
     '<div class="case-sections">' +
       sec("01", "cs_overview", "<p>" + esc(c.overview) + "</p>") +
       sec("02", "cs_challenge", "<p>" + esc(c.challenge) + "</p>") +
       sec("03", "cs_solution", "<p>" + esc(c.solution) + "</p>") +
       sec("04", "cs_arch", arch) +
-      sec("05", "cs_tech", "<ul>" + s.tech.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>") +
-      sec("06", "cs_role", "<p>" + esc(c.role) + "</p>") +
+      (tech.length ? sec("05", "cs_tech", "<ul>" + tech.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>") : "") +
+      (role ? sec("06", "cs_role", "<p>" + esc(role) + "</p>") : "") +
       sec("07", "cs_result", "<p>" + esc(c.result) + '</p><div class="case-gallery">' + s.gallery.map(m => mediaHTML(m, false)).join("") + "</div>") +
       sec("08", "cs_status", '<p><span class="pill ' + (s.statusCls || "") + '">' + esc(t(s.statusKey)) + "</span></p><p>" + esc(t("cs_status_" + id)) + "</p>") +
       '<div class="case-actions"><a class="btn btn-primary" href="#contact" data-close data-service="' + esc(s.service) + '" data-source="project_page">' + esc(t("cs_cta")) + '<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>' +
-        links.replace(/btn btn-primary/g, "btn btn-ghost") + "</div>" +
+        links + "</div>" +
     "</div>";
 }
 function openCase(id, opener) {
@@ -714,6 +749,37 @@ const CMS_TAGS = {
   demo: { cls: "", key: "st_demo" }, dev: { cls: "", key: "st_dev" }, private: { cls: "", key: "st_private" }, concept: { cls: "", key: "st_concept" }, archived: { cls: "", key: "st_archived" },
   live: { cls: "pill-live", key: "tag_live" }, sale: { cls: "pill-sale", key: "tag_sale" }, soon: { cls: "", key: "tag_soon" }
 };
+function applyBuiltinProjectEdits() {
+  $$("#workList [data-case]").forEach(card => {
+    const edit = builtinProjectEdits[card.dataset.case];
+    if (!edit) return;
+    if (typeof edit.title === "string" && edit.title) $(".work-title", card).textContent = edit.title;
+    const lead = $(".work-lead", card);
+    const description = editedProjectText(edit, "lead");
+    if (description !== undefined) lead.textContent = description;
+    lead.hidden = !lead.textContent;
+    $$("[data-project-field]", card).forEach(field => {
+      const key = field.dataset.projectField;
+      const value = key === "cat" || key === "role" ? editedProjectText(edit, key) : edit[key];
+      if (typeof value === "string") field.textContent = value;
+      field.parentElement.hidden = !field.textContent.trim();
+    });
+    const why = $(".work-why", card), whyText = $("span", why);
+    const result = editedProjectText(edit, "why");
+    if (result !== undefined) whyText.textContent = result;
+    why.hidden = !whyText.textContent;
+    if (edit.link === "" || safeProjectLink(edit.link)) {
+      const primary = $(".work-actions a.btn", card);
+      if (edit.link) primary.href = edit.link;
+      primary.hidden = !edit.link;
+      const cover = $("a.media-frame", card);
+      if (cover) {
+        if (edit.link) cover.href = edit.link; else cover.removeAttribute("href");
+        cover.setAttribute("aria-label", $(".work-title", card).textContent);
+      }
+    }
+  });
+}
 function translateProjects() {
   const list = window.__cmsProjects || [];
   $$("#workList [data-cmsproj]").forEach(card => {
@@ -740,7 +806,7 @@ function renderProjects(list, hide) {
   hide = hide || {};
   $$("[data-case]", wrap).forEach(a => { a.hidden = !!hide[a.dataset.case]; });
   $$("[data-cmsproj]", wrap).forEach(a => a.remove());
-  list = (list || []).filter(p => p && !p.archived);
+  list = (list || []).filter(p => p && !p.archived && !(caseFor(p) && $('[data-case="' + caseFor(p) + '"]', wrap)));
   window.__cmsProjects = list;
   const builtIn = $$("[data-case]", wrap).filter(a => !a.hidden);
   builtIn.forEach((a, i) => { a.classList.toggle("reverse", i % 2 === 1); const n = $(".work-num", a); if (n) n.textContent = String(i + 1).padStart(2, "0"); });
@@ -1015,6 +1081,7 @@ async function loadRemoteContent() {
       Object.keys(LABELS).forEach(l => { if (content.overrides[l]) Object.assign(i18n[l], content.overrides[l]); });
     }
     const hideBuiltin = content.settings && content.settings.hideBuiltin;
+    builtinProjectEdits = content.settings?.builtinProjects || {};
     if ((Array.isArray(content.projects) && content.projects.length) || hideBuiltin) renderProjects(content.projects, hideBuiltin);
     if (Array.isArray(content.team) && content.team.length) renderTeam(content.team);
     if (Array.isArray(content.certificates)) renderCerts(content.certificates);

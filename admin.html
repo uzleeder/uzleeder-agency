@@ -356,6 +356,9 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 .fontc span{font-size:.8rem;color:var(--muted)}
 .toggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:.86rem;font-weight:600}
+.builtin-card{display:grid;gap:10px;align-content:space-between}
+.builtin-card .btn{justify-self:start}
+.builtin-edit-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .sw-in{position:relative;width:38px;height:22px;flex:none}
 .sw-in input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .sw-in i{position:absolute;inset:0;border-radius:99px;background:var(--panel-3);transition:background-color .2s;pointer-events:none}
@@ -914,7 +917,7 @@ function countChanges(a, b) {
   let n = 0;
   LANGS.forEach(l => { const x = a.overrides[l] || {}, y = b.overrides[l] || {}; new Set([...Object.keys(x), ...Object.keys(y)]).forEach(k => { if (x[k] !== y[k]) n++; }); });
   ["projects", "team", "certificates", "testimonials", "documents"].forEach(k => { const x = a[k], y = b[k]; for (let i = 0; i < Math.max(x.length, y.length); i++) if (JSON.stringify(x[i]) !== JSON.stringify(y[i])) n++; });
-  ["design", "contact", "pricing", "hideBuiltin"].forEach(k => { if (JSON.stringify(a.settings[k] || {}) !== JSON.stringify(b.settings[k] || {})) n++; });
+  ["design", "contact", "pricing", "hideBuiltin", "builtinProjects"].forEach(k => { if (JSON.stringify(a.settings[k] || {}) !== JSON.stringify(b.settings[k] || {})) n++; });
   return n;
 }
 const pendingChanges = () => (S.published ? countChanges(S.published, S.content) : 0);
@@ -925,12 +928,18 @@ function summary() {
   if (n) parts.push(n + " text" + (n > 1 ? "s" : ""));
   if (JSON.stringify((before.settings || {}).design) !== JSON.stringify(now.settings.design)) parts.push("design");
   if (JSON.stringify((before.settings || {}).contact || {}) !== JSON.stringify(now.settings.contact)) parts.push("contact details");
-  if (JSON.stringify((before.settings || {}).hideBuiltin || {}) !== JSON.stringify(now.settings.hideBuiltin || {})) parts.push("built-in projects");
+  if (["hideBuiltin", "builtinProjects"].some(k => JSON.stringify((before.settings || {})[k] || {}) !== JSON.stringify(now.settings[k] || {}))) parts.push("built-in projects");
   return parts.length ? parts.join(", ") : "No changes";
 }
 function validate() {
   const problems = [];
   S.content.projects.forEach((p, i) => { if (!p.title) problems.push("Project #" + (i + 1) + " has no title."); if (p.clientPublic && !p.client) problems.push("Project “" + (p.title || i + 1) + "”: enter the client's name or untick “show the client's name”."); if (p.link && !/^https?:\/\/|^\//.test(p.link)) problems.push("Project “" + (p.title || i + 1) + "” link must start with https:// or /."); });
+  for (const project of BUILTIN) {
+    const edit = (S.content.settings.builtinProjects || {})[project.id];
+    if (!edit) continue;
+    if (edit.title === "") problems.push(project.name + " needs a title.");
+    if (edit.link && !validProjectLink(edit.link)) problems.push(project.name + " needs an HTTP(S) link or a site path beginning with /.");
+  }
   S.content.team.forEach((m, i) => { if (!m.name) problems.push("AI teammate #" + (i + 1) + " has no name."); });
   S.content.certificates.forEach((c, i) => { if (!c.title || !c.image) problems.push("Certificate #" + (i + 1) + " needs a title and an image."); });
   S.content.testimonials.forEach((r, i) => {
@@ -1295,7 +1304,26 @@ async function updateLead(l, patch) {
 // honest project statuses (shown on the public site)
 const TAGS = { "live-own": "Live UzLeeder product", "live-client": "Live client project", product: "Product available for deployment", delivered: "Delivered to the client", demo: "Demonstration", dev: "In development", private: "Private project", concept: "Concept", archived: "Archived" };
 const OWNER = { uzleeder: "UzLeeder's own product", client: "Client project" };
-const BUILTIN = [{ id: "shokirov", name: "Shokirov Math Academy", note: "Client project · live" }, { id: "markethub", name: "MarketHub — B2B Travel Portal", note: "UzLeeder product · available for deployment" }];
+const BUILTIN = [
+  {
+    id: "shokirov", name: "Shokirov Math Academy", note: "Client project · live", prefix: "w1",
+    link: "https://shokirov-academy.vercel.app", tech: "React · Node.js · Express · PostgreSQL · JWT", value: "$800"
+  },
+  {
+    id: "markethub", name: "MarketHub — B2B Travel Portal", note: "UzLeeder product · available for deployment", prefix: "w2",
+    link: "https://t.me/uzleeder", tech: "Python · Flask · SQLite · 2FA · Docker", value: "$2500+"
+  },
+  {
+    id: "spacezero", name: "SpaceZero Workspace", note: "Client project · SpaceZero OOO (MCHJ)", prefix: "w_space",
+    link: "https://workspace.spacezero.uz/", tech: "Node.js · Express · EJS · Prisma · PostgreSQL", value: "Not disclosed"
+  },
+  {
+    id: "academy", name: "UzLeeder Academy", note: "UzLeeder product", prefix: "w_academy",
+    link: "https://academy.uzleeder.uz/", tech: "JavaScript · PWA · Service Worker · IndexedDB · Pyodide", value: "US$7,999"
+  }
+];
+const validProjectLink = value => /^(?:https?:\/\/[^\s/\\]+|\/(?![\/\\]))/i.test(value) && !/[\s\\]/.test(value);
+const builtinEdit = id => (S.content.settings.builtinProjects || {})[id] || {};
 const TAGS_FOR = { uzleeder: ["live-own", "product", "demo", "dev", "private", "concept", "archived"], client: ["live-client", "delivered", "dev", "private", "archived"] };
 const ownerOf = p => p.owner || (p.tag === "live-client" || p.tag === "live" ? "client" : "uzleeder");
 VIEWS.projects = function (opts) {
@@ -1304,23 +1332,100 @@ VIEWS.projects = function (opts) {
     '<button class="btn btn-gold" type="button" data-act="newProject">' + ico("plus") + "New project</button>");
   html += draftNote();
   const hb = S.content.settings.hideBuiltin || {};
-  const shownCount = BUILTIN.filter(b => !hb[b.id]).length + list.filter(p => !p.archived).length;
-  html += '<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Built-in projects</h3><span class="k">with full case studies · ' + shownCount + " project" + (shownCount === 1 ? "" : "s") + " on the site</span></div>" +
-    '<div class="toggles">' + BUILTIN.map(b => '<label class="tgl"><span><b>' + esc(b.name) + '</b><br><span class="muted" style="font-size:.78rem">' + esc(b.note) + '</span></span><span class="sw-in"><input type="checkbox" data-builtin="' + b.id + '"' + (hb[b.id] ? "" : " checked") + ' aria-label="Show ' + esc(b.name) + '"/><i></i></span></label>').join("") + "</div>" +
-    '<p class="hint" style="margin-top:10px">These two come with the site (text in 5 languages, video and a case study). Switch one off to hide it. Projects you add below appear after them.</p></div>';
+  const shownCount = BUILTIN.filter(b => !hb[b.id]).length;
+  html += '<div class="card" style="margin-bottom:16px"><div class="card-h"><h3>Built-in projects</h3><span class="k">' + shownCount + " of " + BUILTIN.length + " visible</span></div>" +
+    '<div class="toggles">' + BUILTIN.map(b => {
+      const edit = builtinEdit(b.id), title = esc(edit.title || b.name);
+      const note = b.id === "academy" ? [b.note, edit.value ?? b.value].filter(Boolean).join(" · ") : b.note;
+      return '<div class="tgl builtin-card"><label class="builtin-edit-head"><span><b data-builtin-title="' + b.id + '">' + title + '</b><br><span class="muted" style="font-size:.78rem" data-builtin-note="' + b.id + '">' + esc(note) + '</span></span>' +
+        '<span class="sw-in"><input type="checkbox" data-builtin="' + b.id + '"' + (hb[b.id] ? "" : " checked") + ' aria-label="Show ' + title + '"/><i></i></span></label>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-edit-builtin="' + b.id + '" aria-label="Edit ' + title + '">Edit</button></div>';
+    }).join("") + "</div>" +
+    '<p class="hint" style="margin-top:10px">Switch a project off to hide it from Selected Work, then publish your changes. Projects you add below appear after the built-in ones.</p></div>';
+  html += '<div id="builtinEditor"></div>';
   if (!list.length) html += '<div class="card">' + emptyBox("folder", "No added projects yet.", "Add a project and it appears on the site after the built-in ones.", '<button class="btn btn-gold" type="button" data-act="newProject">' + ico("plus") + "Add a project</button>") + "</div>";
   html += '<div class="ed-list" id="projList">' + list.map((p, i) => projectEditor(p, i, list.length)).join("") + "</div>";
   $("#view").innerHTML = html;
   list.forEach((p, i) => bindProject(i));
+  $$("[data-edit-builtin]").forEach(button => button.addEventListener("click", () => openBuiltinEditor(button.dataset.editBuiltin)));
   $$("[data-builtin]").forEach(c => c.addEventListener("change", () => {
     const s2 = S.content.settings; s2.hideBuiltin = s2.hideBuiltin || {};
     if (c.checked) delete s2.hideBuiltin[c.dataset.builtin]; else s2.hideBuiltin[c.dataset.builtin] = true;
     if (!Object.keys(s2.hideBuiltin).length) delete s2.hideBuiltin;
-    changed(); go("projects", { keepScroll: true });
+    changed(); go("projects", { keepScroll: true, builtin: $("#builtinEditor").dataset.project });
   }));
+  if (opts.builtin) openBuiltinEditor(opts.builtin, false);
   if (opts.newProject) newProject();
   if (opts.focus != null) { const el = $('[data-ed="' + opts.focus + '"]'); if (el) el.scrollIntoView({ block: "center" }); }
 };
+function openBuiltinEditor(id, focus = true) {
+  const project = BUILTIN.find(p => p.id === id);
+  if (!project) return;
+  const box = $("#builtinEditor"), edit = builtinEdit(id);
+  const fields = [
+    ["title", "Title", project.name], ["link", id === "markethub" ? "Inquiry link" : "Site link", project.link],
+    ["tech", "Technology", project.tech], ["value", id === "academy" ? "Product price" : "Project value", project.value]
+  ];
+  const localized = [["lead", "Description"], ["cat", "Category"], ["role", "Role"], ["why", "Why it matters"]];
+  box.dataset.project = id;
+  box.innerHTML = '<section class="card" style="margin-bottom:16px" aria-labelledby="builtinEditTitle"><div class="builtin-edit-head"><h3 id="builtinEditTitle">Edit ' + esc(project.name) + '</h3>' +
+    '<button type="button" class="btn btn-ghost btn-sm" data-close-builtin>Close</button></div><div class="ed-b">' +
+    fields.map(([key, label, initial]) => '<div><label class="lbl" for="builtin-' + key + '">' + label + '</label><input class="inp" id="builtin-' + key + '" data-builtin-field="' + key + '" value="' + esc(edit[key] ?? initial) + '"/></div>').join("") +
+    localized.map(([key, label]) => '<div' + (key === "lead" || key === "why" ? ' class="full"' : '') + '><div class="lbl">' + label + '</div><div data-builtin-text="' + key + '"></div></div>').join("") +
+    '<div class="full"><button type="button" class="btn btn-ghost btn-sm" data-reset-builtin>Restore default details</button></div></div></section>';
+
+  function storeEdit() {
+    const settings = S.content.settings;
+    const all = settings.builtinProjects || {};
+    if (Object.keys(edit).length) all[id] = edit; else delete all[id];
+    if (Object.keys(all).length) settings.builtinProjects = all; else delete settings.builtinProjects;
+    changed();
+  }
+
+  fields.forEach(([key, , initial]) => {
+    const input = $('[data-builtin-field="' + key + '"]', box);
+    input.addEventListener("input", () => {
+      const value = input.value.trim();
+      if (value === initial) delete edit[key]; else edit[key] = value;
+      if (key === "title") {
+        const title = value || project.name;
+        $('[data-builtin-title="' + id + '"]').textContent = title;
+        $('[data-edit-builtin="' + id + '"]').setAttribute("aria-label", "Edit " + title);
+        $('[data-builtin="' + id + '"]').setAttribute("aria-label", "Show " + title);
+      }
+      if (key === "value" && id === "academy") $('[data-builtin-note="academy"]').textContent = [project.note, value].filter(Boolean).join(" · ");
+      storeEdit();
+    });
+  });
+  localized.forEach(([key, label]) => {
+    const textKey = project.prefix + "_" + key;
+    const defaults = dfltAll(textKey);
+    LANGS.forEach(lang => {
+      const override = S.content.overrides[lang]?.[textKey];
+      if (typeof override === "string") defaults[lang] = override.replace(/<[^>]+>/g, "");
+    });
+    const text = Object.assign({}, defaults, edit[key]);
+    const target = $('[data-builtin-text="' + key + '"]', box);
+    target.innerHTML = langField({ value: text, multi: key === "lead" || key === "why", onInput: (lang, input) => {
+      const values = edit[key] || {}, value = input.trim();
+      if (value === defaults[lang]) delete values[lang]; else values[lang] = value;
+      if (Object.keys(values).length) edit[key] = values; else delete edit[key];
+      storeEdit();
+    } });
+    $$("[data-lf]", target).forEach(input => input.setAttribute("aria-label", label + " (" + input.dataset.lf.toUpperCase() + ")"));
+  });
+  $("[data-close-builtin]", box).addEventListener("click", () => {
+    go("projects", { keepScroll: true });
+    $('[data-edit-builtin="' + id + '"]').focus();
+  });
+  $("[data-reset-builtin]", box).addEventListener("click", () => {
+    Object.keys(edit).forEach(key => delete edit[key]);
+    storeEdit();
+    go("projects", { keepScroll: true, builtin: id });
+    $("[data-reset-builtin]").focus();
+  });
+  if (focus) $("#builtin-title").focus();
+}
 function edHead(i, total, thumb, title, sub, archived, kind) {
   return '<div class="ed-h">' + thumb + '<span class="t">' + esc(title) + (sub ? ' <span class="muted" style="font-weight:600">· ' + esc(sub) + "</span>" : "") + "</span>" +
     (archived ? '<span class="pill">Archived</span>' : "") + '<span class="tools">' +
@@ -1986,7 +2091,15 @@ VIEWS.documents = function (opts) {
       "</div></article>";
   }).join("") + "</div>";
   html += '<div class="card" style="margin-top:16px"><div class="card-h"><h3>Built-in documents</h3><span class="k">static files</span></div><div class="list">' +
-    [["certificate-markethub.html", "MarketHub — product certificate"], ["certificate.html", "Official services & pricing document"], ["contract-shokirov.html", "Shokirov contract (check client permission before sharing)"]]
+    [
+      ["certificate-markethub.html", "MarketHub — product certificate"],
+      ["certificate.html", "Official services & pricing document"],
+      ["contract-shokirov.html", "Shokirov contract (check client permission before sharing)"],
+      ["certificate-spacezero.html", "SpaceZero Workspace — project certificate"],
+      ["contract-spacezero.html", "SpaceZero Workspace — unsigned development agreement"],
+      ["certificate-uzleeder-academy.html", "UzLeeder Academy — product certificate"],
+      ["contract-uzleeder-academy.html", "UzLeeder Academy — unsigned product agreement"]
+    ]
       .map(([f, t]) => '<div class="row"><span class="act-ico">' + ico("file") + '</span><div class="grow"><div class="t">' + esc(t) + '</div><div class="d mono">/' + f + '</div></div><a class="btn btn-ghost btn-sm" href="/' + f + '" target="_blank" rel="noopener">' + ico("out") + "Open</a></div>").join("") + "</div></div>";
   $("#view").innerHTML = html;
   list.forEach((d, i) => {

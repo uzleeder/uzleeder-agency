@@ -115,7 +115,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=CAIBERLearn2.0%20&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&text=T-PORT2.0%20&display=swap" rel="stylesheet"/>
 <link rel="preload" as="image" href="projects/markethub-cover.png"/>
-<link rel="stylesheet" href="style.css?v=11.0"/>
+<link rel="stylesheet" href="style.css?v=11.1"/>
 
 <!-- Apply saved theme before first paint (no flash); mark JS as available -->
 <script>
@@ -417,7 +417,7 @@
     <header class="sec-head reveal">
       <p class="sec-kicker"><span class="sec-num">02</span><span data-i18n="work_kicker">Selected work</span></p>
       <h2 id="workTitle" data-i18n="work_title">Real products. Real engineering.</h2>
-      <p class="sec-sub" data-i18n="port_sub">Every project here is shipped, working software — the proof behind everything else on this page.</p>
+      <p class="sec-sub" data-i18n="port_sub">Selected projects and the systems behind them.</p>
     </header>
 
     <div class="work-list" id="workList">
@@ -433,10 +433,10 @@
           <h3 class="work-title">Shokirov Math Academy</h3>
           <p class="work-lead" data-i18n="w1_lead">A full-stack education platform for a real math academy — student, teacher and director dashboards behind role-based auth, with online admissions, attendance, payments, grades and homework.</p>
           <dl class="work-meta">
-            <div><dt data-i18n="m_category">Category</dt><dd data-i18n="w1_cat">Education platform</dd></div>
-            <div><dt data-i18n="m_role">Role</dt><dd data-i18n="w1_role">Full-stack: product, UI, API, database</dd></div>
-            <div><dt data-i18n="m_tech">Technology</dt><dd>React · Node.js · Express · PostgreSQL · JWT</dd></div>
-            <div><dt data-i18n="m_value">Project value</dt><dd>$800</dd></div>
+            <div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w1_cat">Education platform</dd></div>
+            <div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w1_role">Full-stack: product, UI, API, database</dd></div>
+            <div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">React · Node.js · Express · PostgreSQL · JWT</dd></div>
+            <div><dt data-i18n="m_value">Project value</dt><dd data-project-field="value">$800</dd></div>
           </dl>
           <p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w1_why">One system runs admissions, teaching and payments for the whole academy — and gives students 5,653 auto-graded exercises across 31 DTM-book topics.</span></p>
           <div class="work-actions">
@@ -459,16 +459,60 @@
           <h3 class="work-title">MarketHub — B2B Travel Portal</h3>
           <p class="work-lead" data-i18n="w2_lead">A ready-to-deploy B2B booking portal for travel consolidators. Agencies submit requests from private areas; the team prices each order against discount rules, captures the airline PNR and sends a branded PDF invoice automatically.</p>
           <dl class="work-meta">
-            <div><dt data-i18n="m_category">Category</dt><dd data-i18n="w2_cat">B2B SaaS · Travel</dd></div>
-            <div><dt data-i18n="m_role">Role</dt><dd data-i18n="w2_role">Sole author: product, backend, security, UI</dd></div>
-            <div><dt data-i18n="m_tech">Technology</dt><dd>Python · Flask · SQLite · 2FA · Docker</dd></div>
-            <div><dt data-i18n="m_value">Project value</dt><dd>$2500+ <small data-i18n="proj_negotiable">or let's talk</small></dd></div>
+            <div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w2_cat">B2B SaaS · Travel</dd></div>
+            <div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w2_role">Sole author: product, backend, security, UI</dd></div>
+            <div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">Python · Flask · SQLite · 2FA · Docker</dd></div>
+            <div><dt data-i18n="m_value">Project value</dt><dd data-project-field="value">$2500+ <small data-i18n="proj_negotiable">or let's talk</small></dd></div>
           </dl>
           <p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w2_why">Multi-company SaaS with role-based access, 2FA and a full audit log — plus a GDS itinerary reader that recognises 1,100+ airlines from raw PNR text.</span></p>
           <div class="work-actions">
             <button class="btn btn-primary" type="button" data-open-case="markethub"><span data-i18n="cs_open">View case study</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <a class="btn btn-ghost" href="https://t.me/uzleeder" target="_blank" rel="noopener"><span data-i18n="proj_buy">Inquire</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
             <a class="btn-link" href="certificate-markethub.html" target="_blank" rel="noopener" data-i18n="proj_certificate">View certificate</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item reveal" data-case="spacezero">
+        <div class="work-media">
+          <div class="media-frame spacezero-animation"><iframe src="projects/spacezero-intro/index.html" title="SpaceZero Workspace — globe and flight intro animation" loading="lazy"></iframe></div>
+          <span class="work-num" aria-hidden="true">03</span>
+        </div>
+        <div class="work-body">
+          <div class="work-tags"><span class="pill" data-i18n="own_client">Client project</span><span class="pill">SpaceZero OOO (MCHJ)</span></div>
+          <h3 class="work-title">SpaceZero Workspace</h3>
+          <p class="work-lead" data-i18n="w_space_lead">An internal platform for employee onboarding, training assignments, call practice, skills tracking and office asset management.</p>
+          <dl class="work-meta"><div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w_space_cat">Internal workspace</dd></div><div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">Node.js · Express · EJS · Prisma · PostgreSQL</dd></div><div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w_space_role">Full-stack development</dd></div><div><dt data-i18n="m_value">Project value</dt><dd data-project-field="value" data-i18n="w_space_value">Not disclosed</dd></div></dl><p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w_space_why">Connects onboarding, training, practice and operational records in one role-based workspace.</span></p>
+          <div class="work-actions">
+            <button class="btn btn-primary" type="button" data-open-case="spacezero"><span data-i18n="cs_open">View case study</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-ghost" href="https://workspace.spacezero.uz/" target="_blank" rel="noopener"><span data-i18n="proj_view">View site</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn-link" href="/certificate-spacezero.html" target="_blank" rel="noopener" data-i18n="proj_certificate">View certificate</a>
+            <a class="btn-link" href="/contract-spacezero.html" target="_blank" rel="noopener" data-i18n="proj_contract_draft">View contract draft</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item reverse reveal" data-case="academy">
+        <div class="work-media">
+          <div class="media-frame"><img src="projects/uzleeder-academy-cover.png" alt="UzLeeder Academy — Personal Learning OS" width="1920" height="1080" loading="lazy" decoding="async"/></div>
+          <span class="work-num" aria-hidden="true">04</span>
+        </div>
+        <div class="work-body">
+          <div class="work-tags"><span class="pill" data-i18n="own_uzleeder">UzLeeder product</span><span class="pill" data-i18n="w_private">Private application</span></div>
+          <h3 class="work-title">UzLeeder Academy</h3>
+          <p class="work-lead" data-i18n="w_academy_lead">A private learning OS for Python and English, with daily study plans, browser-based coding practice, quizzes, a mistake bank and spaced reviews.</p>
+          <dl class="work-meta">
+            <div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w_academy_cat">Learning platform</dd></div>
+            <div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w_academy_role">Product design and full-stack development</dd></div>
+            <div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">JavaScript · PWA · Service Worker · IndexedDB · Pyodide</dd></div>
+            <div><dt data-i18n="w_product_price">Product price</dt><dd data-project-field="value"><bdi>US$7,999</bdi></dd></div>
+          </dl>
+          <p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w_academy_why">It turns mistakes from lessons and quizzes into material to revisit, alongside a daily study plan.</span></p>
+          <div class="work-actions">
+            <button class="btn btn-primary" type="button" data-open-case="academy"><span data-i18n="cs_open">View case study</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <a class="btn btn-ghost" href="https://academy.uzleeder.uz/" target="_blank" rel="noopener"><span data-i18n="proj_view">View site</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn-link" href="/certificate-uzleeder-academy.html" target="_blank" rel="noopener" data-i18n="proj_certificate">View certificate</a>
+            <a class="btn-link" href="/contract-uzleeder-academy.html" target="_blank" rel="noopener" data-i18n="proj_contract_draft">View contract draft</a>
           </div>
         </div>
       </article>
@@ -481,7 +525,7 @@
     </div>
 
     <a class="work-next reveal" href="#contact" data-source="project_page">
-      <span class="work-next-k" data-i18n="next_k">03 — Next</span>
+      <span class="work-next-k" data-i18n="next_k">05 — Next</span>
       <span class="work-next-t" data-i18n="next_t">Your product could be the next case study.</span>
       <span class="work-next-a" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
     </a>
@@ -1041,6 +1085,6 @@
 
 <script src="uzla.js?v=1" defer></script>
 <script src="startups-render.js?v=9" defer></script>
-<script src="script.js?v=9.3" defer></script>
+<script src="script.js?v=9.4" defer></script>
 </body>
 </html>

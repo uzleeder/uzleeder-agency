@@ -34,6 +34,8 @@ for (const lang of Object.keys(out)) Object.assign(out[lang], v3[lang] || {}, v4
 const academy = require(path.join(SP, "cases-academy.js"));
 for (const lang of Object.keys(out)) out[lang].cases = Object.assign({}, out[lang].cases, { academy: academy[lang] });
 
+for (const lang of Object.keys(out)) { const work = require("./i18n-work.js")[lang]; const cases = Object.assign({}, out[lang].cases, work.cases); Object.assign(out[lang], work, {cases}); }
+
 // structural checks for the nested parts (roles list, case studies)
 for (const lang of ["ru", "fa", "ar"]) {
   if (!Array.isArray(out[lang].roles) || out[lang].roles.length !== out.en.roles.length) console.log(lang, "ROLES mismatch");
