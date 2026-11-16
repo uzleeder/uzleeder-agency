@@ -1,7 +1,7 @@
 // Verified project descriptions; no client financial value supplied.
 module.exports = {
   "en": {
-    "w_space_lead": "The web platform of SpaceZero's internal ecosystem, commissioned by the travel agency: employee onboarding, training, call practice, skills tracking and office operations.",
+    "w_space_lead": "The web platform of the SpaceZero ecosystem: employee onboarding, training, call practice, skills tracking and office operations in one place.",
     "w_academy_lead": "A private learning OS for Python and English, with daily study plans, browser-based coding practice, quizzes, a mistake bank and spaced reviews.",
     "w_space_cat": "Internal workspace",
     "w_academy_cat": "Learning platform",
@@ -20,8 +20,8 @@ module.exports = {
     "cases": {
       "spacezero": {
         "cat": "Internal workspace",
-        "lead": "The web platform of SpaceZero's internal ecosystem, commissioned by the travel agency: employee onboarding, training, call practice, skills tracking and office operations.",
-        "overview": "SpaceZero, a global travel agency based in Tashkent, commissioned the web platform of its internal ecosystem: one workspace for employee onboarding, training assignments, call practice, skills tracking and office operations. Ordered on September 10, 2026; delivery on November 20, 2026.",
+        "lead": "The web platform of the SpaceZero ecosystem: employee onboarding, training, call practice, skills tracking and office operations in one place.",
+        "overview": "SpaceZero, a global travel agency based in Tashkent, commissioned SpaceZero Workspace — the web platform of the SpaceZero ecosystem: one place for employee onboarding, training assignments, call practice, skills tracking and office operations. Ordered on September 10, 2026; delivery on November 20, 2026.",
         "challenge": "Employees need a single place to prepare for work, practise and track progress.",
         "solution": "Role-based pages connect training, team management, skills and office operations.",
         "role": "Full-stack development",
@@ -46,7 +46,7 @@ module.exports = {
     "m_timeline": "Timeline"
   },
   "uz": {
-    "w_space_lead": "SpaceZero sayohat agentligi buyurtmasi bilan yaratilgan ichki ekotizim veb-platformasi: xodimlarni ishga tayyorlash, trening, qo‘ng‘iroq mashqlari, ko‘nikmalar va ofis jarayonlari.",
+    "w_space_lead": "SpaceZero ekotizimining veb-platformasi: xodimlarni ishga tayyorlash, trening, qo‘ng‘iroq mashqlari, ko‘nikmalar va ofis jarayonlari bir joyda.",
     "w_academy_lead": "Python va ingliz tili uchun kunlik reja, brauzerda kod mashqlari, testlar, xatolar banki va oraliqli takrorlashga ega shaxsiy ta’lim tizimi.",
     "w_space_cat": "Ichki ish maydoni",
     "w_academy_cat": "Ta’lim platformasi",
@@ -65,8 +65,8 @@ module.exports = {
     "cases": {
       "spacezero": {
         "cat": "Ichki ish maydoni",
-        "lead": "SpaceZero sayohat agentligi buyurtmasi bilan yaratilgan ichki ekotizim veb-platformasi: xodimlarni ishga tayyorlash, trening, qo‘ng‘iroq mashqlari, ko‘nikmalar va ofis jarayonlari.",
-        "overview": "Toshkentdagi global sayohat agentligi SpaceZero o‘zining ichki ekotizimi uchun veb-platforma buyurtma qildi: xodimlarni ishga tayyorlash, trening topshiriqlari, qo‘ng‘iroq mashqlari, ko‘nikmalarni kuzatish va ofis jarayonlari uchun yagona ish maydoni. Buyurtma sanasi — 2026-yil 10-sentabr; topshirish sanasi — 2026-yil 20-noyabr.",
+        "lead": "SpaceZero ekotizimining veb-platformasi: xodimlarni ishga tayyorlash, trening, qo‘ng‘iroq mashqlari, ko‘nikmalar va ofis jarayonlari bir joyda.",
+        "overview": "Toshkentdagi global sayohat agentligi SpaceZero SpaceZero Workspace’ni — SpaceZero ekotizimining veb-platformasini buyurtma qildi: xodimlarni ishga tayyorlash, trening topshiriqlari, qo‘ng‘iroq mashqlari, ko‘nikmalarni kuzatish va ofis jarayonlari uchun yagona joy. Buyurtma sanasi — 2026-yil 10-sentabr; topshirish sanasi — 2026-yil 20-noyabr.",
         "challenge": "Xodimlarga ishga tayyorlanish, mashq qilish va rivojlanishni kuzatish uchun yagona joy kerak.",
         "solution": "Rollarga mos sahifalar trening, jamoa, ko‘nikmalar va ofis ishlarini bog‘laydi.",
         "role": "Full-stack dasturlash",
@@ -91,7 +91,7 @@ module.exports = {
     "m_timeline": "Muddat"
   },
   "ru": {
-    "w_space_lead": "Веб-платформа внутренней экосистемы SpaceZero по заказу туристического агентства: адаптация сотрудников, обучение, практика звонков, навыки и офисные процессы.",
+    "w_space_lead": "Веб-платформа экосистемы SpaceZero: адаптация сотрудников, обучение, практика звонков, навыки и офисные процессы в одном месте.",
     "w_academy_lead": "Персональная система изучения Python и английского: план дня, программирование в браузере, тесты, банк ошибок и интервальное повторение.",
     "w_space_cat": "Внутреннее рабочее пространство",
     "w_academy_cat": "Учебная платформа",
@@ -110,8 +110,8 @@ module.exports = {
     "cases": {
       "spacezero": {
         "cat": "Внутреннее рабочее пространство",
-        "lead": "Веб-платформа внутренней экосистемы SpaceZero по заказу туристического агентства: адаптация сотрудников, обучение, практика звонков, навыки и офисные процессы.",
-        "overview": "SpaceZero — глобальное туристическое агентство из Ташкента — заказало веб-платформу своей внутренней экосистемы: единое пространство для адаптации сотрудников, учебных заданий, практики звонков, отслеживания навыков и офисных процессов. Заказ — 10 сентября 2026 г.; сдача — 20 ноября 2026 г.",
+        "lead": "Веб-платформа экосистемы SpaceZero: адаптация сотрудников, обучение, практика звонков, навыки и офисные процессы в одном месте.",
+        "overview": "SpaceZero — глобальное туристическое агентство из Ташкента — заказало SpaceZero Workspace, веб-платформу экосистемы SpaceZero: единое место для адаптации сотрудников, учебных заданий, практики звонков, отслеживания навыков и офисных процессов. Заказ — 10 сентября 2026 г.; сдача — 20 ноября 2026 г.",
         "challenge": "Сотрудникам нужно единое место для подготовки, практики и отслеживания прогресса.",
         "solution": "Страницы по ролям связывают обучение, команды, навыки и офисные операции.",
         "role": "Full-stack разработка",
@@ -136,7 +136,7 @@ module.exports = {
     "m_timeline": "Сроки"
   },
   "fa": {
-    "w_space_lead": "پلتفرم وب اکوسیستم داخلی SpaceZero به سفارش این آژانس مسافرتی: آماده‌سازی کارکنان، آموزش، تمرین تماس، پیگیری مهارت‌ها و امور دفتر.",
+    "w_space_lead": "پلتفرم وب اکوسیستم SpaceZero: آماده‌سازی کارکنان، آموزش، تمرین تماس، پیگیری مهارت‌ها و امور دفتر در یک جا.",
     "w_academy_lead": "سیستم یادگیری خصوصی پایتون و انگلیسی با برنامه روزانه، تمرین کدنویسی در مرورگر، آزمون، بانک اشتباهات و مرور فاصله‌دار.",
     "w_space_cat": "فضای کاری داخلی",
     "w_academy_cat": "پلتفرم یادگیری",
@@ -155,8 +155,8 @@ module.exports = {
     "cases": {
       "spacezero": {
         "cat": "فضای کاری داخلی",
-        "lead": "پلتفرم وب اکوسیستم داخلی SpaceZero به سفارش این آژانس مسافرتی: آماده‌سازی کارکنان، آموزش، تمرین تماس، پیگیری مهارت‌ها و امور دفتر.",
-        "overview": "SpaceZero، آژانس مسافرتی جهانی مستقر در تاشکند، پلتفرم وب اکوسیستم داخلی خود را سفارش داد: یک فضای کاری واحد برای آماده‌سازی کارکنان، تکالیف آموزشی، تمرین تماس، پیگیری مهارت‌ها و امور دفتر. تاریخ سفارش: ۱۰ سپتامبر ۲۰۲۶؛ تاریخ تحویل: ۲۰ نوامبر ۲۰۲۶.",
+        "lead": "پلتفرم وب اکوسیستم SpaceZero: آماده‌سازی کارکنان، آموزش، تمرین تماس، پیگیری مهارت‌ها و امور دفتر در یک جا.",
+        "overview": "SpaceZero، آژانس مسافرتی جهانی مستقر در تاشکند، SpaceZero Workspace را سفارش داد — پلتفرم وب اکوسیستم SpaceZero: یک جا برای آماده‌سازی کارکنان، تکالیف آموزشی، تمرین تماس، پیگیری مهارت‌ها و امور دفتر. تاریخ سفارش: ۱۰ سپتامبر ۲۰۲۶؛ تاریخ تحویل: ۲۰ نوامبر ۲۰۲۶.",
         "challenge": "کارکنان به محلی واحد برای آمادگی، تمرین و پیگیری پیشرفت نیاز دارند.",
         "solution": "صفحات مبتنی بر نقش، آموزش، تیم‌ها، مهارت‌ها و عملیات دفتر را به هم متصل می‌کنند.",
         "role": "توسعه فول‌استک",
@@ -181,7 +181,7 @@ module.exports = {
     "m_timeline": "زمان‌بندی"
   },
   "ar": {
-    "w_space_lead": "منصة الويب للمنظومة الداخلية لشركة SpaceZero بتكليف من وكالة السفر: تهيئة الموظفين والتدريب والتدرب على المكالمات وتتبع المهارات وعمليات المكتب.",
+    "w_space_lead": "منصة الويب لمنظومة SpaceZero: تهيئة الموظفين والتدريب والتدرب على المكالمات وتتبع المهارات وعمليات المكتب في مكان واحد.",
     "w_academy_lead": "نظام تعلم شخصي لبايثون والإنجليزية مع خطة يومية وتدريب برمجي في المتصفح واختبارات وسجل للأخطاء ومراجعة متباعدة.",
     "w_space_cat": "مساحة عمل داخلية",
     "w_academy_cat": "منصة تعليمية",
@@ -200,8 +200,8 @@ module.exports = {
     "cases": {
       "spacezero": {
         "cat": "مساحة عمل داخلية",
-        "lead": "منصة الويب للمنظومة الداخلية لشركة SpaceZero بتكليف من وكالة السفر: تهيئة الموظفين والتدريب والتدرب على المكالمات وتتبع المهارات وعمليات المكتب.",
-        "overview": "كلّفت SpaceZero، وكالة السفر العالمية ومقرها طشقند، بإنشاء منصة الويب لمنظومتها الداخلية: مساحة عمل واحدة لتهيئة الموظفين والمهام التدريبية والتدرب على المكالمات وتتبع المهارات وعمليات المكتب. تاريخ الطلب: 10 سبتمبر 2026؛ تاريخ التسليم: 20 نوفمبر 2026.",
+        "lead": "منصة الويب لمنظومة SpaceZero: تهيئة الموظفين والتدريب والتدرب على المكالمات وتتبع المهارات وعمليات المكتب في مكان واحد.",
+        "overview": "كلّفت SpaceZero، وكالة السفر العالمية ومقرها طشقند، بإنشاء SpaceZero Workspace — منصة الويب لمنظومة SpaceZero: مكان واحد لتهيئة الموظفين والمهام التدريبية والتدرب على المكالمات وتتبع المهارات وعمليات المكتب. تاريخ الطلب: 10 سبتمبر 2026؛ تاريخ التسليم: 20 نوفمبر 2026.",
         "challenge": "يحتاج الموظفون إلى مكان واحد للاستعداد للعمل والتدرب وتتبع التقدم.",
         "solution": "تربط الصفحات حسب الدور التدريب والفرق والمهارات وعمليات المكتب.",
         "role": "تطوير متكامل",
