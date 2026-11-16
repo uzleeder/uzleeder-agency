@@ -107,6 +107,30 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:var(--bg-2);border-inline-end:1px solid var(--line);z-index:60}
 .side-top{display:flex;align-items:center;gap:10px;padding:18px 18px 14px}
 .side-top .brand-word{font-size:1.05rem}
+/* sidebar tools: fold every section · collapse the sidebar to an icon rail */
+.side-tools{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+.side-top:has(.side-tools){padding-inline-end:10px}
+.side-top .brand-sub{white-space:nowrap;letter-spacing:.12em}
+.side-tool{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:var(--muted);transition:background-color .15s,color .15s}
+.side-tool:hover{background:var(--panel);color:var(--text)}
+.side-tool:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.side-tool.panel{color:var(--gold)}
+.side-tool .ico{width:19px;height:19px}
+@media (min-width:981px){
+  .app{transition:grid-template-columns .25s var(--ease)}
+  .app.rail{--side:76px}
+  .app.rail .side-top{flex-direction:column;padding:16px 0 10px;gap:12px}
+  .app.rail .side-top .brand-word,.app.rail #foldBtn,.app.rail .nav-gh,.app.rail .nav-item>span:not(.count),.app.rail .who{display:none}
+  .app.rail .side-tools{margin:0}
+  .app.rail .side-nav{padding:6px 12px 14px}
+  .app.rail .nav-group{margin-top:0;padding-top:6px;border-top:1px solid var(--line)}
+  .app.rail .nav-group:first-child,.app.rail .nav-group.solo{border-top:0}
+  .app.rail .nav-items[hidden]{display:flex}
+  .app.rail .nav-item{justify-content:center;padding:10px 0;position:relative}
+  .app.rail .nav-item .count{position:absolute;top:3px;inset-inline-end:3px;min-width:16px;height:16px;padding:0 4px;font-size:.6rem}
+  .app.rail .side-foot{flex-direction:column;padding:12px 0}
+  .app.rail .side-foot .btn{margin:0}
+}
 .side-nav{flex:1;overflow-y:auto;padding:6px 10px 14px}
 .nav-group{margin-top:14px}
 .nav-group>span{display:block;padding:0 10px 6px;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
@@ -503,6 +527,8 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-fold" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h7"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M9.5 4.5v15"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="i-logout" viewBox="0 0 24 24"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H15M10 16l-4-4 4-4M6 12h10"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -559,6 +585,10 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
     <div class="side-top">
       <svg class="mark" viewBox="0 0 48 44" aria-hidden="true"><use href="#m"/></svg>
       <span class="brand-word">Uz<b>Leeder</b><span class="brand-sub">Control Center</span></span>
+      <span class="side-tools">
+        <button class="side-tool" type="button" id="foldBtn" aria-label="Collapse all sections" title="Collapse all sections"><svg class="ico"><use href="#i-fold"/></svg></button>
+        <button class="side-tool panel" type="button" id="railBtn" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"><svg class="ico"><use href="#i-panel"/></svg></button>
+      </span>
     </div>
     <nav class="side-nav" id="sideNav"></nav>
     <div class="side-foot">
@@ -833,7 +863,7 @@ function renderNav() {
   const closed = navCollapsed();
   $("#sideNav").innerHTML = NAV.map(g => {
     const items = g.items.map(([k, t, i]) =>
-      '<button type="button" class="nav-item' + (S.view === k ? " active" : "") + '" data-go="' + k + '"' + (S.view === k ? ' aria-current="page"' : "") + ">" + ico(i) + "<span>" + esc(t) + "</span>" +
+      '<button type="button" class="nav-item' + (S.view === k ? " active" : "") + '" data-go="' + k + '" title="' + esc(t) + '"' + (S.view === k ? ' aria-current="page"' : "") + ">" + ico(i) + "<span>" + esc(t) + "</span>" +
       (badge(k) ? '<span class="count">' + badge(k) + "</span>" : "") + "</button>").join("");
     if (g.solo) return '<div class="nav-group solo">' + items + "</div>";
     const hasActive = g.items.some(([k]) => k === S.view);
@@ -844,7 +874,35 @@ function renderNav() {
       "<span>" + esc(g.g) + "</span>" + (!open && total ? '<span class="count">' + total + "</span>" : "") + ico("chev", "nav-chev") + "</button>" +
       '<div class="nav-items" id="' + id + '"' + (open ? "" : " hidden") + ">" + items + "</div></div>";
   }).join("");
+  syncFold();
 }
+/* ≡ : fold every section, or open them all again (the section with the open page stays open) */
+function syncFold() {
+  const c = navCollapsed(), anyOpen = NAV.some(g => !g.solo && !c[g.g] && !g.items.some(([k]) => k === S.view));
+  const label = anyOpen ? "Collapse all sections" : "Expand all sections";
+  $("#foldBtn").setAttribute("aria-label", label); $("#foldBtn").title = label;
+}
+$("#foldBtn").addEventListener("click", () => {
+  const c = navCollapsed(), groups = NAV.filter(g => !g.solo && !g.items.some(([k]) => k === S.view));
+  const anyOpen = groups.some(g => !c[g.g]);
+  groups.forEach(g => { if (anyOpen) c[g.g] = true; else delete c[g.g]; });
+  try { localStorage.setItem(NAV_KEY, JSON.stringify(c)); } catch (err) {}
+  renderNav();
+});
+/* ▭ : sidebar as a narrow icon rail on wide screens (remembered on this device); on phones it closes the drawer */
+const RAIL_KEY = "uz_admin_rail";
+function setRail(on) {
+  $("#app").classList.toggle("rail", on);
+  const label = on ? "Expand sidebar" : "Collapse sidebar";
+  $("#railBtn").setAttribute("aria-pressed", String(on)); $("#railBtn").setAttribute("aria-label", label); $("#railBtn").title = label;
+}
+try { setRail(localStorage.getItem(RAIL_KEY) === "1"); } catch (e) { setRail(false); }
+$("#railBtn").addEventListener("click", () => {
+  if (matchMedia("(max-width:980px)").matches) return setDrawer(false);
+  const on = !$("#app").classList.contains("rail");
+  setRail(on);
+  try { localStorage.setItem(RAIL_KEY, on ? "1" : "0"); } catch (e) {}
+});
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-navg]"); if (!b) return;
   const g = b.dataset.navg, c = navCollapsed();
