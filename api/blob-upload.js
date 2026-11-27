@@ -26,6 +26,22 @@ module.exports = async (req, res) => {
   if (!store.configured()) return json(res, 503, { error: "Storage is not connected", code: "storage-missing" });
   let data;
   try { data = await body(req); } catch (e) { return json(res, 400, { error: "Bad JSON" }); }
+  // Supabase: the browser asks for a one-time signed upload URL and PUTs the file straight to the private bucket.
+  // On Vercel Blob this request just answers {driver:"vercel"} and the browser uses the Vercel client below.
+  if (data && data.type === "supabase.sign") {
+    if (store.driver() !== "supabase") return json(res, 200, { driver: store.driver() });
+    const ok = await auth.requireAuth({ headers: { authorization: "Bearer " + String(data.token || "") } });
+    if (!ok) return json(res, 401, { driver: "supabase", error: "Unauthorized" });
+    const pathname = String(data.pathname || ""), type = String(data.contentType || "application/octet-stream");
+    const isWs = /^wsf\/wsf_[a-z0-9]{8,40}\.[a-z0-9]{1,6}$/.test(pathname);
+    if (!isWs && !/^media\/med_[a-z0-9]{8,40}\.[a-z0-9]{2,5}$/.test(pathname)) return json(res, 400, { driver: "supabase", error: "Bad file name" });
+    const typeOk = isWs ? WS_TYPES.some(t => t === type || (t.endsWith("/*") && type.startsWith(t.slice(0, -1)))) : TYPES.includes(type);
+    if (!typeOk) return json(res, 400, { driver: "supabase", error: "File type not allowed" });
+    if (!(+data.size > 0) || +data.size > MAX) return json(res, 400, { driver: "supabase", error: "File too large" });
+    try { return json(res, 200, { driver: "supabase", url: await store._raw.blob().createUploadUrl(pathname) }); }
+    catch (e) { console.error("supabase upload link failed:", e.message); return json(res, 502, { driver: "supabase", error: "Could not start the upload" }); }
+  }
+  if (store.driver() === "supabase") return json(res, 501, { error: "Use the Supabase upload flow" });
   try {
     const result = await handleUpload({
       body: data,

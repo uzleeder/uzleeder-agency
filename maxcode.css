@@ -216,6 +216,18 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 /* the header logo now sits on a glass card, so the sticky section bar starts just below the (slightly taller) header */
 .mc-sub{top:66px;margin-top:88px}
 @media (max-width:640px){.mc-sub{top:64px;margin-top:84px}}
+/* 2.1: the hero fills the first screen below the site header + Max's Code bar (88px + 53px); Login button in the Max's Code bar */
+.mc-hero{display:flex;align-items:center;box-sizing:border-box;padding:clamp(20px,4vh,48px) 0;min-height:calc(100vh - 142px);min-height:calc(100svh - 142px)}
+.mc-loading>.mc-hero:first-child{margin-top:-60px}            /* flush under the Max's Code bar (the view wrapper pads 60px) */
+/* edge to edge: the hero breaks out of the page container; its inner .container keeps the text aligned */
+.mc-hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+.mc-page,html:has(body.mc-page){overflow-x:clip}               /* 100vw includes the scrollbar: no sideways scroll */
+.mc-hero>.mc-hero-in{width:100%}
+.mc-login{flex:none;display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:.85rem;white-space:nowrap;text-decoration:none;transition:filter .15s,transform .05s}
+.mc-login:hover{filter:brightness(1.08);color:var(--on-accent);text-decoration:none}
+.mc-login:active{transform:translateY(1px)}
+.mc-login svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){.mc-login{padding:6px 9px}.mc-login span{display:none}.mc-sub-in{gap:10px}}
 /* code blocks are glass cards too; the code colours follow the theme (light code on dark glass, dark code on light glass) */
 .mc-code{background:var(--glass-sheen) color-mix(in srgb,var(--mc-code-bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
   border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}

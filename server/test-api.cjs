@@ -340,6 +340,43 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   check("startups: delete works and unlinks tasks", (await W("startups.delete", { id: sid, confirm: "secret-lab" })).status === 200 && (await W("tasks.list")).json.tasks.find(t => t.id === TK.id).startupId === "");
   check("startups: workspace actions need a session", (await call(wsApi, { body: { action: "startups.list" } })).status === 401);
 
+  const inviteBody = { action: "review.invite", project: "Test project" };
+  const invitesQuery = { action: "review.invites" };
+  const createInvite = () => call(admin, { headers: H2, body: inviteBody });
+  const review = (token, action, fields) => call(content, { query: { review: "1" }, body: { token, action, ...fields } });
+  check("testimonials: invite creation and inbox require admin auth",
+    (await call(admin, { body: inviteBody })).status === 401 &&
+    (await call(admin, { method: "GET", query: invitesQuery })).status === 401);
+  const invite = await createInvite();
+  const token = invite.json.path.split("#")[1];
+  const reply = { name: "Test reviewer", text: "Feedback for the team only.", lang: "uz", rating: 4, consent: false };
+  check("testimonials: invitation discloses only the project",
+    invite.status === 201 && JSON.stringify((await review(token, "check")).json) === JSON.stringify({ project: "Test project" }));
+  check("testimonials: invalid links and input are rejected",
+    (await review("x".repeat(43), "check")).status === 404 &&
+    (await review(token, "submit", { ...reply, rating: 6 })).status === 400);
+  const submits = await Promise.all([review(token, "submit", reply), review(token, "submit", { ...reply, text: "Duplicate." })]);
+  check("testimonials: concurrent submissions accept one response", submits.map(r => r.status).sort().join(",") === "201,409", submits);
+  const inbox = await call(admin, { method: "GET", query: invitesQuery, headers: H2 });
+  check("testimonials: private reply reaches admin and consumes the link",
+    inbox.json.invites.length === 1 && inbox.json.invites[0].response.consent === false &&
+    inbox.json.invites[0].state === "submitted" && !inbox.json.invites[0].path &&
+    (await review(token, "check")).json.code === "submitted");
+  const expired = (await createInvite()).json.path.split("#")[1];
+  const inviteKey = "reviews/invites/" + expired + ".json";
+  const oldInvite = await storeMod._raw.getJSON(inviteKey);
+  await storeMod._raw.putJSON(inviteKey, { ...oldInvite, expiresAt: "2000-01-01T00:00:00.000Z" });
+  check("testimonials: expired links cannot submit", (await review(expired, "submit", reply)).status === 410);
+
+  const publicReview = { name: "Public reviewer", text: { en: "Approved for the site." }, consent: true, archived: false, sourceReview: invite.json.id };
+  const testimonials = [publicReview, { ...publicReview, archived: true }, { ...publicReview, consent: false }];
+  await call(save, { headers: H2, body: { mode: "publish", content: { testimonials } } });
+  const site = await call(content, { method: "GET" });
+  const editing = await call(admin, { method: "GET", query: { action: "published-content" }, headers: H2 });
+  check("testimonials: public JSON excludes hidden, unconsented and private records",
+    site.json.testimonials.length === 1 && !site.json.testimonials[0].sourceReview && !site.body.includes(reply.text) &&
+    editing.json.testimonials.length === 3);
+
   // contact with neither channel → 502
   delete process.env.BLOB_READ_WRITE_TOKEN;
   check("contact with no inbox and no Telegram → 502", (await call(load("contact.js"), { body: { name: "Aziz", email: "a@b.co", message: "Hello there" } })).status === 502);

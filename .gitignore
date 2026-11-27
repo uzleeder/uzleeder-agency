@@ -9,3 +9,6 @@ server/.env
 .vercel
 server/.localdata/
 .env*
+
+# a separate copy of the academy site (its own git repo) — kept locally, never pushed here
+server/academy-deploy/

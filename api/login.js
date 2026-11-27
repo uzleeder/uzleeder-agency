@@ -2,6 +2,7 @@
 const { json, body, onlyPost, client } = require("./_lib/http");
 const auth = require("./_lib/auth");
 const store = require("./_lib/store");
+const students = require("./_lib/students");
 
 const SESSION_MS = 12 * 60 * 60 * 1000;
 
@@ -11,6 +12,14 @@ module.exports = async (req, res) => {
   let data;
   try { data = await body(req); } catch (e) { return json(res, 400, { error: "Bad JSON" }); }
   const ctx = client(req);
+  // MAX'S CODE students: "Log in with Telegram" → a 30-day student session (their own learning space only)
+  if (data && data.provider === "telegram") {
+    if (!students.tgConfigured()) return json(res, 503, { ok: false, error: "Telegram login is not set up yet." });
+    const who = students.telegramCheck(data.auth);
+    if (!who) { await new Promise(r => setTimeout(r, 400)); return json(res, 401, { ok: false, error: "Telegram login could not be verified. Please try again." }); }
+    const s = students.issue(who);
+    return json(res, 200, { ok: true, token: s.token, exp: s.exp, me: { role: "student", name: who.name, email: who.email, avatar: who.avatar, provider: "telegram" } });
+  }
   if (!(await auth.checkPassword(data.password))) {
     await store.log({ actor: "Unknown", action: "security.login_failed", object: "Admin sign-in", detail: [ctx.country, ctx.ip].filter(Boolean).join(" · "), level: "warning" });
     await new Promise(r => setTimeout(r, 600));                     // slows down password guessing

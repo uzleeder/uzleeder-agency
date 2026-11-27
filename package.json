@@ -2,12 +2,13 @@
   "name": "uzleeder-site",
   "version": "2.0.0",
   "private": true,
-  "description": "UzLeeder portfolio + admin CMS. Static site with serverless API: Vercel (api/, Vercel Blob) or Netlify (netlify/functions, Netlify Blobs).",
+  "description": "UzLeeder portfolio + admin CMS. Static site with serverless API: Vercel (api/) or Netlify (netlify/functions); storage in Supabase, or Vercel Blob / Netlify Blobs.",
   "scripts": {
     "setup": "node setup-vercel.cjs",
     "build:site": "node build/build-startups.js && node build/build-locales.js && node build/build-i18n.js",
     "dev": "node server/local-dev.cjs",
-    "test": "node server/test-syntax.cjs && node server/test-api.cjs && node server/test-startups.cjs && node server/test-certs.cjs && node server/test-og.cjs && node server/test-partners.cjs && node server/test-maxcode.cjs && node server/test-netlify.cjs && node server/test-netlify-web.mjs"
+    "supabase:check": "node server/supabase-check.cjs",
+    "test": "node server/test-syntax.cjs && node server/test-api.cjs && node server/test-startups.cjs && node server/test-certs.cjs && node server/test-og.cjs && node server/test-partners.cjs && node server/test-maxcode.cjs && node server/test-learn.cjs && node server/test-netlify.cjs && node server/test-netlify-web.mjs"
   },
   "engines": {
     "node": ">=18"

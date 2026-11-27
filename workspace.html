@@ -711,11 +711,31 @@ VIEWS.tasks = async v => {
 const FOLDERS = [["projects", "Projects"], ["brand", "Brand"], ["media", "Media"], ["documents", "Documents"], ["development", "Development"], ["deliverables", "Deliverables"]];
 const FSTATUS = [["draft", "Draft"], ["in_review", "In review"], ["approved", "Approved"], ["final", "Final"]];
 const fstatusPill = s => '<span class="pill ' + ({ in_review: "warn", approved: "info", final: "ok" })[s || "draft"] + '">' + esc((FSTATUS.find(x => x[0] === (s || "draft")) || ["", s])[1]) + '</span>';
+// Supabase storage: ask /api/blob-upload for a one-time signed URL and PUT the file straight to the private bucket.
+// Returns false when the site runs on Vercel Blob (then the Vercel client below is used).
+async function supaUpload(pathname, file, token, onProgress) {
+  const r = await fetch("/api/blob-upload", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "supabase.sign", pathname, contentType: file.type || "application/octet-stream", size: file.size, token }) });
+  const j = await r.json().catch(() => ({}));
+  if (!j || j.driver !== "supabase") return false;
+  if (!r.ok || !j.url) throw new Error(r.status === 401 ? "Unauthorized" : j.error || "upload refused");
+  await new Promise((ok, no) => {
+    const x = new XMLHttpRequest();
+    x.open("PUT", j.url);
+    x.setRequestHeader("content-type", file.type || "application/octet-stream");
+    x.setRequestHeader("x-upsert", "false");
+    x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total * 100);
+    x.onload = () => x.status < 300 ? ok() : no(new Error(x.status === 413 ? "File is larger than the storage allows" : "storage answered " + x.status));
+    x.onerror = () => no(new Error("network error"));
+    x.send(file);
+  });
+  return true;
+}
 let blobClient = null;
 async function uploadToStorage(file, onProgress) {
   const ext = ((/\.([a-z0-9]{1,6})$/i.exec(file.name) || [, "bin"])[1]).toLowerCase();
   const key = "wsf/wsf_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + "." + ext;
   try {
+    if (await supaUpload(key, file, S.token, onProgress)) return { key, size: file.size, type: file.type || "application/octet-stream" };
     if (!blobClient) blobClient = await import("https://cdn.jsdelivr.net/npm/@vercel/blob@2.8.0/client/+esm");
     await blobClient.upload(key, file, { access: "private", handleUploadUrl: "/api/blob-upload", contentType: file.type || "application/octet-stream", clientPayload: JSON.stringify({ token: S.token }), multipart: file.size > 8 * 1024 * 1024, onUploadProgress: p => onProgress && onProgress(p.percentage) });
     return { key, size: file.size, type: file.type || "application/octet-stream" };

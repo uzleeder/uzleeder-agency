@@ -442,6 +442,7 @@
   var KIND = { journal: "journal", projects: "project", snippets: "snippet", videos: "video" };
   function draw() {
     var sub = $$("#mcSub a"); sub.forEach(function (a) { a.textContent = t(a.dataset.sec); });
+    var lg = $("#mcLogin span"); if (lg) lg.textContent = lang === "uz" ? "Kirish" : "Login";
     if ((slug && sec !== "topics") || pv) {
       var kind = pv ? pv[1].toLowerCase() : KIND[sec];
       if (!kind) return notFound();

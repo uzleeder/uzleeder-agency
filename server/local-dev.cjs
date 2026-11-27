@@ -33,8 +33,15 @@ try {
     const m = /^\s*([A-Z_]+)=(.*)$/.exec(l); if (m && m[2].trim()) dotenv[m[1]] = m[2].trim().replace(/^"|"$/g, "");
   });
 } catch (e) {}
-["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_PUBLISH_BOT_TOKEN", "TELEGRAM_SERVICES_BOT_TOKEN", "GITHUB_TOKEN", "GITHUB_OWNER",
+["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TELEGRAM_LOGIN_BOT", "TELEGRAM_LOGIN_BOT_TOKEN", "TELEGRAM_PUBLISH_BOT_TOKEN", "TELEGRAM_SERVICES_BOT_TOKEN", "GITHUB_TOKEN", "GITHUB_OWNER",
   "VERCEL_TOKEN", "VERCEL_PROJECT", "VERCEL_TEAM_ID", "YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"].forEach(k => { if (dotenv[k]) process.env[k] = dotenv[k]; });
+// The local preview keeps its own data on disk. UZL_LOCAL_SUPABASE=1 (shell or .env) runs it on the LIVE Supabase data instead.
+if ((process.env.UZL_LOCAL_SUPABASE || dotenv.UZL_LOCAL_SUPABASE) === "1") {
+  ["SUPABASE_URL", "SUPABASE_SECRET_KEY", "SUPABASE_BUCKET"].forEach(k => { if (dotenv[k]) process.env[k] = dotenv[k]; });
+  console.log("Local preview is using the LIVE Supabase storage.");
+} else { delete process.env.SUPABASE_URL; delete process.env.SUPABASE_SECRET_KEY; }
+// Google / Apple sign-in (MAX'S CODE students) only needs the URL + browser-safe key; storage stays on disk without the secret key
+if (dotenv.SUPABASE_URL && dotenv.SUPABASE_PUBLISHABLE_KEY) { process.env.SUPABASE_URL = dotenv.SUPABASE_URL; process.env.SUPABASE_PUBLISHABLE_KEY = dotenv.SUPABASE_PUBLISHABLE_KEY; }
 // UZL_LOCAL_PASSWORD: throwaway password for automated local tests (never your real one)
 const PASSWORD = process.env.UZL_LOCAL_PASSWORD || dotenv.ADMIN_PASSWORD || persisted("admin-password.txt", () => "uzl-local-" + crypto.randomBytes(4).toString("hex"));
 process.env.ADMIN_PASSWORD = PASSWORD;
@@ -79,6 +86,7 @@ function serveStatic(req, res, url) {
   if (p === "/admin" || p === "/admin/") p = "/admin.html";
   if (p === "/certified") p = "/certified.html";
   if (p === "/workspace" || p === "/workspace/") p = "/workspace.html";
+  if (p === "/maxcode/app" || p === "/maxcode/app/") p = "/maxcode-app.html";   // MAX'S CODE learning app (as in vercel.json)
   if (p === "/agi" || p === "/agi/" || p === "/agi.html") { res.writeHead(301, { Location: "/vision" }); return res.end(); }   // as on Vercel/Netlify
   if (p === "/vision" || p === "/vision/") p = "/vision.html";
   if (p === "/card" || p === "/card/") p = "/card/index.html";
@@ -117,7 +125,7 @@ function handlerFor(p) {
   const su = /^\/startups\/([a-z0-9-]+)\/?$/.exec(p);
   if (su) return { file: path.join(ROOT, "api/startups.js"), query: { page: su[1] } };
   if (p === "/sitemap-maxcode.xml") return { file: path.join(ROOT, "api/content.js"), query: { mcsitemap: "1" } };
-  const mcp = /^\/maxcode(\/[a-z0-9/-]*)?$/.exec(p);
+  const mcp = !/^\/maxcode\/app\/?$/.test(p) && /^\/maxcode(\/[a-z0-9/-]*)?$/.exec(p);   // /maxcode/app is the static learning app
   if (mcp) return { file: path.join(ROOT, "api/content.js"), query: { mcpage: (mcp[1] || "").replace(/^\/+|\/+$/g, "") } };
   const m = /^\/api\/media\/([^/]+)$/.exec(p);
   if (m) return { file: path.join(ROOT, "api/media/[key].js"), query: { key: decodeURIComponent(m[1]) } };

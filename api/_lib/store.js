@@ -12,15 +12,20 @@
 //   auth/credential.json     the admin password hash after Max changes it (scrypt + salt + version)
 //
 // Blobs are written as PRIVATE by default. Set BLOB_ACCESS=public only for a store created as public.
-// Vercel Blob by default; Netlify Blobs when running on Netlify (netlify/shared/vercel-adapter.js sets UZL_BLOB_DRIVER)
-const ON_NETLIFY = process.env.UZL_BLOB_DRIVER === "netlify";
-const blob = ON_NETLIFY ? require("./blob-netlify") : require("@vercel/blob");
+// Supabase Storage when SUPABASE_URL + SUPABASE_SECRET_KEY are set (any host); otherwise
+// Vercel Blob by default, Netlify Blobs when running on Netlify (netlify/shared/vercel-adapter.js sets UZL_BLOB_DRIVER)
+const ON_SUPABASE = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY);
+const ON_NETLIFY = !ON_SUPABASE && process.env.UZL_BLOB_DRIVER === "netlify";
+const DRIVER = ON_SUPABASE ? "supabase" : ON_NETLIFY ? "netlify" : "vercel";
+const blob = ON_SUPABASE ? require("./blob-supabase") : ON_NETLIFY ? require("./blob-netlify") : require("@vercel/blob");
 
-const ACCESS = process.env.BLOB_ACCESS === "public" ? "public" : "private";
+// the Supabase bucket is always private (files reach visitors through /api/media and short-lived signed links)
+const ACCESS = !ON_SUPABASE && process.env.BLOB_ACCESS === "public" ? "public" : "private";
 const KEEP = 5;
 const LOG_KEEP = 500;
 
-const configured = () => ON_NETLIFY || !!process.env.BLOB_READ_WRITE_TOKEN;
+const configured = () => ON_SUPABASE || ON_NETLIFY || !!process.env.BLOB_READ_WRITE_TOKEN;
+const driver = () => DRIVER;
 const accessMode = () => ACCESS;
 
 async function listAll(prefix, max = 2000) {
@@ -265,7 +270,7 @@ async function ping() {
 }
 
 module.exports = {
-  configured, accessMode, ping,
+  configured, accessMode, driver, ping,
   readPublished, readDraft, saveDraft, discardDraft, publish, publishedVersions,
   addMessage, listMessages, updateMessage, deleteMessage,
   log, readLog,

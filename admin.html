@@ -186,6 +186,7 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 .doc-lang span{font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .doc-lang:hover,.doc-lang:focus-visible{border-color:var(--gold);background:rgba(var(--gold-rgb),.08)}
 .doc-lang:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.doc-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
 .doc-path{font-size:.68rem;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .doc-open{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
 .doc-open .btn-sm{padding:0 8px}
@@ -242,6 +243,13 @@ textarea.inp{min-height:76px;resize:vertical;line-height:1.5}
 
 /* ---------- editors ---------- */
 .ed-list{display:flex;flex-direction:column;gap:14px}
+.review-invites{margin-bottom:18px}
+.review-invites form,.review-link{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}
+.review-invites form label,.review-link label{flex:1 1 220px}
+.review-invites article{border-top:1px solid var(--line-2);padding:12px 0}
+.review-invites article:last-child{padding-bottom:0}
+.review-invites article blockquote{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.review-invites article header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ed{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
 .ed.archived{opacity:.62}
 .ed-h{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel-2)}
@@ -785,6 +793,7 @@ async function demoApi(path, opts) {
     if (a === "overview") return ok({ status, storageHealth: { ok: true, ms: 12 }, counts: { messages: DEMO.messages.length, unread: DEMO.messages.filter(m => m.status === "new").length, media: DEMO.media.length }, recentMessages: DEMO.messages.slice(0, 5), activity: DEMO.log.slice(0, 12), draft: DEMO.draft ? { updatedAt: DEMO.draftAt } : null, published: DEMO.pubAt ? { updatedAt: DEMO.pubAt } : null });
     if (a === "status") return ok({ status, storageHealth: { ok: true, ms: 12 } });
     if (a === "messages") return ok({ messages: clone(DEMO.messages) });
+    if (a === "published-content") return ok(clone(DEMO.content));
     if (a === "log") return ok({ log: clone(DEMO.log) });
     if (a === "media") return ok({ media: clone(DEMO.media) });
     if (a === "versions") return ok({ versions: DEMO.pubAt ? [{ pathname: "cms/published/demo.json", at: DEMO.pubAt, size: JSON.stringify(DEMO.content).length }] : [] });
@@ -962,8 +971,8 @@ async function loadMedia() { const r = await get("media"); S.media = r.ok ? r.da
 async function loadLog() { const r = await get("log", "&limit=300"); S.log = r.ok ? r.data.log : { error: r.data.error || "Could not load the activity log", code: r.data.code }; }
 async function loadLeads() { const r = await get("leads"); S.leads = r.ok ? r.data.leads : { error: r.data.error || "Could not load leads", code: r.data.code }; renderNav(); updateBell(); }
 async function loadPublished() {
-  // the public version, to count what "Publish" would change
-  try { const r = await fetch("/api/content", { cache: "no-store" }); S.published = normalize(r.ok ? await r.json() : {}); } catch (e) { S.published = normalize({}); }
+  const r = await get("published-content");
+  S.published = normalize(r.ok ? r.data : {});
 }
 async function loadVersions() { const r = await get("versions"); S.versions = r.ok ? r.data.versions : []; }
 
@@ -1144,6 +1153,25 @@ function pickFile(accept) {
 const UPLOAD_TYPES = /^(image\/(png|jpe?g|webp|gif|avif|svg\+xml)|video\/(mp4|webm|quicktime|x-m4v|ogg)|application\/pdf)$/;
 const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "image/avif": "avif", "image/svg+xml": "svg", "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "video/x-m4v": "m4v", "video/ogg": "ogv", "application/pdf": "pdf" };
 const isVideo = u => /\.(mp4|webm|mov|m4v|ogv)(\?|$)/i.test(String(u || ""));
+// Supabase storage: ask /api/blob-upload for a one-time signed URL and PUT the file straight to the private bucket.
+// Returns false when the site runs on Vercel Blob (then the Vercel client below is used).
+async function supaUpload(pathname, file, token, onProgress) {
+  const r = await fetch("/api/blob-upload", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ type: "supabase.sign", pathname, contentType: file.type || "application/octet-stream", size: file.size, token }) });
+  const j = await r.json().catch(() => ({}));
+  if (!j || j.driver !== "supabase") return false;
+  if (!r.ok || !j.url) throw new Error(r.status === 401 ? "Unauthorized" : j.error || "upload refused");
+  await new Promise((ok, no) => {
+    const x = new XMLHttpRequest();
+    x.open("PUT", j.url);
+    x.setRequestHeader("content-type", file.type || "application/octet-stream");
+    x.setRequestHeader("x-upsert", "false");
+    x.upload.onprogress = e => e.lengthComputable && onProgress && onProgress(e.loaded / e.total * 100);
+    x.onload = () => x.status < 300 ? ok() : no(new Error(x.status === 413 ? "File is larger than the storage allows" : "storage answered " + x.status));
+    x.onerror = () => no(new Error("network error"));
+    x.send(file);
+  });
+  return true;
+}
 let blobClient = null;
 function upPanel(name) {
   let el = $("#upPanel");
@@ -1159,12 +1187,14 @@ async function uploadFile(file) {
   const ui = upPanel(file.name + " · " + kb(file.size));
   try {
     if (S.demo) throw new Error("demo");
-    if (!blobClient) blobClient = await import("https://cdn.jsdelivr.net/npm/@vercel/blob@2.8.0/client/+esm");
-    await blobClient.upload("media/" + key, file, {
-      access: "private", handleUploadUrl: "/api/blob-upload", contentType: file.type,
-      clientPayload: JSON.stringify({ token: S.token }), multipart: file.size > 8 * 1024 * 1024,
-      onUploadProgress: p => ui.set(p.percentage)
-    });
+    if (!(await supaUpload("media/" + key, file, S.token, ui.set))) {
+      if (!blobClient) blobClient = await import("https://cdn.jsdelivr.net/npm/@vercel/blob@2.8.0/client/+esm");
+      await blobClient.upload("media/" + key, file, {
+        access: "private", handleUploadUrl: "/api/blob-upload", contentType: file.type,
+        clientPayload: JSON.stringify({ token: S.token }), multipart: file.size > 8 * 1024 * 1024,
+        onUploadProgress: p => ui.set(p.percentage)
+      });
+    }
     ui.set(100); ui.done();
     await post({ action: "media.log", key, name: file.name, size: file.size, type: file.type });
     toast("Uploaded " + file.name + ".");
@@ -1272,7 +1302,7 @@ function healthRows(st, sh) {
   if (!st || st.admin == null) return '<span class="muted">Status unavailable.</span>';
   const p = (on, a, b) => on ? '<span class="pill ok"><i></i>' + a + "</span>" : '<span class="pill ' + (b ? "warn" : "bad") + '"><i></i>' + (b || "Missing") + "</span>";
   return "<div><span>Admin authentication</span>" + p(st.admin, "Configured") + "</div>" +
-    "<div><span>Content storage (Vercel Blob)</span>" + p(st.storage && (!sh || sh.ok), "Connected" + (sh && sh.ms != null ? " · " + sh.ms + " ms" : ""), st.storage ? "Error" : "Not connected") + "</div>" +
+    "<div><span>Content storage (" + ({ supabase: "Supabase", netlify: "Netlify Blobs" }[st.storageDriver] || "Vercel Blob") + ")</span>" + p(st.storage && (!sh || sh.ok), "Connected" + (sh && sh.ms != null ? " · " + sh.ms + " ms" : ""), st.storage ? "Error" : "Not connected") + "</div>" +
     "<div><span>Telegram notifications</span>" + p(st.telegram, "Configured", "Not configured") + "</div>" +
     "<div><span>Blob access mode</span><span class=\"pill\">" + esc(st.storageAccess || "—") + "</span></div>";
 }
@@ -2172,11 +2202,11 @@ VIEWS.documents = function (opts) {
       "</div></article>";
   }).join("") + "</div>";
   html += '<div class="card" style="margin-top:16px"><div class="card-h"><h3>Built-in documents</h3><span class="k">English · O\'zbekcha · EN + UZ</span></div>' +
-    '<p class="hint" style="margin:-6px 0 14px">Every contract and certificate opens in English, in Uzbek or in both languages. Pick a version, then print or save it as PDF.</p>' +
+    '<p class="hint" style="margin:-6px 0 14px">Choose a language to open a document, or use Edit to fill its fields before saving it as a PDF.</p>' +
     '<div class="doc-cards">' + BUILTIN_DOCS.map(([f, kind, t, note]) =>
       '<article class="doc-card"><div class="doc-card-h"><span class="act-ico gold">' + ico(kind === "Certificate" ? "award" : "file") + '</span><div class="grow"><div class="t">' + esc(t) + '</div><div class="d"><span class="pill">' + esc(kind) + "</span> " + esc(note) + '</div></div></div>' +
       '<div class="doc-langs">' + DOC_LANGS.map(([l, label, sub]) => '<a class="doc-lang" href="/' + f + (l === "en" ? "" : "?lang=" + l) + '" target="_blank" rel="noopener"><b>' + label + "</b><span>" + sub + "</span></a>").join("") + "</div>" +
-      '<div class="d mono doc-path">/' + f + "</div></article>").join("") + "</div></div>";
+      '<div class="doc-card-footer"><a class="btn btn-ghost btn-sm" href="/' + f + '?edit=1" target="_blank" rel="noopener" aria-label="Edit ' + esc(t) + '">Edit</a><span class="mono doc-path" title="/' + f + '">/' + f + '</span></div></article>').join("") + "</div></div>";
   $("#view").innerHTML = html;
   list.forEach((d, i) => {
     const ed = $('[data-ed="' + i + '"]');
@@ -2203,13 +2233,87 @@ async function openDocument(i, lang) {
 }
 
 /* ---- Testimonials ---- */
+function mountReviewInvites() {
+  const panel = $("#reviewInvites");
+  if (S.demo) {
+    panel.innerHTML = '<h3 id="reviewInvitesTitle">Client invitations</h3><p class="hint">Sending testimonial links requires a connection to the site.</p>';
+    return;
+  }
+  const form = $("form", panel), list = $("[data-invite-list]", panel);
+  const refresh = $("[data-refresh-invites]", panel), notice = $("[data-invite-status]", panel);
+  const freshLink = $("[data-new-invite]", panel);
+  let requests = 0;
+  async function load() {
+    const request = ++requests;
+    refresh.disabled = true;
+    const result = await get("review.invites");
+    if (request !== requests) return;
+    refresh.disabled = false;
+    if (!result.ok) {
+      list.textContent = result.data.error || "Could not load client invitations.";
+      return;
+    }
+    const invites = result.data.invites;
+    const labels = { open: "Awaiting reply", submitted: "Received", expired: "Expired" };
+    list.innerHTML = invites.length ? invites.map((invite, index) => {
+      const reply = invite.response;
+      const added = S.content.testimonials.some(r => r.sourceReview === invite.id);
+      return '<article><header><b>' + esc(invite.project || "Client invitation") + '</b><span class="pill">' + labels[invite.state] + '</span></header>' +
+        (reply ? '<p class="hint">' + esc([reply.name, reply.role, fmtDate(reply.submittedAt)].filter(Boolean).join(" · ")) + '</p>' +
+          '<blockquote dir="auto">' + esc(reply.text) + '</blockquote>' +
+          '<p class="hint">' + (reply.rating ? reply.rating + ' / 5 · ' : '') + (reply.consent ? 'Client agreed to publication.' : 'Private feedback. The client did not agree to publication.') + '</p>' +
+          (reply.consent && !added ? '<button class="btn btn-ghost btn-sm" type="button" data-import-reply="' + index + '">Add to testimonial draft</button>' : '') +
+          (added ? '<p class="hint">Added to testimonials.</p>' : '') :
+          invite.path ? '<p class="hint">Expires ' + esc(fmtDate(invite.expiresAt)) + '</p><button class="btn btn-ghost btn-sm" type="button" data-copy="' + esc(invite.path) + '">Copy link</button>' : '') +
+        '</article>';
+    }).join("") : '<p class="hint">No invitations yet.</p>';
+
+    $$("[data-import-reply]", list).forEach(button => button.addEventListener("click", () => {
+      const invite = invites[+button.dataset.importReply], reply = invite.response;
+      if (!reply?.consent || S.content.testimonials.some(r => r.sourceReview === invite.id)) return;
+      actions.newReview({
+        name: reply.name, project: invite.project, rating: reply.rating, consent: true, sourceReview: invite.id,
+        role: reply.role ? { [reply.lang]: reply.role } : {}, text: { [reply.lang]: reply.text }
+      });
+      toast("Added as a hidden testimonial draft.");
+    }));
+  }
+  refresh.addEventListener("click", load);
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = $('button[type="submit"]', form);
+    button.disabled = true;
+    notice.textContent = "Creating link…";
+    const result = await post({ action: "review.invite", project: form.elements.project.value });
+    button.disabled = false;
+    if (!result.ok) {
+      notice.textContent = result.data.error || "Could not create a link.";
+      return;
+    }
+    freshLink.hidden = false;
+    freshLink.classList.add("review-link");
+    $("input", freshLink).value = location.origin + result.data.path;
+    $("button", freshLink).dataset.copy = result.data.path;
+    notice.textContent = "Link ready. Send it to your client.";
+    form.reset();
+    await load();
+  });
+  load();
+}
+
 VIEWS.reviews = function (opts) {
   const list = S.content.testimonials;
-  let html = head("Testimonials", "Client reviews shown in the Proof section. A review appears only when it is not archived <b>and</b> the client agreed to publish it. With no visible reviews the block stays hidden.",
+  let html = head("Testimonials", "Collect client feedback and choose which testimonials appear on the site.",
     '<button class="btn btn-gold" type="button" data-act="newReview">' + ico("plus") + "New testimonial</button>");
   html += draftNote();
-  html += '<div class="alert info">' + ico("info") + "<div><b>Real reviews only</b>Publish exact words from real clients, with their permission. Tip: in Messages, “Use as testimonial” turns a client message into a hidden draft here.</div></div>";
-  if (!list.length) html += '<div class="card">' + emptyBox("quote", "No testimonials yet", "Add what a real client said about the work. It stays hidden until you tick the client's permission and show it.", '<button class="btn btn-gold" type="button" data-act="newReview">' + ico("plus") + "Add a testimonial</button>") + "</div>";
+  html += '<section id="reviewInvites" class="card review-invites" aria-labelledby="reviewInvitesTitle">' +
+    '<div class="card-h"><h3 id="reviewInvitesTitle">Client invitations</h3><button class="btn btn-ghost btn-sm" type="button" data-refresh-invites>Refresh replies</button></div>' +
+    '<p class="hint">Create a link and share it with your client. Each link accepts one response and expires after 30 days.</p>' +
+    '<form><label><span class="lbl">Project (optional)</span><input class="inp" name="project" maxlength="120"/></label><button class="btn btn-gold" type="submit">Create link</button></form>' +
+    '<p class="hint" data-invite-status role="status"></p>' +
+    '<div data-new-invite hidden><label><span class="lbl">Invitation link</span><input class="inp" readonly/></label><button class="btn btn-ghost" type="button">Copy link</button></div>' +
+    '<div data-invite-list aria-live="polite"><p class="hint">Loading invitations…</p></div></section>';
+  if (!list.length) html += '<div class="card">' + emptyBox("quote", "No testimonials yet", "Add a client response to your drafts when they agree to publication.") + "</div>";
   html += '<div class="ed-list">' + list.map((r, i) => {
     const vis = !r.archived && r.consent;
     const thumb = r.photo ? '<img class="thumb-ico" style="border-radius:50%;padding:0;object-fit:cover" src="' + esc(r.photo) + '" alt=""/>' : '<span class="act-ico gold">' + ico("quote") + "</span>";
@@ -2225,6 +2329,7 @@ VIEWS.reviews = function (opts) {
       "</div></article>";
   }).join("") + "</div>";
   $("#view").innerHTML = html;
+  mountReviewInvites();
   list.forEach((r, i) => {
     const ed = $('[data-ed="' + i + '"]');
     $$("[data-f]", ed).forEach(inp => inp.addEventListener("input", () => { const f = inp.dataset.f; r[f] = f === "rating" ? +inp.value : inp.value.trim(); if (f === "name") $(".ed-h .t", ed).firstChild.nodeValue = r.name || "New testimonial"; changed(); }));

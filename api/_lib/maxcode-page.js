@@ -132,6 +132,13 @@ async function handle(req, res) {
     if (!store.configured()) return json(res, 503, { ok: false, error: "Storage is not connected" });
     try { return json(res, 200, { ok: true, log: await mc.syncYouTube("cron") }); } catch (e) { return fail(e); }
   }
+  // browser-safe Supabase Auth settings for the MAX'S CODE sign-in page (the publishable key is public by design)
+  if (q.mc === "authcfg") {
+    res.setHeader("Cache-Control", "public, max-age=300");
+    const url = process.env.SUPABASE_URL || "", key = process.env.SUPABASE_PUBLISHABLE_KEY || "";
+    const tg = process.env.TELEGRAM_LOGIN_BOT_TOKEN && /^[A-Za-z0-9_]{5,32}$/.test(process.env.TELEGRAM_LOGIN_BOT || "") ? process.env.TELEGRAM_LOGIN_BOT : "";
+    return json(res, 200, { ok: true, enabled: !!(url && key), url, key, telegramBot: tg });
+  }
   if (q.mc === "preview") {
     res.setHeader("Cache-Control", "no-store");
     if (!(await requireAuth(req))) return json(res, 401, { ok: false, error: "Unauthorized" });

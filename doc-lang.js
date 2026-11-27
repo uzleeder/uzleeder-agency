@@ -17,6 +17,7 @@
   var d = document, root = d.documentElement;
   var LANGS = ["en", "uz", "both"];
   var q = new URLSearchParams(location.search);
+  var editMode = q.get("edit") === "1";
   var lang = (q.get("lang") || "en").toLowerCase();
   if (LANGS.indexOf(lang) < 0) lang = "en";
   root.setAttribute("data-doc-lang", lang);
@@ -34,7 +35,9 @@
     ".dl-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}" +
     ".bar{flex-wrap:wrap}" +
     ".dl-right{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}" +
-    "@media print{.dl-switch{display:none!important}}";
+    ".dl-edit-field{outline:1px dashed currentColor;outline-offset:2px;cursor:text}" +
+    ".dl-edit-field:focus{outline:2px solid #2461ab;outline-offset:2px}" +
+    "@media print{.dl-switch{display:none!important}.dl-edit-field{outline:0!important}}";
   (d.head || root).appendChild(css);
 
   var MONTHS = {
@@ -73,6 +76,7 @@
       el.setAttribute("data-ph", lang === "uz" ? el.dataset.phUz : el.dataset.phEn);   // "both": the English hint is enough
     });
     d.querySelectorAll("[data-date]").forEach(function (el) {
+      if (el.dataset.edited) return;
       var v = el.dataset.date, dt = v === "today" ? new Date() : new Date(v + "T12:00:00");
       el.textContent = date(dt);
     });
@@ -110,17 +114,42 @@
     }
   }
 
+  function mountEditor() {
+    if (!editMode) return;
+    var fields = d.querySelectorAll(".doc [contenteditable], .doc [data-doc-edit]");
+    fields.forEach(function (field) {
+      field.contentEditable = "plaintext-only";
+      field.classList.add("dl-edit-field");
+    });
+    var hint = d.querySelector(".bar p");
+    if (hint) {
+      hint.replaceChildren();
+      [
+        ["en", "Edit the outlined fields, then print or save this copy as a PDF."],
+        ["uz", "Belgilangan maydonlarni tahrirlang, so‘ng nusxani chop eting yoki PDF qilib saqlang."]
+      ].forEach(function (translation) {
+        var message = d.createElement("span");
+        message.dataset.l = translation[0];
+        message.textContent = translation[1];
+        hint.appendChild(message);
+      });
+    }
+    var firstField = Array.from(fields).find(function (field) { return field.getClientRects().length; });
+    if (firstField) firstField.focus({ preventScroll: true });
+  }
+
   function init() {
     // someone typed into a field: keep their text in every language
     d.addEventListener("input", function (e) {
       if (!e.target.closest) return;
-      var el = e.target.closest("[data-en]"); if (el) el.dataset.edited = "1";
+      var el = e.target.closest("[data-en], [data-date]"); if (el) el.dataset.edited = "1";
       // the same field written in the English and the Uzbek text (data-sync) keeps one value
       var f = e.target.closest("[data-sync]");
       if (f) d.querySelectorAll('[data-sync="' + f.dataset.sync + '"]').forEach(function (o) { if (o !== f) o.textContent = f.textContent; });
     });
     mountSwitch();
     apply();
+    mountEditor();
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 

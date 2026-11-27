@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 172 1590 300">
+  <title>SpaceZero — Celebrate your success</title>
+  <style>
+    .light { display: none; color: #85641f; }
+    .dark { color: #ffe493; }
+    .light:target { display: inline; }
+    .light:target ~ .dark { display: none; }
+    .light .symbol { color: #14263e; }
+    .dark .symbol { color: #a9f6ff; }
+  </style>
+  <defs>
+    <!-- The mark and double-line lettering follow the Workspace artwork in spacezero-logos.html. -->
+    <g id="mark" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M544 266C521 224 478 194 425 194C354 194 295 250 295 322C295 394 352 454 424 454C481 454 527 422 545 372"/>
+      <path d="M508 224C548 220 588 228 596 250M295 296C249 324 227 354 239 378C255 408 337 405 421 382M388 365L421 382L408 414"/>
+      <path d="M613 289C596 267 559 298 536 306C511 291 481 268 462 282L497 325L468 341L409 342L466 367L610 300Q618 295 613 289Z"/>
+    </g>
+    <g id="wordmark" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="round">
+      <path d="M766 218C740 193 702 201 690 225C677 252 694 269 718 276L737 282C749 286 751 297 744 304C731 316 711 310 695 296M752 228C732 211 708 217 702 231C696 244 704 254 720 260L741 267C764 275 773 291 764 313C754 339 710 344 682 318M754 236L765 222M691 308L701 293"/>
+      <path d="M808 333V205H852C881 205 899 221 899 248C899 274 881 290 853 290H831V333ZM831 268H852C868 268 878 260 878 248C878 235 868 227 852 227H831Z"/>
+      <path d="M923 333L976 205H988L1040 333M945 333L961 294H1002L1018 333M969 275L982 243L994 275Z"/>
+      <path d="M1164 222C1152 209 1137 203 1116 203C1085 203 1064 231 1064 269C1064 307 1088 335 1118 335C1137 335 1152 328 1164 316L1150 302C1140 311 1130 316 1118 316C1098 316 1084 295 1084 269C1084 243 1098 222 1118 222C1129 222 1140 226 1150 236Z"/>
+      <path d="M1276 205H1200V333H1276V312H1222V279H1269V258H1222V227H1276ZM1264 215H1211V322H1264M1222 268H1259"/>
+      <path d="M1314 205H1402V223L1337 311H1402V333H1312V314L1376 227H1314ZM1323 216H1390L1325 322H1392"/>
+      <path d="M1517 205H1440V333H1517V312H1462V279H1510V258H1462V227H1517ZM1505 215H1451V322H1505M1462 268H1500"/>
+      <path d="M1560 333V205H1604C1634 205 1652 222 1652 248C1652 267 1640 281 1624 286L1654 333H1629L1599 289H1582V333ZM1582 269H1604C1621 269 1631 260 1631 248C1631 235 1621 227 1604 227H1582ZM1571 322V216H1604C1627 216 1641 229 1641 248C1641 268 1627 279 1606 279"/>
+      <path d="M1735 203C1704 203 1682 232 1682 269C1682 307 1705 335 1735 335C1765 335 1788 307 1788 269C1788 232 1765 203 1735 203ZM1732 224C1714 227 1703 245 1703 269C1703 293 1715 312 1732 314M1739 224C1756 227 1767 245 1767 269C1767 293 1755 312 1739 314"/>
+    </g>
+    <text id="slogan" x="687" y="429" fill="currentColor" font-family="Arial, sans-serif" font-size="59" letter-spacing="7" textLength="1081" lengthAdjust="spacing">CELEBRATE YOUR SUCCESS</text>
+  </defs>
+  <g class="light" id="light">
+    <use class="symbol" href="#mark"/>
+    <use href="#wordmark"/>
+    <use href="#slogan"/>
+  </g>
+  <g class="dark">
+    <use class="symbol" href="#mark"/>
+    <use href="#wordmark"/>
+    <use href="#slogan"/>
+  </g>
+</svg>

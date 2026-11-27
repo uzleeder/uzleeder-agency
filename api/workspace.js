@@ -11,6 +11,8 @@ const { gh, vc, yt } = require("./_lib/integrations");
 const su = require("./_lib/startups");
 const certs = require("./_lib/certs");
 const mc = require("./_lib/maxcode");
+const ln = require("./_lib/learn");
+const students = require("./_lib/students");
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const pick = (v, list, dflt) => (list.includes(v) ? v : dflt);
@@ -822,16 +824,30 @@ A["mc.settings"] = async () => ({ settings: await mc.settings() });
 A["mc.saveSettings"] = async (p, res, req, who) => ({ settings: await mc.saveSettings(p, actor(who)) });
 A["mc.telegram"] = async (p, res, req, who) => ({ item: await mc.telegram(str(p.id, 40), p, actor(who), tg) });
 
+/* MAX'S CODE learning app (/maxcode/app, api/_lib/learn.js). The owner's own data lives in ln/; every student (Google or
+   Apple sign-in, api/_lib/students.js) gets a private space ln/students/<uid>/ and can never name another one. */
+const lnType = p => { const t = str(p.type, 20); if (!ln.TYPES.includes(t)) throw new Bad("Unknown record type."); return t; };
+const lnNs = who => who.role === "student" ? "ln/students/" + who.uid + "/" : "ln/";
+A["ln.me"] = async (p, res, req, who) => ({ me: who.role === "student" ? { role: "student", email: who.email, name: who.name, avatar: who.avatar, provider: who.provider } : { role: "admin", name: "Max" } });
+A["ln.load"] = async (p, res, req, who) => ({ data: await ln.load(lnNs(who)) });
+A["ln.save"] = async (p, res, req, who) => ln.save(lnType(p), p.item, p.rev, lnNs(who));
+A["ln.delete"] = async (p, res, req, who) => ln.remove(lnType(p), str(p.id, 48), p.rev, lnNs(who));
+A["ln.settings"] = async (p, res, req, who) => ({ settings: await ln.saveSettings(p.settings, lnNs(who)) });
+A["ln.seed"] = async (p, res, req, who) => ({ added: await ln.seed(lnNs(who), who.role === "student") });
+A["ln.export"] = async (p, res, req, who) => ({ backup: await ln.exportAll(lnNs(who)) });
+A["ln.import"] = async (p, res, req, who) => ({ report: await ln.importData(p.data, p.mode === "replace" ? "replace" : "merge", lnNs(who)) });
+
 // which Workspace areas a non-owner role may call at all (each action then checks its own permission)
 const ROLE_SCOPE = {
   editor: /^(startups\.|certs\.|tasks\.|files\.(list|get|link|text|uploadSmall|create|update|saveText|compare)$|activity\.|search$)/,
   reviewer: /^(startups\.(perms|list|get|approve|reject|toDraft)$|certs\.|activity\.|search$)/,
-  auditor: /^(startups\.(perms|list|get)$|certs\.(perms|list|get|pdf|preview|stats|templates)$|activity\.)/
+  auditor: /^(startups\.(perms|list|get)$|certs\.(perms|list|get|pdf|preview|stats|templates)$|activity\.)/,
+  student: /^ln\.(me|load|save|delete|settings|seed|export|import)$/          // MAX'S CODE students: their own learning data only
 };
 module.exports = async (req, res) => {
   if (!onlyPost(req, res)) return;
   if (!auth.configured()) return json(res, 503, { ok: false, error: "Admin login is not configured on the server" });
-  const who = await auth.requireAuth(req);
+  const who = (await auth.requireAuth(req)) || (await students.verify(req));
   if (!who) return json(res, 401, { ok: false, error: "Unauthorized" });
   if (who.role !== "admin" && !ROLE_SCOPE[who.role]) return json(res, 403, { ok: false, error: "Unknown role" });
   if (!store.configured()) return json(res, 503, { ok: false, error: "Storage is not connected", code: "storage-missing" });
@@ -845,7 +861,7 @@ module.exports = async (req, res) => {
     if (out === undefined) return;                                // streamed a file
     return json(res, 200, Object.assign({ ok: true }, out));
   } catch (e) {
-    if (e instanceof Bad || e instanceof su.Bad || e instanceof certs.Bad || e instanceof mc.Bad) return json(res, e.status, { ok: false, error: e.message });
+    if (e instanceof Bad || e instanceof su.Bad || e instanceof certs.Bad || e instanceof mc.Bad || e instanceof ln.Bad) return json(res, e.status, { ok: false, error: e.message });
     console.error("workspace", p.action, e);
     return json(res, 500, { ok: false, error: "Server error" });
   }

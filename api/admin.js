@@ -16,6 +16,7 @@ const auth = require("./_lib/auth");
 const store = require("./_lib/store");
 const notify = require("./_lib/notify");
 const an = require("./_lib/analytics");
+const reviews = require("./_lib/reviews");
 
 // analytics for the last N days: finished days are rolled up once (raw visits deleted), today is live
 let anCache = null;
@@ -54,6 +55,7 @@ function systemStatus() {
     admin: auth.configured(),
     storage: store.configured(),
     storageAccess: store.accessMode(),
+    storageDriver: store.driver(),
     passwordChangedAt: null,
     telegram: !!(e.TELEGRAM_BOT_TOKEN && e.TELEGRAM_CHAT_ID),
     deployment: {
@@ -113,6 +115,8 @@ module.exports = async (req, res) => {
       if (action === "status") return json(res, 200, { status: await fullStatus(), storageHealth: await store.ping() });
       if (!store.configured()) return json(res, 503, { error: "Storage is not connected", code: "storage-missing" });
       if (action === "messages") return json(res, 200, { messages: await store.listMessages(300) });
+      if (action === "published-content") return json(res, 200, (await store.readPublished()).content);
+      if (action === "review.invites") return await reviews.list(res);
       if (action === "log") return json(res, 200, { log: await store.readLog(Math.min(300, +req.query.limit || 100)) });
       if (action === "media") return json(res, 200, { media: await store.listMedia() });
       if (action === "versions") return json(res, 200, { versions: await store.publishedVersions() });
@@ -136,6 +140,7 @@ module.exports = async (req, res) => {
         return json(res, 200, { ok: true });
       }
       if (!store.configured()) return json(res, 503, { error: "Storage is not connected", code: "storage-missing" });
+      if (a === "review.invite") return await reviews.create(res, data);
       if (a === "password.change") {
         // current password is required again; every other session ends (token version bump)
         const next = String(data.next || "");

@@ -92,6 +92,14 @@
       "destination": "/startups.html"
     },
     {
+      "source": "/maxcode/app",
+      "destination": "/maxcode-app.html"
+    },
+    {
+      "source": "/maxcode/app/",
+      "destination": "/maxcode-app.html"
+    },
+    {
       "source": "/maxcode",
       "destination": "/api/content?mcpage="
     },

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Client feedback · UzLeeder</title>
+  <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:light dark;--bg:#f6f7f9;--surface:#fff;--text:#171c2a;--muted:#565f73;--border:#bfc6d2;--brand:#bd1832;--error:#a51830}
+    @media(prefers-color-scheme:dark){:root{--bg:#0b0e14;--surface:#141923;--text:#f4f5f8;--muted:#b0b8c8;--border:#626b80;--brand:#bf1e3a;--error:#ffa5ae}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.5 system-ui,sans-serif}
+    main{max-width:40rem;margin:clamp(1rem,7vw,5rem) auto;padding:clamp(1rem,5vw,2.5rem);background:var(--surface);border:1px solid var(--border);border-radius:1rem;width:calc(100% - 2rem)}
+    header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1.5rem}
+    .brand{display:flex;align-items:center;gap:.55rem;font-weight:750}
+    h1{font-size:clamp(1.55rem,5vw,2.1rem);line-height:1.2;margin:0 0 .55rem}
+    p{margin:.55rem 0;color:var(--muted)}
+    label{display:block;font-weight:600}
+    form{margin-top:1.4rem}
+    form label+label{margin-top:1rem}
+    input,textarea,select,button{font:inherit}
+    input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:.3rem;padding:.55rem .65rem;border:1px solid var(--border);border-radius:.5rem;background:var(--bg);color:var(--text)}
+    header select{width:auto;margin:0}
+    textarea{resize:vertical}
+    .consent{display:flex;align-items:start;gap:.65rem;font-weight:400}
+    input[type=checkbox]{width:1.1rem;height:1.1rem;flex:none;margin:.2rem 0;accent-color:var(--brand)}
+    button{margin-top:1.1rem;padding:.65rem 1rem;border:0;border-radius:.5rem;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.65;cursor:wait}
+    :focus-visible{outline:2px solid var(--error);outline-offset:3px}
+    #project{color:var(--text);font-weight:650;overflow-wrap:anywhere}
+    #error{color:var(--error)}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><img src="/logo-mark.svg" alt="" width="28" height="28">UzLeeder</div>
+      <select id="language" aria-label="Language"><option value="en">English</option><option value="uz">O‘zbekcha</option><option value="ru">Русский</option></select>
+    </header>
+    <h1 data-text="title">Client feedback</h1>
+    <p id="project" dir="auto" hidden></p>
+    <p id="status" role="status">Opening your invitation…</p>
+    <form hidden>
+      <p data-text="prompt">Tell us about your experience working with UzLeeder.</p>
+      <label><span data-text="name">Your name</span><input name="name" autocomplete="name" maxlength="80" required dir="auto"></label>
+      <label><span data-text="role">Role or company (optional)</span><input name="role" maxlength="120" dir="auto"></label>
+      <label><span data-text="review">Your feedback</span><textarea name="text" rows="6" maxlength="2500" required dir="auto"></textarea></label>
+      <label><span data-text="rating">Rating (optional)</span>
+        <select name="rating"><option value="0" data-text="noRating">No rating</option><option value="5">5 / 5</option><option value="4">4 / 5</option><option value="3">3 / 5</option><option value="2">2 / 5</option><option value="1">1 / 5</option></select>
+      </label>
+      <label class="consent"><input type="checkbox" name="consent"><span data-text="consent">I agree that UzLeeder may publish my feedback and the details I entered above as a testimonial. Leave this unchecked to share feedback privately.</span></label>
+      <p id="error" role="alert" hidden></p>
+      <button type="submit" data-text="send">Send feedback</button>
+    </form>
+  </main>
+  <script>
+    const copy = {
+      en: {
+        title:"Client feedback", prompt:"Tell us about your experience working with UzLeeder.", name:"Your name", role:"Role or company (optional)",
+        review:"Your feedback", rating:"Rating (optional)", noRating:"No rating", consent:"I agree that UzLeeder may publish my feedback and the details I entered above as a testimonial. Leave this unchecked to share feedback privately.",
+        send:"Send feedback", sending:"Sending…", loading:"Opening your invitation…", sent:"Thank you. Your feedback was received.", submitted:"We’ve already received feedback from this invitation.",
+        invalid:"This invitation link is invalid. Ask UzLeeder for a new link.", expired:"This invitation has expired. Ask UzLeeder for a new link.",
+        failed:"Could not connect. Please try again.", validation:"Enter your name and feedback, then check the form and try again."
+      },
+      uz: {
+        title:"Mijoz fikri", prompt:"UzLeeder bilan ishlash tajribangiz haqida yozing.", name:"Ismingiz", role:"Lavozim yoki kompaniya (ixtiyoriy)",
+        review:"Fikringiz", rating:"Baho (ixtiyoriy)", noRating:"Bahosiz", consent:"Fikrim va yuqorida kiritgan ma’lumotlarimni UzLeeder saytida mijoz fikri sifatida e’lon qilishga roziman. Fikringizni shaxsiy yuborish uchun bu katakni bo‘sh qoldiring.",
+        send:"Fikrni yuborish", sending:"Yuborilmoqda…", loading:"Taklif havolasi ochilmoqda…", sent:"Rahmat. Fikringiz qabul qilindi.", submitted:"Bu taklif orqali fikr allaqachon yuborilgan.",
+        invalid:"Taklif havolasi yaroqsiz. UzLeeder’dan yangi havola so‘rang.", expired:"Taklif muddati tugagan. UzLeeder’dan yangi havola so‘rang.",
+        failed:"Ulanib bo‘lmadi. Qayta urinib ko‘ring.", validation:"Ismingiz va fikringizni kiriting, so‘ng shaklni tekshirib qayta yuboring."
+      },
+      ru: {
+        title:"Отзыв клиента", prompt:"Расскажите о вашем опыте работы с UzLeeder.", name:"Ваше имя", role:"Должность или компания (необязательно)",
+        review:"Ваш отзыв", rating:"Оценка (необязательно)", noRating:"Без оценки", consent:"Я разрешаю UzLeeder опубликовать мой отзыв и введённые выше данные. Оставьте поле пустым, чтобы отправить отзыв только команде UzLeeder.",
+        send:"Отправить отзыв", sending:"Отправляем…", loading:"Открываем приглашение…", sent:"Спасибо. Мы получили ваш отзыв.", submitted:"По этому приглашению отзыв уже получен.",
+        invalid:"Ссылка недействительна. Запросите новую ссылку у UzLeeder.", expired:"Срок действия ссылки истёк. Запросите новую ссылку у UzLeeder.",
+        failed:"Не удалось подключиться. Попробуйте ещё раз.", validation:"Укажите имя и отзыв, проверьте форму и попробуйте ещё раз."
+      }
+    };
+    const token = location.hash.slice(1);
+    const selector = document.querySelector("#language");
+    const form = document.querySelector("form");
+    const button = form.querySelector("button");
+    const status = document.querySelector("#status");
+    const error = document.querySelector("#error");
+    const project = document.querySelector("#project");
+    let language = (navigator.language || "en").split("-")[0];
+    if (!Object.hasOwn(copy, language)) language = "en";
+    let state = "loading", problem = "";
+
+    function render() {
+      const words = copy[language];
+      document.documentElement.lang = language;
+      document.title = words.title + " · UzLeeder";
+      document.querySelectorAll("[data-text]").forEach(el => { el.textContent = words[el.dataset.text]; });
+      status.textContent = words[state] || "";
+      status.hidden = state === "open";
+      form.hidden = state !== "open";
+      error.textContent = words[problem] || "";
+      error.hidden = !problem;
+      if (button.disabled) button.textContent = words.sending;
+    }
+    selector.value = language;
+    selector.addEventListener("change", () => { language = selector.value; render(); });
+    window.addEventListener("hashchange", () => location.reload());
+
+    async function request(action, fields) {
+      const response = await fetch("/api/content?review=1", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({ token, action, ...fields })
+      });
+      return { ok:response.ok, data:await response.json() };
+    }
+    function stateFor(code) {
+      return ["invalid", "expired", "submitted"].includes(code) ? code : "failed";
+    }
+
+    async function openInvitation() {
+      if (!/^[A-Za-z0-9_-]{43}$/.test(token)) {
+        state = "invalid";
+      } else {
+        try {
+          const result = await request("check");
+          state = result.ok ? "open" : stateFor(result.data.code);
+          if (result.ok && result.data.project) {
+            project.textContent = result.data.project;
+            project.hidden = false;
+          }
+        } catch { state = "failed"; }
+      }
+      render();
+    }
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      problem = "";
+      render();
+      const { name, role, text, rating, consent } = form.elements;
+      try {
+        const result = await request("submit", { name:name.value, role:role.value, text:text.value, rating:Number(rating.value), consent:consent.checked, lang:language });
+        if (result.ok) state = "sent";
+        else {
+          const next = stateFor(result.data.code);
+          if (next !== "failed") state = next;
+          else problem = result.data.code === "validation" ? "validation" : "failed";
+        }
+      } catch { problem = "failed"; }
+      button.disabled = false;
+      render();
+    });
+
+    render();
+    openInvitation();
+  </script>
+</body>
+</html>
