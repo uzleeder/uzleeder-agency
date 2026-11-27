@@ -10,7 +10,7 @@ const OG = { en: "en_US", uz: "uz_UZ", ru: "ru_RU", fa: "fa_IR", ar: "ar_AR" };
 const TITLE = "Max — Prompt Engineer & AI-Assisted Developer | UzLeeder";   // the V2 title, same in every language
 const META = {
   en: [TITLE, "Max (Mekhriddin Abdualim) — prompt engineer, AI-assisted developer and founder of UzLeeder. Real digital products, AI systems, learning platforms and modern web experiences, built in Tashkent, Uzbekistan."],
-  uz: [TITLE, "Max (Mekhriddin Abdualim) — prompt engineer, AI yordamida ishlaydigan dasturchi va UzLeeder asoschisi. Real raqamli mahsulotlar, AI tizimlari, ta'lim platformalari va zamonaviy veb-loyihalar — Toshkent, O'zbekiston."],
+  uz: [TITLE, "Max (Mekhriddin Abdualim) — prompt engineer, AI yordamida işlaydigan dasturçi va UzLeeder asosçisi. Real raqamli mahsulotlar, AI tizimlari, ta'lim platformalari va zamonaviy veb-loyihalar — Toşkent, Özbekiston."],
   ru: [TITLE, "Макс (Мехриддин Абдуалим) — промпт-инженер, разработчик с AI и основатель UzLeeder. Реальные цифровые продукты, AI-системы, образовательные платформы и современные веб-проекты — Ташкент, Узбекистан."],
   fa: [TITLE, "مکس (مهرالدین عبدالعلیم) — مهندس پرامپت، توسعه‌دهنده با کمک AI و بنیان‌گذار UzLeeder. محصولات دیجیتال واقعی، سیستم‌های AI، پلتفرم‌های آموزشی و تجربه‌های وب مدرن — تاشکند، ازبکستان."],
   ar: [TITLE, "ماكس (مهر الدين عبد العليم) — مهندس أوامر ومطوّر بمساعدة AI ومؤسس UzLeeder. منتجات رقمية حقيقية وأنظمة AI ومنصات تعليمية وتجارب ويب حديثة — طشقند، أوزبكستان."]

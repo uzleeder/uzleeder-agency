@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var MX = window.MX, S = MX.S, M = MX.metrics, $ = MX.$, $$ = MX.$$, esc = MX.esc, ico = MX.ico, V = MX.views, TT = MX.titles;
+  // Uzbek fields follow the 2026 alphabet (uz-latin.js); the saved text itself is not changed
+  var UZ = function (s) { return window.UZL ? UZL.text(String(s == null ? "" : s)) : s; }, UZH = function (h) { return window.UZL ? UZL.html(h) : h; };
 
   /* ---------- shared pieces ---------- */
   var STATUS = { not_started: ["Not started", ""], in_progress: ["In progress", "info"], completed: ["Completed", "ok"], needs_revision: ["Needs revision", "warn"], planned: ["Planned", "violet"], new: ["New", ""], learning: ["Learning", "info"], known: ["Known", "ok"] };
@@ -27,11 +29,11 @@
     if (!has) return '<div class="placeholder"><b>No explanation yet.</b> Add the Uzbek and English explanation, a code example, vocabulary, notes and questions' + (opts.editBtn ? " — " + opts.editBtn : ".") + "</div>";
     var part = function (L, title, body, extra) { return body ? '<section class="part"><header><span class="letter">' + L + "</span><h3>" + title + "</h3>" + (extra || "") + '</header><div class="body">' + body + "</div></section>" : ""; };
     return '<div class="stack">' +
-      part("A", "O‘zbekcha tushuntirish", st.uz ? '<div class="prose">' + MX.md(st.uz) + "</div>" : "", '<span class="lang">UZ</span>') +
+      part("A", UZ("O‘zbekcha tushuntirish"), st.uz ? '<div class="prose">' + UZH(MX.md(st.uz)) + "</div>" : "", '<span class="lang">UZ</span>') +
       part("B", "English explanation", st.en ? '<div class="prose">' + MX.md(st.en) + "</div>" : "", '<span class="lang">EN</span>') +
       part("C", "Code example", st.code ? MX.code(st.code) + '<div class="row"><button class="btn sm" data-try="' + esc(st.code) + '">' + ico("play") + "Try it in the Coding Lab</button><button class=\"btn sm ghost\" data-copy=\"" + esc(st.code) + '">' + ico("copy") + "Copy</button></div>" : "") +
       part("D", "Line by line", st.lines ? '<div class="prose">' + esc(st.lines).replace(/\n/g, "<br>") + "</div>" : "") +
-      part("E", "Vocabulary", (st.vocab || []).length ? '<table class="table"><thead><tr><th>English</th><th>O‘zbekcha</th><th>Example</th></tr></thead><tbody>' + st.vocab.map(function (v) { return "<tr><td><b>" + esc(v.en) + "</b></td><td>" + esc(v.uz) + "</td><td><code>" + esc(v.example) + "</code></td></tr>"; }).join("") + "</tbody></table>" : "") +
+      part("E", "Vocabulary", (st.vocab || []).length ? '<table class="table"><thead><tr><th>English</th><th>" + UZ("O‘zbekcha") + "</th><th>Example</th></tr></thead><tbody>' + st.vocab.map(function (v) { return "<tr><td><b>" + esc(v.en) + "</b></td><td>" + esc(UZ(v.uz)) + "</td><td><code>" + esc(v.example) + "</code></td></tr>"; }).join("") + "</tbody></table>" : "") +
       part("F", "Essential notes", st.notes ? '<div class="prose" style="white-space:pre-line">' + esc(st.notes) + "</div>" : "") +
       part("G", "Knowledge check", (st.questions || []).length ? st.questions.map(function (q) { return '<details class="qa"><summary>' + esc(q.q) + "</summary><div>" + esc(q.a || "—") + "</div></details>"; }).join("") : "") +
       "</div>";
@@ -389,7 +391,7 @@
   function journalMd(j) {
     var sec = function (t, s, code) { return s ? "## " + t + "\n\n" + (code ? "```python\n" + s + "\n```" : s) + "\n\n" : ""; };
     return "# " + j.title + "\n\n" + [j.date, (MX.JOURNALS.find(function (c) { return c[0] === j.category; }) || [0, ""])[1], courseName(j.courseId), chapterName(j.chapterId)].filter(Boolean).join(" · ") + "\n\n" +
-      (j.concept ? "**Main concept:** " + j.concept + "\n\n" : "") + sec("O‘zbekcha tushuntirish", j.uz) + sec("English explanation", j.en) + sec("Essential notes", j.notes) + sec("Code", j.code, true) + sec("Vocabulary", j.vocab) + sec("Mistakes", j.mistakes) + sec("Reflection", j.reflection) + (j.body ? j.body + "\n\n" : "") + (j.next ? "**Next learning objective:** " + j.next + "\n\n" : "") + ((j.tags || []).length ? "Tags: " + j.tags.join(", ") + "\n" : "");
+      (j.concept ? "**Main concept:** " + j.concept + "\n\n" : "") + sec(UZ("O‘zbekcha tushuntirish"), UZ(j.uz)) + sec("English explanation", j.en) + sec("Essential notes", j.notes) + sec("Code", j.code, true) + sec("Vocabulary", j.vocab) + sec("Mistakes", j.mistakes) + sec("Reflection", j.reflection) + (j.body ? j.body + "\n\n" : "") + (j.next ? "**Next learning objective:** " + j.next + "\n\n" : "") + ((j.tags || []).length ? "Tags: " + j.tags.join(", ") + "\n" : "");
   }
   V.journals = function (v, r) {
     if (r.id === "new") return journalEdit(v, UI.newJournal || { category: "concepts", date: MX.today() });
@@ -430,11 +432,11 @@
   V.journal = function (v, r) {
     var j = MX.get("journal", r.id); if (!j) return V.notfound(v);
     if (r.sub === "edit") return journalEdit(v, j);
-    var sec = function (t, s, lang) { return s ? '<section class="part"><header>' + (lang ? '<span class="lang">' + lang + "</span>" : "") + "<h3>" + t + '</h3></header><div class="body prose">' + MX.md(s) + "</div></section>" : ""; };
+    var sec = function (t, s, lang) { return s ? '<section class="part"><header>' + (lang ? '<span class="lang">' + lang + "</span>" : "") + "<h3>" + t + '</h3></header><div class="body prose">' + (lang === "UZ" ? UZH(MX.md(s)) : MX.md(s)) + "</div></section>" : ""; };
     v.innerHTML = head((MX.JOURNALS.find(function (c) { return c[0] === j.category; }) || [0, ""])[1] + " · " + MX.fmtDate(j.date), j.title, [courseName(j.courseId), chapterName(j.chapterId), j.lessonId && MX.get("lessons", j.lessonId) ? MX.get("lessons", j.lessonId).title : ""].filter(Boolean).map(esc).join(" · "),
       '<button class="btn" id="fav">' + ico("star") + (j.favorite ? "Unfavorite" : "Favorite") + '</button><button class="btn" id="print">' + ico("printer") + 'Print</button><button class="btn" id="md">' + ico("download") + '.md</button><a class="btn" href="#/journal/' + j.id + '/edit">' + ico("edit") + 'Edit</a><button class="btn" id="del">' + ico("trash") + "</button>") +
       '<div class="stack" style="max-width:860px">' + (j.concept ? '<div class="card glass pad-s"><span class="small faint">Main concept</span><div><b>' + esc(j.concept) + "</b></div></div>" : "") +
-      sec("O‘zbekcha tushuntirish", j.uz, "UZ") + sec("English explanation", j.en, "EN") + sec("Essential notes", j.notes) + (j.code ? '<section class="part"><header><h3>Code</h3></header><div class="body">' + MX.code(j.code) + "</div></section>" : "") +
+      sec(UZ("O‘zbekcha tushuntirish"), j.uz, "UZ") + sec("English explanation", j.en, "EN") + sec("Essential notes", j.notes) + (j.code ? '<section class="part"><header><h3>Code</h3></header><div class="body">' + MX.code(j.code) + "</div></section>" : "") +
       sec("Vocabulary", j.vocab) + sec("Mistakes", j.mistakes) + sec("Reflection", j.reflection) + (j.body ? '<div class="card prose">' + MX.md(j.body) + "</div>" : "") +
       (j.next ? '<div class="card pad-s"><span class="small faint">Next learning objective</span><div><b>' + esc(j.next) + "</b></div></div>" : "") + '<div class="chips">' + (j.tags || []).map(function (t) { return '<span class="chip">#' + esc(t) + "</span>"; }).join("") + "</div></div>";
     $("#fav").onclick = function () { MX.save("journal", { id: j.id, favorite: !j.favorite }, true).then(MX.render); };
@@ -454,7 +456,7 @@
       (sn.length ? '<div class="grid g2">' + sn.map(function (s) {
         return '<div class="card pad-s"><div class="row between"><div><span class="eyebrow">' + esc(s.category) + "</span><h3 style=\"margin-top:4px\">" + esc(s.title) + '</h3></div><div class="row">' + diffPill(s.difficulty) + '<button class="btn sm ghost icon" data-fav="' + s.id + '" aria-label="Favorite" style="' + (s.favorite ? "color:var(--warn)" : "") + '">' + ico("star") + "</button></div></div>" + MX.code(s.code) +
           (s.output ? '<div class="small faint">Output</div><div class="console" style="min-height:0;margin:4px 0 8px">' + esc(s.output) + "</div>" : "") +
-          (s.uz ? '<p class="small"><span class="lang">UZ</span> ' + esc(s.uz) + "</p>" : "") + (s.en ? '<p class="small"><span class="lang">EN</span> ' + esc(s.en) + "</p>" : "") +
+          (s.uz ? '<p class="small"><span class="lang">UZ</span> ' + esc(UZ(s.uz)) + "</p>" : "") + (s.en ? '<p class="small"><span class="lang">EN</span> ' + esc(s.en) + "</p>" : "") +
           '<div class="row between"><span class="small faint">' + (s.chapterId ? '<a href="#/chapter/' + s.chapterId + '">' + esc(chapterName(s.chapterId)) + "</a>" : "") + '</span><div class="row"><button class="btn sm ghost" data-copy="' + s.id + '">' + ico("copy") + 'Copy</button><button class="btn sm ghost" data-try="' + s.id + '">' + ico("play") + 'Run</button><button class="btn sm ghost icon" data-edit="' + s.id + '" aria-label="Edit">' + ico("edit") + '</button><button class="btn sm ghost icon" data-del="' + s.id + '" aria-label="Delete">' + ico("trash") + "</button></div></div></div>";
       }).join("") + "</div>" : empty("No snippets match", "Change the filters or create a snippet."));
     on(v, "[data-c]", "click", function (e, b) { UI.sc = b.dataset.c; MX.render(); });
@@ -489,8 +491,8 @@
       '<div class="row between" style="margin-bottom:12px"><div class="tabs">' + [["list", "Word list"], ["cards", "Flashcards"], ["quiz", "Quiz"]].map(function (t) { return '<button data-m="' + t[0] + '" aria-selected="' + (mode === t[0]) + '">' + t[1] + "</button>"; }).join("") + '</div><div class="row"><select class="input" id="vc" style="width:auto" aria-label="Category"><option value="all">All categories</option>' + cats.map(function (c) { return '<option' + (cat === c ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") +
       '</select><select class="input" id="vs" style="width:auto" aria-label="Learning status"><option value="all">Any status</option><option value="new"' + (stf === "new" ? " selected" : "") + '>New</option><option value="learning"' + (stf === "learning" ? " selected" : "") + '>Learning</option><option value="known"' + (stf === "known" ? " selected" : "") + '>Known</option></select>' + (mode === "list" ? searchBox("Search words", q) : "") + "</div></div><div id=\"vb\"></div>";
     var vb = $("#vb");
-    if (mode === "list") vb.innerHTML = words.length ? '<div class="card" style="padding:6px 0"><table class="table"><thead><tr><th>English</th><th>O‘zbekcha</th><th class="hide-m">Definition</th><th class="hide-m">Python</th><th>Status</th><th></th></tr></thead><tbody>' + words.map(function (w) {
-      return "<tr><td><b>" + esc(w.en) + '</b><div class="small faint">' + esc(w.category || "") + "</div></td><td>" + esc(w.uz) + '</td><td class="hide-m small">' + esc(w.definition) + (w.example ? '<div class="faint">“' + esc(w.example) + "”</div>" : "") + '</td><td class="hide-m"><code>' + esc(w.python) + "</code></td><td>" + pill(w.status) + '</td><td><button class="btn sm ghost icon" data-edit="' + w.id + '" aria-label="Edit">' + ico("edit") + "</button></td></tr>";
+    if (mode === "list") vb.innerHTML = words.length ? '<div class="card" style="padding:6px 0"><table class="table"><thead><tr><th>English</th><th>" + UZ("O‘zbekcha") + "</th><th class="hide-m">Definition</th><th class="hide-m">Python</th><th>Status</th><th></th></tr></thead><tbody>' + words.map(function (w) {
+      return "<tr><td><b>" + esc(w.en) + '</b><div class="small faint">' + esc(w.category || "") + "</div></td><td>" + esc(UZ(w.uz)) + '</td><td class="hide-m small">' + esc(w.definition) + (w.example ? '<div class="faint">“' + esc(w.example) + "”</div>" : "") + '</td><td class="hide-m"><code>' + esc(w.python) + "</code></td><td>" + pill(w.status) + '</td><td><button class="btn sm ghost icon" data-edit="' + w.id + '" aria-label="Edit">' + ico("edit") + "</button></td></tr>";
     }).join("") + "</tbody></table></div>" : empty("No words match", "Change the filters.");
     if (mode === "cards") flashcards(vb, words);
     if (mode === "quiz") vocabQuiz(vb, words);
@@ -518,7 +520,7 @@
     var deck = words.filter(function (w) { return w.status !== "known"; }); if (!deck.length) deck = words.slice();
     if (!deck.length) { el.innerHTML = empty("No words", "Add words or change the filters."); return; }
     var i = UI.fi || 0; if (i >= deck.length) i = 0; var w = deck[i];
-    el.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="small muted row between" style="margin-bottom:8px"><span>Card ' + (i + 1) + " of " + deck.length + (deck.length < words.length ? " (known words hidden)" : "") + "</span>" + pill(w.status) + '</div><div class="flash" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="flash-in"><div class="flash-face"><div class="small faint">English</div><div class="w">' + esc(w.en) + '</div><div class="small faint">Click or press Space to see the Uzbek</div></div><div class="flash-face back"><div class="small faint">O‘zbekcha</div><div class="w">' + esc(w.uz) + '</div><div class="small muted">' + esc(w.definition) + '</div>' + (w.python ? "<code>" + esc(w.python) + "</code>" : "") + "</div></div></div>" +
+    el.innerHTML = '<div style="max-width:560px;margin:0 auto"><div class="small muted row between" style="margin-bottom:8px"><span>Card ' + (i + 1) + " of " + deck.length + (deck.length < words.length ? " (known words hidden)" : "") + "</span>" + pill(w.status) + '</div><div class="flash" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="flash-in"><div class="flash-face"><div class="small faint">English</div><div class="w">' + esc(w.en) + '</div><div class="small faint">Click or press Space to see the Uzbek</div></div><div class="flash-face back"><div class="small faint">O‘zbekcha</div><div class="w">' + esc(UZ(w.uz)) + '</div><div class="small muted">' + esc(w.definition) + '</div>' + (w.python ? "<code>" + esc(w.python) + "</code>" : "") + "</div></div></div>" +
       '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="prev">' + ico("back") + '</button><button class="btn" id="again">Still learning</button><button class="btn primary" id="got">I knew it</button><button class="btn" id="next">' + ico("arrow") + "</button></div></div>";
     var fc = $("#fc"), flip = function () { fc.classList.toggle("flip"); };
     fc.onclick = flip; fc.onkeydown = function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } };
@@ -536,7 +538,7 @@
     }
     if (Q.i >= Q.items.length) { el.innerHTML = '<div class="card" style="max-width:560px;margin:0 auto;text-align:center"><h2>Quiz finished</h2><p class="v" style="font-size:34px;font-weight:700">' + Q.right + " / " + Q.items.length + '</p><p class="muted">Words you missed moved back to “Learning”.</p><button class="btn primary" id="again">New quiz</button></div>'; $("#again").onclick = function () { Q.done = true; MX.render(); }; return; }
     var it = Q.items[Q.i], w = MX.get("vocab", it.id);
-    el.innerHTML = '<div class="card" style="max-width:560px;margin:0 auto"><div class="small muted">Question ' + (Q.i + 1) + " of " + Q.items.length + ' · score ' + Q.right + '</div><h2 style="margin:10px 0">What is “' + esc(w.en) + '” in Uzbek?</h2>' + it.opts.map(function (o, k) { return '<button class="opt" data-o="' + k + '">' + esc(o) + "</button>"; }).join("") + '<div id="fb" style="margin-top:10px"></div></div>';
+    el.innerHTML = '<div class="card" style="max-width:560px;margin:0 auto"><div class="small muted">Question ' + (Q.i + 1) + " of " + Q.items.length + ' · score ' + Q.right + '</div><h2 style="margin:10px 0">What is “' + esc(w.en) + '” in Uzbek?</h2>' + it.opts.map(function (o, k) { return '<button class="opt" data-o="' + k + '">' + esc(UZ(o)) + "</button>"; }).join("") + '<div id="fb" style="margin-top:10px"></div></div>';
     on(el, "[data-o]", "click", function (e, b) {
       if (it.answered) return; it.answered = true;
       var ok = it.opts[+b.dataset.o] === w.uz; if (ok) Q.right++;

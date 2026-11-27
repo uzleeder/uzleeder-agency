@@ -867,9 +867,12 @@ function renderTeam(list) {
   translateTeam();
   observeReveal(wrap);
   const count = $(".team-count");
-  if (count) count.removeAttribute("data-i18n"), count.textContent = count.textContent.replace(/\d+(?=\D*$)/, live.length);
+  // keep the translation key: a language switch re-renders the counter with the live team size (translateTeam)
+  if (count) { count.dataset.countKey = count.dataset.countKey || count.getAttribute("data-i18n") || ""; count.removeAttribute("data-i18n"); count.textContent = count.textContent.replace(/\d+(?=\D*$)/, live.length); }
 }
 function translateTeam() {
+  const tc = $(".team-count");
+  if (tc && tc.dataset.countKey && window.__cmsTeam) tc.textContent = t(tc.dataset.countKey).replace(/\d+(?=\D*$)/, window.__cmsTeam.length);
   (window.__cmsTeam || []).forEach((m, i) => {
     const card = $('[data-cmsteam="' + i + '"]');
     if (!card) return;
