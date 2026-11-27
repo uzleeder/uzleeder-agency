@@ -152,6 +152,12 @@ function sanitize(t, src, prev) {
 }
 
 async function load(ns) {
+  // a space set up with an older starter curriculum gets the newly added records (never overwriting anything)
+  const was = await readSettings(ns), VERSION = require("./learn-seed").VERSION;
+  if (was.seeded && was.seeded !== VERSION) {
+    await seed(ns, space(ns) !== "ln/");
+    await saveSettings({ seeded: VERSION }, ns);
+  }
   const docs = await Promise.all(NAMES.map(t => readType(t, ns)));
   const out = { settings: await readSettings(ns), revs: {} };
   NAMES.forEach((t, i) => { out[t] = docs[i].items; out.revs[t] = docs[i].rev; });

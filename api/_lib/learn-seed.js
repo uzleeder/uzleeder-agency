@@ -2,7 +2,9 @@
 // Course and chapter names, topics, examples, projects and vocabulary come from Max's program (Nov 2026).
 // Study notes (Uzbek first, then English) explain general Python concepts; they are not DataCamp material.
 // Lessons, video links and transcripts are NOT seeded: Max adds them from his own courses.
-const VERSION = "2026-11-27";
+// VERSION changes whenever starter records are added; spaces set up with an older version receive the new records
+// automatically on their next visit (learn.js load → seed), and nothing they already have is overwritten.
+const VERSION = "2026-11-27b";
 
 /* ---------- roadmap ---------- */
 const stage = (num, title, status, objectives, topics, prerequisites, criteria, courseIds = [], projectIds = []) =>
@@ -33,7 +35,11 @@ const courses = [
     external: { progress: 77, score: 100, scoreMax: 200, note: "Recorded by Max. A score is a map of what to revise, not a verdict." } },
   { id: "c2", order: 2, title: "Intermediate Python for Developers", provider: "DataCamp", status: "not_started", projectId: "p02", stageId: "st02", description: "The Python ecosystem, functions, lambda functions and error handling." },
   { id: "c3", order: 3, title: "Python Toolbox", provider: "DataCamp", status: "not_started", projectId: "p03", stageId: "st03", description: "Iterators, list comprehensions and generators, brought together in practice." },
-  { id: "c4", order: 4, title: "Data Types in Python", provider: "DataCamp", status: "not_started", projectId: "p04", stageId: "st04", description: "Sequences, dictionaries, numbers, booleans, sets and advanced data types." }
+  { id: "c4", order: 4, title: "Data Types in Python", provider: "DataCamp", status: "not_started", projectId: "p04", stageId: "st04", description: "Sequences, dictionaries, numbers, booleans, sets and advanced data types." },
+  // completed by Max on DataCamp (Statement of Accomplishment, Nov 2026); a 1-hour project with one chapter
+  { id: "c5", order: 5, title: "Cleaning Data with Generative AI", provider: "DataCamp", status: "not_started",
+    description: "A 1-hour DataCamp project: clean a messy dataset step by step with the help of a generative-AI chatbot — duplicates, missing values and inconsistent formatting — using prompt engineering.",
+    external: { note: "Completed by Max on DataCamp — Statement of Accomplishment, Nov 2026." } }
 ];
 
 /* ---------- chapters with bilingual study notes (A Uzbek · B English · C code · D line by line · E vocab · F notes · G questions) ---------- */
@@ -160,6 +166,16 @@ const chapters = [
       questions: [Q('students[1]["scores"][0] in the example?', "70")] })
 ];
 
+chapters.push(ch(14, "c5", "Cleaning Data",
+  ["What is data cleaning?", "Messy datasets", "Duplicate values", "Missing (null) values", "Inconsistent formatting", "Prompt engineering for data cleaning", "Checking the AI's suggestions"],
+  { uz: "Ma’lumotlarni tozalash (data cleaning) — tahlildan oldin ma’lumotdagi xatolarni topib, tuzatish. Haqiqiy ma’lumotlar ko‘pincha “iflos” bo‘ladi: bir xil yozuv ikki marta uchraydi (takroriy qiymatlar), ba’zi qiymatlar yo‘q (None — bo‘sh qiymat), bir xil narsa turlicha yozilgan (“Tashkent”, “ tashkent ”, “TASHKENT”).\n\nTozalash tartibi: avval muammolarni aniqlaymiz, keyin bo‘sh qiymatlarni filtrlaymiz yoki to‘ldiramiz, formatni bir xil qilamiz va takrorlarni olib tashlaymiz.\n\nGenerativ AI (chatbot) har bir qadamni tushuntirib, kod taklif qila oladi. Aniq so‘rov (prompt) yozish muhim: ma’lumot qanday ko‘rinishda, nima kerakligini aytamiz. AI javobini doim o‘zimiz tekshiramiz.",
+    en: "Data cleaning means finding and fixing problems in data before you analyse it. Real data is often messy: the same record appears twice (duplicates), some values are missing (None / null), and the same thing is written in different ways (\"Tashkent\", \" tashkent \", \"TASHKENT\").\n\nA cleaning routine: first identify the problems, then filter out or fill missing values, make the formatting consistent, and remove duplicates.\n\nA generative-AI chatbot can explain each step and suggest code. Clear prompts matter: describe what the data looks like and what you need. Always check the AI's answer yourself.",
+    code: 'records = [\n    {"name": "Ali", "city": " tashkent "},\n    {"name": "Ali", "city": "Tashkent"},\n    {"name": "Sara", "city": None},\n    {"name": "Max", "city": "TASHKENT"},\n]\n\nclean = []\nseen = set()\nfor r in records:\n    if r["city"] is None:              # 1. filter out missing values\n        continue\n    city = r["city"].strip().title()   # 2. consistent formatting\n    key = (r["name"], city)\n    if key in seen:                    # 3. skip duplicates\n        continue\n    seen.add(key)\n    clean.append({"name": r["name"], "city": city})\n\nprint(clean)',
+    lines: "1–6 — a small messy dataset: extra spaces, different capitalisation, a missing city and a duplicate.\n8–9 — the cleaned list, and a set that remembers which records were already kept.\n11–12 — skip records whose city is missing (None).\n13 — strip() removes spaces, title() makes \"Tashkent\" from any capitalisation.\n14–16 — the same name + city is a duplicate: skip it.\n17–18 — remember the record and keep it.\n20 — prints [{'name': 'Ali', 'city': 'Tashkent'}, {'name': 'Max', 'city': 'Tashkent'}]",
+    vocab: [V("Data cleaning", "Ma’lumotlarni tozalash", "remove duplicates"), V("Missing value", "Yetishmayotgan (bo‘sh) qiymat", "None"), V("Duplicate", "Takroriy", "the same record twice"), V("Consistent", "Bir xil (izchil)", "\"Tashkent\" everywhere"), V("Prompt", "So‘rov (prompt)", "\"Remove rows where city is empty\"")],
+    notes: "• Clean before you analyse.\n• Order: find problems → missing values → formatting → duplicates.\n• strip() + lower()/title() fix most text formatting.\n• A set is a quick way to spot duplicates.\n• AI suggests — you verify.",
+    questions: [Q("What does \" tashkent \".strip().title() return?", "\"Tashkent\""), Q("Why remove duplicates before counting?", "Otherwise the same record is counted twice and the result is wrong."), Q("What makes a good prompt for data cleaning?", "Describe the data (columns, examples of the problem) and say exactly what result you want.")] }));
+
 /* ---------- projects ---------- */
 const st = (prefix, arr) => arr.map((text, i) => ({ id: prefix + (i + 1), text, done: false }));
 const project = (num, id, name, courseId, difficulty, description, objectives, concepts, folder, tasks, testing, checklist, extra = {}) =>
@@ -228,6 +244,12 @@ const exercises = [
     { tests: [{ name: "evens", code: "assert evens == [0, 4, 16, 36, 64, 100]" }], hints: ["[n ** 2 for n in range(11) if n % 2 == 0]"], topic: "List comprehensions" })
 ];
 
+exercises.push(ex("e1401", "ch14", "Clean the city list", "beginner",
+  "`cities` is messy. Create `clean`: the city names without missing values (None), with surrounding spaces removed, in Title Case, without duplicates, and **sorted**.",
+  'cities = [" tashkent", "Samarkand ", None, "TASHKENT", "bukhara", "Samarkand"]\n',
+  { tests: [{ name: "clean is ['Bukhara', 'Samarkand', 'Tashkent']", code: 'assert clean == ["Bukhara", "Samarkand", "Tashkent"]' }, { name: "cities itself is unchanged", code: "assert len(cities) == 6" }],
+    hints: ["Skip a value with `if c is None: continue`", "c.strip().title()", "A set removes duplicates; sorted() returns a list"], topic: "Data cleaning" }));
+
 /* ---------- Course 1 revision check (targets the gaps behind 100/200) ---------- */
 const q = (id, type, chapterId, topic, prompt, answer, explanation, extra = {}) => Object.assign({ id, type, chapterId, topic, prompt, answer, explanation, points: 1, options: [], code: "" }, extra);
 const assessments = [{
@@ -292,6 +314,12 @@ const vocab = [
   W("iterator", "iterator", "Iteration", "An object that gives values one at a time.", "iter() creates an iterator.", "it = iter(names)", "intermediate"),
   W("generator", "generator", "Iteration", "A function or expression that yields values lazily.", "A generator saves memory.", "(n * 2 for n in nums)", "intermediate")
 ];
+
+vocab.push(
+  W("data cleaning", "ma’lumotlarni tozalash", "Data", "Finding and fixing problems in data before analysing it.", "Data cleaning comes before analysis.", 'name.strip().title()'),
+  W("missing value", "yetishmayotgan qiymat", "Data", "A value that is empty or unknown (None in Python).", "Filter out rows with a missing value.", "if city is None:"),
+  W("prompt", "so‘rov (prompt)", "AI", "The instruction you give to an AI model.", "A clear prompt gives a better answer.", '"Remove duplicate rows"')
+);
 
 /* ---------- starter snippets ---------- */
 const sn = (id, category, title, code, output, uz, en, chapterId, difficulty = "beginner") => ({ id, category, title, code, output, uz, en, chapterId, difficulty, starter: true, description: en.split(". ")[0] + "." });

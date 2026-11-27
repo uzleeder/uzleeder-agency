@@ -33,7 +33,7 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   check("ln.load on empty storage", empty.status === 200 && Array.isArray(empty.json.data.courses) && empty.json.data.courses.length === 0, empty.json);
 
   const S1 = await W({ action: "ln.seed" });
-  check("seed adds the curriculum", S1.json.added.courses === 4 && S1.json.added.chapters === 13 && S1.json.added.vocab === 36 && S1.json.added.projects === 6 && S1.json.added.stages === 12, S1.json);
+  check("seed adds the curriculum", S1.json.added.courses === 5 && S1.json.added.chapters === 14 && S1.json.added.vocab === 39 && S1.json.added.projects === 6 && S1.json.added.stages === 12, S1.json);
   const S2 = await W({ action: "ln.seed" });
   check("seed twice adds nothing", Object.values(S2.json.added).every(n => n === 0), S2.json);
 
@@ -63,11 +63,11 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   check("settings saved and cleaned", set.json.settings.dailyMinutes === 90 && set.json.settings.evil === undefined && set.json.settings.schedule.mon.length === 3, set.json);
 
   const B = await W({ action: "ln.export" });
-  check("export has every type", B.json.backup.app === "MAXS-CODE" && B.json.backup.vocab.length === 36 && !B.json.backup.revs, Object.keys(B.json.backup));
+  check("export has every type", B.json.backup.app === "MAXS-CODE" && B.json.backup.vocab.length === 39 && !B.json.backup.revs, Object.keys(B.json.backup));
   const I = await W({ action: "ln.import", mode: "merge", data: { vocab: [{ en: "class", uz: "sinf" }, { uz: "no english" }] } });
   check("import merges and skips invalid rows", I.json.report.vocab.added === 1 && I.json.report.vocab.skipped === 1, I.json);
   const R = await W({ action: "ln.import", mode: "replace", data: B.json.backup });
-  check("restore a backup (replace)", R.status === 200 && (await W({ action: "ln.load" })).json.data.vocab.length === 36, R.json);
+  check("restore a backup (replace)", R.status === 200 && (await W({ action: "ln.load" })).json.data.vocab.length === 39, R.json);
 
   /* ---------- students (Google / Apple via Supabase Auth; the token check is mocked here) ---------- */
   process.env.SUPABASE_URL = "https://auth.test"; process.env.SUPABASE_PUBLISHABLE_KEY = "pk";   // no secret key → storage stays on the mock
@@ -90,11 +90,19 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   check("a new student starts empty (not Max's data)", (await St({ action: "ln.load" })).json.data.courses.length === 0);
   await St({ action: "ln.seed" });
   const SD = (await St({ action: "ln.load" })).json.data;
-  check("student seed has no DataCamp numbers of Max", SD.courses.length === 4 && SD.courses.every(c => !c.external || c.external.progress === null) && SD.courses.every(c => c.status === "not_started"), SD.courses.map(c => [c.status, c.external]));
+  check("student seed has no DataCamp numbers of Max", SD.courses.length === 5 && SD.courses.every(c => !c.external || c.external.progress === null) && SD.courses.every(c => c.status === "not_started"), SD.courses.map(c => [c.status, c.external]));
   await St({ action: "ln.save", type: "journal", item: { title: "Student note" } });
   check("student data stays in their own space", (await W({ action: "ln.load" })).json.data.journal.every(j => j.title !== "Student note") && (await St({ action: "ln.load" }, "h.student2.sig")).json.data.journal.length === 0);
   check("student files live under ln/students/<uid>/", [...mem.keys()].some(k => k === "ln/students/" + UID + "/journal.json"));
   global.fetch = realFetch;
+
+  /* ---------- curriculum updates reach spaces set up with an older version ---------- */
+  const oldNs = "ln/students/" + UID2 + "/";
+  mem.set(oldNs + "settings.json", { buf: Buffer.from(JSON.stringify({ seeded: "2026-11-27" })), at: new Date() });
+  mem.set(oldNs + "courses.json", { buf: Buffer.from(JSON.stringify({ rev: 3, items: [{ id: "c1", title: "Introduction to Python for Developers", status: "in_progress", external: { progress: 40 } }] })), at: new Date() });
+  const UP = (await call(wsApi, { action: "ln.load" }, { authorization: "Bearer h.student2.sig" }));
+  check("older space receives the new course on its next visit", UP.json && UP.json.data.courses.some(c => c.id === "c5") && UP.json.data.chapters.some(c => c.id === "ch14") && UP.json.data.settings.seeded === require(ROOT + "api/_lib/learn-seed.js").VERSION, UP.json && UP.json.data.courses.map(c => c.id));
+  check("…without overwriting what the student already had", UP.json.data.courses.find(c => c.id === "c1").status === "in_progress" && UP.json.data.courses.find(c => c.id === "c1").external.progress === 40);
 
   /* ---------- Telegram login (signature computed exactly as Telegram does) ---------- */
   const crypto = require("crypto");
