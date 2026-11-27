@@ -489,7 +489,7 @@
   }
   function gate(msg) {
     S.data = null;
-    $("#root").innerHTML = '<div class="gate"><div class="gate-in"><div class="gate-hero"><div class="brand"><div class="brand-mark">M</div><div><b>MAX\'S CODE</b><small>From Learning to Engineering</small></div></div>' +
+    $("#root").innerHTML = '<div class="gate"><div class="gate-in"><div class="gate-hero">' + BRAND +
       '<h1 class="gate-h">Learning Today.<br><span>Engineering Tomorrow.</span></h1><p class="muted">Courses, lessons, a real Python lab, journals, vocabulary and projects — your learning, organised and private.</p></div>' +
       '<div class="card gate-card"><h2>Sign in to MAX\'S CODE</h2><p class="muted small" style="margin:4px 0 16px">Students: log in with Telegram, or get a sign-in code by email. New here? Your account is created the first time — no password needed.</p>' +
       (msg ? '<p class="small" style="color:var(--warn)">' + esc(msg) + "</p>" : "") +
@@ -508,6 +508,9 @@
         .catch(function (err) { $("#lerr").textContent = err.message; b.disabled = false; });
     };
   }
+  // UzLeeder mark (accent + inner stroke from the site palette) with the Max's Code terminal wordmark
+  var BRAND = '<a class="brand" href="/maxcode" title="Max’s Code on uzleeder.uz" style="color:inherit;text-decoration:none"><span class="brand-mark"><svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></svg></span>' +
+    '<div><b><span class="term">&gt;_</span> Max’s Code</b><small>by UzLeeder · From Learning to Engineering</small></div></a>';
   function renderShell() {
     var sec = SECTION_OF[S.route.name] || S.route.name, collapsed = localStorage.getItem("mxc_nav") === "1";
     var app = $(".app");
@@ -521,7 +524,7 @@
     }
     app.classList.toggle("collapsed", collapsed);
     var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-    $(".side", app).innerHTML = '<div class="brand"><div class="brand-mark">M</div><div><b>MAX\'S CODE</b><small>From Learning to Engineering</small></div></div><nav class="nav">' +
+    $(".side", app).innerHTML = BRAND + '<nav class="nav">' +
       MX.NAV.map(function (n, i) { return (i === 12 ? '<div class="sep"></div>' : "") + '<a href="#/' + n[0] + '"' + (sec === n[0] ? ' aria-current="page"' : "") + ' title="' + esc(n[1]) + '">' + ico(n[0]) + "<span>" + esc(n[1]) + "</span></a>"; }).join("") +
       '</nav>' + (S.me ? '<div class="me" title="' + esc(S.me.email || S.me.name || "") + '">' + (S.me.avatar ? '<img src="' + esc(S.me.avatar) + '" alt="" referrerpolicy="no-referrer">' : '<span class="me-i">' + esc((MX.firstName() || "?").charAt(0).toUpperCase()) + "</span>") +
         '<div class="me-t"><b>' + esc(S.me.name || MX.firstName() || "Student") + "</b><small>" + esc(S.role === "student" ? "Student" + (S.me.provider ? " · " + S.me.provider.charAt(0).toUpperCase() + S.me.provider.slice(1) : "") : "Admin") + "</small></div></div>" : "") +
@@ -530,7 +533,8 @@
     $(".top", app).innerHTML = '<button class="btn ghost icon menu-btn" id="menu" aria-label="Open menu">' + ico("menu") + '</button><div class="crumbs">' + crumbs.map(function (c, i) { return i < crumbs.length - 1 && Array.isArray(c) ? '<a href="#/' + c[1] + '">' + esc(c[0]) + "</a><span>/</span>" : "<span>" + esc(Array.isArray(c) ? c[0] : c) + "</span>"; }).join("") + '</div><div class="grow"></div>' + timerHtml();
     $("#menu").onclick = function () { app.classList.toggle("nav-open"); };
     $("#collapse").onclick = function () { localStorage.setItem("mxc_nav", collapsed ? "0" : "1"); renderShell(); };
-    $("#theme").onclick = function () { var n = theme === "light" ? "dark" : "light"; document.documentElement.setAttribute("data-theme", n); localStorage.setItem("mxc_theme", n); renderShell(); };
+    // the site's own theme switch: changing it here changes uzleeder.uz too (and the other way round)
+    $("#theme").onclick = function () { var n = theme === "light" ? "dark" : "light"; document.documentElement.setAttribute("data-theme", n); try { localStorage.setItem("uzleeder_theme", n); } catch (e) {} renderShell(); };
     $("#out").onclick = function () { logout(false); };
     clearInterval(tick); if (S.settings.timer && S.settings.timer.startedAt) { paintTimer(); tick = setInterval(paintTimer, 1000); }
   }

@@ -4,20 +4,34 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow"/>
-<meta name="theme-color" content="#0a0b10"/>
-<title>MAX'S CODE — From Learning to Engineering</title>
+<meta name="theme-color" content="#07090d"/>
+<title>Max’s Code — From Learning to Engineering · UzLeeder</title>
 <link rel="icon" type="image/svg+xml" href="/icon.svg"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/maxcode-app.css?v=5"/>
-<script>try{var t=localStorage.getItem("mxc_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/maxcode-app.css?v=7"/>
+<script>
+  // the same pre-paint step as uzleeder.uz: the Control Center design (cached by the site) and the site's theme
+  (function () {
+    var d = document.documentElement;
+    try {
+      var ds = JSON.parse(localStorage.getItem("uzleeder_design") || "null");
+      if (ds && ds.css) { var st = document.createElement("style"); st.id = "cmsDesign"; st.textContent = ds.css; document.head.appendChild(st); }
+      if (ds && /^https:\/\/fonts\.googleapis\.com\/css2\?/.test(ds.fontHref || "")) { var fl = document.createElement("link"); fl.rel = "stylesheet"; fl.href = ds.fontHref; document.head.appendChild(fl); }
+      var t = localStorage.getItem("uzleeder_theme");
+      if (t !== "light" && t !== "dark") t = ds && (ds.mode === "light" || ds.mode === "dark") ? ds.mode : window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      d.setAttribute("data-theme", t);
+    } catch (e) { d.setAttribute("data-theme", "dark"); }
+  })();
+</script>
 </head>
 <body>
 <div id="root"><div class="loading"><div class="spin"></div>Loading MAX'S CODE…</div></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 <script src="/maxcode-md.js?v=3"></script>
-<script src="/maxcode-app.js?v=6"></script>
-<script src="/maxcode-app-views.js?v=3"></script>
+<script src="/maxcode-app.js?v=7"></script>
+<script src="/maxcode-app-views.js?v=4"></script>
 </body>
 </html>
