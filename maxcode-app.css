@@ -482,3 +482,28 @@ html a.me:hover{background:var(--neu);box-shadow:var(--neu-out-s);text-decoratio
 .pf-bio{margin:12px 0 0;white-space:pre-wrap;color:var(--muted);font-size:13.5px}
 .pf-links{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:13px}
 .pf-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}.pf-dl dt{color:var(--faint)}.pf-dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+
+/* ===================== Monochrome preset — brushed silver on black with a girih line pattern =====================
+   Switched on by the Control Center: Design → Monochrome sets <html data-ds-preset="mono"> (cached for the next visit). */
+:root[data-ds-preset="mono"]{
+  --metal:linear-gradient(115deg,#8b919b 0%,#f4f5f7 17%,#a7adb6 33%,#ffffff 48%,#959ba5 63%,#e6e8ec 80%,#868c96 100%);
+  --metal-ink:#0b0c0f;
+  --girih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M33 33H87V87H33ZM60 22 98 60 60 98 22 60ZM60 0V22M120 60H98M60 120V98M0 60H22M0 0 33 33M120 0 87 33M120 120 87 87M0 120 33 87' fill='none' stroke='%23ffffff' stroke-opacity='.08' stroke-width='1.6'/%3E%3C/svg%3E");
+  --mark-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cpath d='M4 41 24 5l20 36' fill='none' stroke='%23000' stroke-width='7' stroke-miterlimit='10'/%3E%3Cpath d='M14 41 24 23l10 18' fill='none' stroke='%23000' stroke-width='5.5' stroke-miterlimit='10'/%3E%3C/svg%3E")}
+:root[data-ds-preset="mono"][data-theme="light"]{
+  --metal:linear-gradient(115deg,#2c3037 0%,#7d838d 20%,#3a3f47 38%,#9aa0aa 52%,#2f333a 68%,#6f7580 84%,#24272d 100%);
+  --metal-ink:#ffffff;
+  --girih:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M33 33H87V87H33ZM60 22 98 60 60 98 22 60ZM60 0V22M120 60H98M60 120V98M0 60H22M0 0 33 33M120 0 87 33M120 120 87 87M0 120 33 87' fill='none' stroke='%23000000' stroke-opacity='.06' stroke-width='1.6'/%3E%3C/svg%3E")}
+/* the girih line pattern behind the page and its bands */
+:root[data-ds-preset="mono"] :is(body,.section,.section-alt,.footer,.su-sec,.mc-main,.pol,.gate){background-image:var(--girih);background-size:120px 120px}
+:root[data-ds-preset="mono"] body{background-attachment:fixed}
+/* the Λ mark in brushed metal */
+:root[data-ds-preset="mono"] :is(.logo-mark,.brand-mark svg.logo-mark){background:var(--metal);-webkit-mask:var(--mark-mask) center/contain no-repeat;mask:var(--mark-mask) center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+:root[data-ds-preset="mono"] :is(.logo-mark,.brand-mark svg.logo-mark)>*{opacity:0}
+/* metal type for the brand word and the accent part of headlines */
+:root[data-ds-preset="mono"] :is(.logo-word .lee,.hero-title em,.mc-h1b,.gate-h span,.footer-cta-h){background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* primary actions as brushed-metal plates */
+:root[data-ds-preset="mono"] :is(.btn-primary,.nav-cta,.btn.primary,.mc-login,.pp-cta-go):not(#_){background:var(--metal);color:var(--metal-ink);border:1px solid rgba(255,255,255,.35);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.25),0 12px 26px -14px rgba(0,0,0,.85)}
+:root[data-ds-preset="mono"][data-theme="light"] :is(.btn-primary,.nav-cta,.btn.primary,.mc-login,.pp-cta-go):not(#_){text-shadow:0 -1px 0 rgba(0,0,0,.35);border-color:rgba(0,0,0,.25)}
+:root[data-ds-preset="mono"] :is(.btn-primary,.nav-cta,.btn.primary,.mc-login,.pp-cta-go):not(#_):hover{filter:brightness(1.07)}

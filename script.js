@@ -4606,6 +4606,8 @@ function applyDesign(d) {
   else if (fl) fl.remove();
   applySections(d.hide);
   const attrs = applyCustom(d.parts);
+  // Monochrome preset: the brushed-silver look (style.css, maxcode-app.css: data-ds-preset="mono")
+  if (d.preset === "mono") { attrs["data-ds-preset"] = "mono"; root.setAttribute("data-ds-preset", "mono"); } else root.removeAttribute("data-ds-preset");
   // favicon in the chosen colours (the Λ tile)
   const icon = $('link[rel="icon"][type="image/svg+xml"]') || $('link[rel="icon"]');
   const p = d.palette;
