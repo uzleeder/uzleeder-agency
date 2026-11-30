@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="/style.css?v=11.7"/>
-<link rel="stylesheet" href="/partner.css?v=6"/>
+<link rel="stylesheet" href="/partner.css?v=7"/>
 <script>
   // same pre-paint step as the homepage: Control Center design + saved theme, no colour flash
   (function () {
@@ -156,15 +156,20 @@
   <!-- CTA + APPLICATION -->
   <section class="su-sec" id="apply" aria-labelledby="ppApply">
     <div class="container">
-      <div class="pp-cta">
-        <div>
+      <div class="pp-cta pp-cta2">
+        <div class="pp-cta-main">
+          <p class="pp-cta-k">Partner Program</p>
           <h2 id="ppApply">Ready to demonstrate what you can contribute?</h2>
-          <p>Submitting an application does not guarantee acceptance. Please don't include passwords, financial credentials, identity numbers, home addresses or other unnecessary sensitive information.</p>
-          <p class="pp-cta-links"><a href="/partners/policy">Read the Partner Program Policy</a> · <a href="#conditions">Partnership conditions</a> · <a href="#privacy">Privacy notice</a> · <a href="/workspace/partners">Already applied? Track your application</a></p>
+          <p class="pp-cta-note"><span class="pp-cta-note-i" aria-hidden="true">!</span><span>Submitting an application does not guarantee acceptance. Please don't include passwords, financial credentials, identity numbers, home addresses or other unnecessary sensitive information.</span></p>
+          <nav class="pp-cta-links" aria-label="Read before you apply"><a href="/partners/policy">Partner Program Policy</a><a href="#conditions">Partnership conditions</a><a href="#privacy">Privacy notice</a></nav>
         </div>
-        <a class="btn btn-primary" href="/partners/apply" id="ppStart"><span>Start Your Application</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="pp-cta-side">
+          <p id="application" class="pp-avail" aria-live="polite"></p>
+          <a class="btn btn-primary pp-cta-go" href="/partners/apply" id="ppStart"><span>Start Your Application</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost pp-cta-track" href="/workspace/partners">Already applied? Track it</a>
+          <ul class="pp-cta-facts"><li><b>5</b><span>steps</span></li><li><b>~10</b><span>minutes</span></li><li><b>0</b><span>auto-approvals</span></li></ul>
+        </div>
       </div>
-      <p id="application" class="pp-avail" aria-live="polite"></p>
     </div>
   </section>
 
