@@ -266,3 +266,16 @@ body.mc-page{background:var(--neu)}
 .mc-page .btn-ghost{background:var(--neu)}
 .mc-page .mc-timeline::before{background:transparent;width:4px;border-radius:4px;box-shadow:var(--neu-in-s)}
 .mc-page .mc-dot{box-shadow:var(--neu-out-s)}
+
+/* ===================== Neo + glass — the public Max's Code page ===================== */
+.mc-page{--mx-glass:color-mix(in srgb,var(--neu) 58%,transparent);--mx-blur:blur(20px) saturate(150%)}
+body.mc-page{background:radial-gradient(900px 620px at 88% 0%,rgba(var(--accent-rgb),.14),transparent 62%),
+  radial-gradient(760px 560px at -8% 70%,rgba(124,149,255,.10),transparent 60%),var(--neu);background-attachment:fixed}
+.mc-page .mc-sub{background:color-mix(in srgb,var(--neu) 70%,transparent);border-top:1px solid var(--glass-line);border-bottom:1px solid var(--glass-line);box-shadow:none;-webkit-backdrop-filter:var(--mx-blur);backdrop-filter:var(--mx-blur)}
+.mc-page :is(.mc-card,.mc-highlights li,.mc-stages li,.mc-seq a,.mc-topics li,.mc-connected,.mc-follow-a){background:var(--glass-sheen) var(--mx-glass);border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:var(--mx-blur);backdrop-filter:var(--mx-blur);box-shadow:0 22px 48px -28px var(--neu-lo),inset 0 1px 0 var(--glass-hi)}
+.mc-page :is(.mc-card,.mc-seq a,.mc-follow-a):hover{border-color:rgba(var(--accent-rgb),.5);box-shadow:0 26px 54px -26px var(--neu-lo),inset 0 1px 0 var(--glass-hi);transform:translateY(-2px)}
+.mc-page .mc-stages li.is-cur{border-color:#f0a82a;box-shadow:0 22px 48px -28px var(--neu-lo),inset 0 0 0 1px #f0a82a}
+/* controls keep the neumorphic feel on a solid base */
+.mc-page :is(.mc-tagbtn,.mc-chip,.mc-lang,.btn-ghost,input[type=search],input[type=text],select,.mc-f-q){background-color:var(--neu)}
+.mc-page .mc-sub-links a.on{background:var(--neu)}

@@ -447,3 +447,23 @@ html .mx-load-orb{background:var(--neu);border-color:transparent;box-shadow:var(
 html .mx-load-bar{height:7px;border-radius:7px;background:var(--neu);box-shadow:var(--neu-in-s)}
 html .mx-load-bar i{border-radius:7px}
 html .or::before,html .or::after{background:transparent;height:2px;box-shadow:var(--neu-in-s)}
+
+/* ===================== Neo + glass — the Max's Code app =====================
+   Large surfaces are frosted glass with a clear edge (readable, like uzleeder.uz);
+   everything you press keeps the neumorphic raised / pressed feel from the layer above. */
+:root{--mx-glass:color-mix(in srgb,var(--neu) 58%,transparent);--mx-glass-strong:color-mix(in srgb,var(--neu) 74%,transparent);--mx-blur:blur(20px) saturate(150%)}
+html body{background:radial-gradient(900px 620px at 88% -8%,rgba(var(--accent-rgb),.16),transparent 62%),
+  radial-gradient(760px 560px at -8% 108%,rgba(124,149,255,.12),transparent 60%),var(--neu);background-attachment:fixed}
+html .app,html .main,html .view{background:transparent}
+html .gate{background:transparent}
+html .mx-load{background:transparent}
+html :is(.card,.part,.modal,.gate-card,.flash-face){background:var(--glass-sheen) var(--mx-glass);border:1px solid var(--glass-line);
+  -webkit-backdrop-filter:var(--mx-blur);backdrop-filter:var(--mx-blur);box-shadow:0 22px 48px -28px var(--neu-lo),inset 0 1px 0 var(--glass-hi)}
+html .card.flat{background:color-mix(in srgb,var(--neu) 40%,transparent);box-shadow:var(--neu-in-s);border-color:transparent}
+html .side{background:var(--mx-glass-strong);border-right:1px solid var(--glass-line);-webkit-backdrop-filter:var(--mx-blur);backdrop-filter:var(--mx-blur);box-shadow:none}
+html .top{background:var(--mx-glass);border-bottom:1px solid var(--glass-line);-webkit-backdrop-filter:var(--mx-blur);backdrop-filter:var(--mx-blur);box-shadow:none}
+html .brand{background:var(--glass-sheen) var(--mx-glass);border:1px solid var(--glass-line);box-shadow:0 14px 30px -22px var(--neu-lo),inset 0 1px 0 var(--glass-hi)}
+html .gate-soon{background:color-mix(in srgb,var(--mc-term,#3fb950) 10%,transparent);border:1px solid color-mix(in srgb,var(--mc-term,#3fb950) 40%,transparent);box-shadow:none}
+/* controls stay solid so their soft shadows read on top of the glass */
+html :is(.btn:not(.ghost):not(.primary),.input,select.input,textarea.input,.lang-sw,.top-tools .theme-sw,.demo-box,.chip){background-color:var(--neu)}
+html .nav a[aria-current=page]{background:var(--neu)}
