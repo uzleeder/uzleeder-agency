@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://uzleeder.uz/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uzleeder.uz/en"/>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://uzleeder.uz/en</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uzleeder.uz/en"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://uzleeder.uz/uz</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uzleeder.uz/en"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://uzleeder.uz/ru</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uzleeder.uz/en"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://uzleeder.uz/fa</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uzleeder.uz/en"/>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://uzleeder.uz/ar</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://uzleeder.uz/en"/>
@@ -74,37 +74,37 @@
   </url>
   <url>
     <loc>https://uzleeder.uz/vision</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uzleeder.uz/partners</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uzleeder.uz/partners/policy</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uzleeder.uz/startups</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://uzleeder.uz/startups/t-port</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://uzleeder.uz/startups/caiber-learn</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

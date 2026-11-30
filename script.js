@@ -672,7 +672,7 @@ const i18n = {
   "mcs_tag": "Learn. Build. Share. Evolve.",
   "nav_vision": "Vision",
   "pf1x": "products shipped — {live} live, {ready} ready to deploy",
-  "pf6": "startup projects & research directions — see Startups →",
+  "pf6": "startups — see Startups →",
   "nav_partners": "Partners",
   "nav_startups": "Startups",
   "su_eyebrow": "UzLeeder Ventures",
@@ -1375,7 +1375,7 @@ const i18n = {
   "mcs_tag": "O‘rgan. Qur. Ulash. Rivojlan.",
   "nav_vision": "Vizyon",
   "pf1x": "ta mahsulot topshirilgan — {live} tasi ishlab turibdi, {ready} tasi deploy'ga tayyor",
-  "pf6": "ta startap va tadqiqot yo'nalishi — Startaplar sahifasida →",
+  "pf6": "ta startap — Startaplar sahifasida →",
   "nav_partners": "Hamkorlar",
   "nav_startups": "Startaplar",
   "su_eyebrow": "UzLeeder Ventures",
@@ -2078,7 +2078,7 @@ const i18n = {
   "mcs_tag": "Learn. Build. Share. Evolve.",
   "nav_vision": "Видение",
   "pf1x": "продуктов запущено — {live} работают, {ready} готовы к развёртыванию",
-  "pf6": "стартап-проекты и исследовательские направления — на странице «Стартапы» →",
+  "pf6": "стартапа — на странице «Стартапы» →",
   "nav_partners": "Партнёры",
   "nav_startups": "Стартапы",
   "su_eyebrow": "UzLeeder Ventures",
@@ -2781,7 +2781,7 @@ const i18n = {
   "mcs_tag": "Learn. Build. Share. Evolve.",
   "nav_vision": "چشم‌انداز",
   "pf1x": "محصول تحویل‌شده — {live} فعال، {ready} آمادهٔ استقرار",
-  "pf6": "پروژهٔ استارتاپی و مسیر پژوهشی — در صفحهٔ استارتاپ‌ها ←",
+  "pf6": "استارتاپ — در صفحهٔ استارتاپ‌ها ←",
   "nav_partners": "همکاران",
   "nav_startups": "استارتاپ‌ها",
   "su_eyebrow": "UzLeeder Ventures",
@@ -3484,7 +3484,7 @@ const i18n = {
   "mcs_tag": "Learn. Build. Share. Evolve.",
   "nav_vision": "الرؤية",
   "pf1x": "منتجات مُسلَّمة — {live} قيد التشغيل و{ready} جاهزة للنشر",
-  "pf6": "مشاريع ناشئة ومسارات بحثية — في صفحة الشركات الناشئة ←",
+  "pf6": "شركات ناشئة — في صفحة الشركات الناشئة ←",
   "nav_partners": "الشركاء",
   "nav_startups": "الشركات الناشئة",
   "su_eyebrow": "UzLeeder Ventures",
@@ -3921,7 +3921,7 @@ function loadVentureCount() {
     .then(r => (r.ok ? r.json() : null)).then(j => {
       if (!j || !Array.isArray(j.startups)) return;
       startupList = j.startups.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
-      ventureCount = window.SU ? SU.visible(startupList).length : startupList.length;
+      ventureCount = (window.SU ? SU.visible(startupList) : startupList).filter(v => v && v.status !== "exploring").length;   // research directions are not counted as startups
       updateProof(); renderStartups();
     }).catch(() => { /* keep the built-in cards and number */ });
 }

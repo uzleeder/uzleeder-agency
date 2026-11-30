@@ -405,7 +405,7 @@ function loadVentureCount() {
     .then(r => (r.ok ? r.json() : null)).then(j => {
       if (!j || !Array.isArray(j.startups)) return;
       startupList = j.startups.slice().sort((a, b) => (a.order || 0) - (b.order || 0));
-      ventureCount = window.SU ? SU.visible(startupList).length : startupList.length;
+      ventureCount = (window.SU ? SU.visible(startupList) : startupList).filter(v => v && v.status !== "exploring").length;   // research directions are not counted as startups
       updateProof(); renderStartups();
     }).catch(() => { /* keep the built-in cards and number */ });
 }

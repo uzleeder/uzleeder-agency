@@ -60,7 +60,7 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
 
   // 1–4 · draft from the venture record; nothing is verified automatically
   let c = (await W("certs.create", { startupId: tport.id, type: "venture", lang: "en" })).json.certificate;
-  check("draft prefilled from the venture record", c.status === "draft" && c.fields.ventureName === "T-Port" && c.fields.representative === "Max" && c.fields.stage === "research", c);
+  check("draft prefilled from the venture record", c.status === "draft" && c.fields.ventureName === "T-Port" && c.fields.representative === "Mehriddin Muhammad Al-Akbar (Max)" && c.fields.stage === "beta", c);
   check("submitted information is not marked verified", Object.values(c.claims).every(x => x.status !== "verified") && c.claims.ventureName.status === "submitted");
   c = (await W("certs.save", { id: c.id, rev: c.rev, fields: { representative: "Mekhriddin Abdualim", market: "Uzbekistan" } })).json.certificate;
   check("gaps list the unverified claims", c.gaps.filter(g => !g.optional).length === 3 && c.gaps.some(g => g.field === "market" && g.optional), c.gaps);
@@ -105,7 +105,7 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   // 10–12 · public verification
   const code = c.verifyUrl.split("c=")[1];
   const pv1 = (await V(c.number, code)).json;
-  check("public verification: found, issued, approved fields", pv1.found && pv1.status === "issued" && pv1.issuer === "UzLeeder" && pv1.ventureName === "T-Port" && pv1.representative === "Mekhriddin Abdualim" && pv1.stage === "research", pv1);
+  check("public verification: found, issued, approved fields", pv1.found && pv1.status === "issued" && pv1.issuer === "UzLeeder" && pv1.ventureName === "T-Port" && pv1.representative === "Mekhriddin Abdualim" && pv1.stage === "beta", pv1);
   const leaked = ["claims", "audit", "notes", "pdf", "verifyCode", "snapshot", "infoRequests", "startupId", "review", "createdBy", "issuedBy"].filter(k => k in pv1);
   check("public verification exposes no private fields", !leaked.length && !JSON.stringify(pv1).includes(code), leaked);
   const wrong = (await V(c.number, "ABCDEFGHJK")).json, unknown = (await V("UZL-VRC-" + year + "-009999", code)).json;

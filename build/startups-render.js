@@ -70,6 +70,8 @@
     o = o || {};
     var tag = o.h1 ? "h1" : "h3";
     var b = v.brand, parts = brandParts(v);
+    // Older T-Port records may still carry the deck version as a separate wordmark part.
+    if (v.slug === "t-port") parts = parts.filter(function (p) { return String(p.t).trim() !== "2.0"; });
     var col = { fg: hex(b.fg) || "#f2f4f8", a1: hex(b.a1) || "#f0384e", a2: hex(b.a2) || hex(b.a1) || "#f0384e" };
     var logo = safeUrl(v.logo);
     // parts are separated by a space unless a part is glued to the previous one (T + -PORT → T-PORT)
@@ -135,7 +137,7 @@
     var rm = (v.roadmap || []).filter(function (r) { return r && tx(r.title, lang); });
     var head = brandParts(v).length ? brandTile(v, lang, { h1: true }) : '<div class="su-d-plain">' + mark(v) + "<h1>" + esc(v.name) + "</h1></div>";
     return '<a class="su-back" href="/startups" data-su-link=""><span aria-hidden="true">← </span>' + esc(t("back", lang)) + "</a>" +
-      '<header class="su-page-head">' + head +
+      '<header class="su-page-head" data-venture="' + esc(v.slug) + '">' + head +
       '<div class="su-page-meta">' + statusPill(v.status, lang) + '<span class="su-cat">' + esc(t("cat_" + cat, lang)) + "</span>" + (teamLine(v, lang) ? '<span class="su-role">' + esc(teamLine(v, lang)) + "</span>" : "") + "</div>" +
       (tx(v.tagline, lang) ? '<p class="su-page-tag">' + esc(tx(v.tagline, lang)) + "</p>" : "") +
       '<div class="su-card-f su-page-acts">' + actions(v, lang, { allLinks: true }) + "</div></header>" +
