@@ -30,7 +30,7 @@
     check: "M5 12l5 5 9-10", x: "M6 6l12 12M18 6L6 18", search: "M11 18a7 7 0 110-14 7 7 0 010 14zM21 21l-5-5", copy: "M9 9h11v11H9zM5 15H4V4h11v1", star: "M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.3l1-6.2L3 9.7l6.2-.9z",
     download: "M12 4v11M7 10l5 5 5-5M5 20h14", upload: "M12 20V9M7 14l5-5 5 5M5 4h14", clock: "M12 21a9 9 0 110-18 9 9 0 010 18zM12 7v5l3 2", flame: "M12 3c2 4 6 5 6 10a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 1-8z",
     menu: "M4 6h16M4 12h16M4 18h16", collapse: "M15 6l-6 6 6 6", sun: "M12 17a5 5 0 100-10 5 5 0 000 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",
-    moon: "M21 13A9 9 0 1111 3a7 7 0 0010 10z", logout: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11", arrow: "M5 12h14M13 6l6 6-6 6", back: "M19 12H5M11 6l-6 6 6 6", target: "M12 21a9 9 0 110-18 9 9 0 010 18zM12 16a4 4 0 110-8 4 4 0 010 8zM12 13a1 1 0 110-2 1 1 0 010 2z",
+    moon: "M21 13A9 9 0 1111 3a7 7 0 0010 10z", profile: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0", logout: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11", arrow: "M5 12h14M13 6l6 6-6 6", back: "M19 12H5M11 6l-6 6 6 6", target: "M12 21a9 9 0 110-18 9 9 0 010 18zM12 16a4 4 0 110-8 4 4 0 010 8zM12 13a1 1 0 110-2 1 1 0 010 2z",
     book: "M4 4h6a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6a3 3 0 00-3 3v13a2 2 0 012-2h7z", refresh: "M20 11a8 8 0 10-2.3 5.7M20 4v7h-7", printer: "M6 9V3h12v6M6 18H4v-7h16v7h-2M6 14h12v7H6z", link: "M10 14l4-4M8 10l-2 2a3 3 0 004 4l2-2M16 14l2-2a3 3 0 00-4-4l-2 2", github: "M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1-.3-3.4 1.3a11.5 11.5 0 00-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
   };
   var ico = MX.ico = function (n, cls) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (cls ? ' class="' + cls + '"' : "") + '><path d="' + (P[n] || P.plus) + '"/></svg>'; };
@@ -54,7 +54,7 @@
   var UZ = {
     "Overview": "Umumiy ko‘rinish", "Learning Roadmap": "O‘quv yo‘l xaritasi", "Courses": "Kurslar", "Video Lessons": "Video darslar",
     "Coding Lab": "Kod laboratoriyasi", "Projects": "Loyihalar", "My Journals": "Kundaliklarim", "Code Snippets": "Kod parchalari",
-    "Vocabulary": "Lug‘at", "Assessments": "Baholashlar", "Progress Analytics": "Rivojlanish tahlili", "Resources": "Manbalar", "Settings": "Sozlamalar",
+    "Vocabulary": "Lug‘at", "Assessments": "Baholashlar", "Progress Analytics": "Rivojlanish tahlili", "Resources": "Manbalar", "Settings": "Sozlamalar", "My profile": "Mening profilim",
     "Collapse sidebar": "Yon panelni yig‘ish", "Switch theme": "Mavzuni almashtirish", "Sign out": "Chiqish", "Open menu": "Menyuni ochish",
     "Student": "Talaba", "Demo": "Demo", "by UzLeeder": "UzLeeder loyihasi", "Language": "Til",
     "Learning Today.": "Bugun o‘rganaman.", "Engineering Tomorrow.": "Ertaga quraman.",
@@ -449,12 +449,17 @@
 
   /* ---------- shell + router ---------- */
   MX.NAV = [["overview", "Overview"], ["roadmap", "Learning Roadmap"], ["courses", "Courses"], ["videos", "Video Lessons"], ["lab", "Coding Lab"], ["projects", "Projects"], ["journals", "My Journals"],
-    ["snippets", "Code Snippets"], ["vocab", "Vocabulary"], ["assess", "Assessments"], ["analytics", "Progress Analytics"], ["resources", "Resources"], ["settings", "Settings"]];
+    ["snippets", "Code Snippets"], ["vocab", "Vocabulary"], ["assess", "Assessments"], ["analytics", "Progress Analytics"], ["resources", "Resources"], ["settings", "Settings"], ["profile", "My profile"]];
   var SECTION_OF = { course: "courses", chapter: "courses", lesson: "videos", exercise: "lab", project: "projects", journal: "journals", take: "assess", result: "assess" };
   function parseRoute() { var h = location.hash.replace(/^#\/?/, "").split("/"); return { name: h[0] || "overview", id: decodeURIComponent(h[1] || ""), sub: decodeURIComponent(h[2] || "") }; }
   MX.go = function (path) { location.hash = "#/" + path; };
   // the name used in greetings: the student's first name, or Max for the owner
-  MX.firstName = function () { var me = S.me || {}; if (S.role !== "student") return "Max"; return String(me.name || "").trim().split(/\s+/)[0] || String(me.email || "").split("@")[0] || ""; };
+  MX.profile = function () { return (S.settings && S.settings.profile) || {}; };
+  MX.displayName = function () { var me = S.me || {}; return MX.profile().name || me.name || (S.role === "student" ? String(me.email || "").split("@")[0] : "Max") || "Student"; };
+  MX.AVATAR = { accent: "var(--accent)", blue: "#3b82f6", green: "#22a35a", violet: "#8b5cf6", amber: "#e0952a", pink: "#e0457b" };
+  MX.avatarColor = function () { return MX.AVATAR[MX.profile().color] || MX.AVATAR.accent; };
+  MX.firstName = function () { if (MX.profile().name) return String(MX.profile().name).trim().split(/\s+/)[0];
+     var me = S.me || {}; if (S.role !== "student") return "Max"; return String(me.name || "").trim().split(/\s+/)[0] || String(me.email || "").split("@")[0] || ""; };
   /* ---------- sign-in: students with Google / Apple (Supabase Auth), the admin with the password → admin panel ---------- */
   var SB = MX.SB = { client: null, cfg: null, providers: {} };
   function loadScript(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = function () { rej(new Error("Could not load " + src)); }; document.head.appendChild(s); }); }
@@ -620,8 +625,8 @@
     var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
     $(".side", app).innerHTML = brand() + '<nav class="nav">' +
       MX.NAV.map(function (n, i) { return (i === 12 ? '<div class="sep"></div>' : "") + '<a href="#/' + n[0] + '"' + (sec === n[0] ? ' aria-current="page"' : "") + ' title="' + esc(L(n[1])) + '">' + ico(n[0]) + "<span>" + esc(L(n[1])) + "</span></a>"; }).join("") +
-      '</nav>' + (S.me ? '<div class="me" title="' + esc(S.me.email || S.me.name || "") + '">' + (S.me.avatar ? '<img src="' + esc(S.me.avatar) + '" alt="" referrerpolicy="no-referrer">' : '<span class="me-i">' + esc((MX.firstName() || "?").charAt(0).toUpperCase()) + "</span>") +
-        '<div class="me-t"><b>' + esc(S.me.name || MX.firstName() || "Student") + "</b><small>" + esc(S.role === "student" ? L("Student") + (S.me.provider ? " · " + S.me.provider.charAt(0).toUpperCase() + S.me.provider.slice(1) : "") : "Admin") + "</small></div></div>" : "") +
+      '</nav>' + (S.me ? '<a class="me" href="#/profile" title="' + esc(L("My profile")) + '">' + (S.me.avatar && !MX.profile().name ? '<img src="' + esc(S.me.avatar) + '" alt="" referrerpolicy="no-referrer">' : '<span class="me-i" style="background:' + MX.avatarColor() + '">' + esc((MX.displayName() || "?").charAt(0).toUpperCase()) + "</span>") +
+        '<div class="me-t"><b>' + esc(MX.displayName()) + "</b><small>" + esc(S.role === "student" ? L("Student") + (S.me.provider ? " · " + S.me.provider.charAt(0).toUpperCase() + S.me.provider.slice(1) : "") : "Admin") + "</small></div></a>" : "") +
       '<div class="side-foot"><button class="btn ghost icon" id="collapse" title="' + L("Collapse sidebar") + '" aria-label="' + L("Collapse sidebar") + '">' + ico("collapse") + '</button><button class="btn ghost icon" id="signout" title="' + L("Sign out") + '" aria-label="' + L("Sign out") + '">' + ico("logout") + "</button></div>";
     var crumbs = (MX.titles[S.route.name] || function () { return [MX.NAV.find(function (n) { return n[0] === sec; }) ? MX.NAV.find(function (n) { return n[0] === sec; })[1] : ""]; })(S.route);
     $(".top", app).innerHTML = '<button class="btn ghost icon menu-btn" id="menu" aria-label="' + L("Open menu") + '">' + ico("menu") + '</button><div class="crumbs">' + crumbs.map(function (c, i) { return i < crumbs.length - 1 && Array.isArray(c) ? '<a href="#/' + c[1] + '">' + esc(L(c[0])) + "</a><span>/</span>" : "<span>" + esc(L(Array.isArray(c) ? c[0] : c)) + "</span>"; }).join("") + '</div><div class="grow"></div>' + timerHtml() + '<div class="top-tools">' + langSwitch() + themeBtn() + "</div>";

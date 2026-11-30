@@ -467,3 +467,18 @@ html .gate-soon{background:color-mix(in srgb,var(--mc-term,#3fb950) 10%,transpar
 /* controls stay solid so their soft shadows read on top of the glass */
 html :is(.btn:not(.ghost):not(.primary),.input,select.input,textarea.input,.lang-sw,.top-tools .theme-sw,.demo-box,.chip){background-color:var(--neu)}
 html .nav a[aria-current=page]{background:var(--neu)}
+
+/* the person block at the bottom of the sidebar opens My profile */
+html a.me{color:inherit;text-decoration:none;border-radius:14px;transition:box-shadow .18s,background .18s}
+html a.me:hover{background:var(--neu);box-shadow:var(--neu-out-s);text-decoration:none}
+/* My profile page */
+.pf-colors{display:flex;gap:10px;flex-wrap:wrap}
+.pf-color{width:30px;height:30px;border-radius:50%;border:0;cursor:pointer;box-shadow:var(--neu-out-s);outline-offset:3px}
+.pf-color[aria-checked=true]{outline:2px solid var(--text)}
+.pf-card .pf-top{display:flex;align-items:center;gap:14px}
+.pf-av{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 26px var(--display);box-shadow:var(--neu-out-s),inset 0 1px 0 rgba(255,255,255,.25)}
+.pf-id{display:grid;gap:3px;min-width:0}.pf-id b{font-size:18px}.pf-id span{color:var(--muted);font-size:13px}
+.pf-goal{margin:14px 0 0;font-size:13.5px}.pf-goal b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.pf-bio{margin:12px 0 0;white-space:pre-wrap;color:var(--muted);font-size:13.5px}
+.pf-links{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:13px}
+.pf-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:13px}.pf-dl dt{color:var(--faint)}.pf-dl dd{margin:0;font-weight:600;overflow-wrap:anywhere}

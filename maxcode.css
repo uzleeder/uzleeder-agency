@@ -279,3 +279,8 @@ body.mc-page{background:radial-gradient(900px 620px at 88% 0%,rgba(var(--accent-
 /* controls keep the neumorphic feel on a solid base */
 .mc-page :is(.mc-tagbtn,.mc-chip,.mc-lang,.btn-ghost,input[type=search],input[type=text],select,.mc-f-q){background-color:var(--neu)}
 .mc-page .mc-sub-links a.on{background:var(--neu)}
+/* the site-wide glass control rule is very specific; :not(#_) lets the soft (neumorphic) controls win on this page */
+.mc-page :is(.mc-lang,.mc-tagbtn,a.mc-chip,.mc-f input,.mc-f select):not(#_){background:var(--neu);border-color:transparent;box-shadow:var(--neu-out-s)}
+.mc-page :is(.mc-lang,.mc-f input,.mc-f select):not(#_){box-shadow:var(--neu-in-s)}
+.mc-page :is(.mc-tagbtn,a.mc-chip):not(#_):hover{box-shadow:var(--neu-out);background:var(--neu)}
+.mc-page .mc-tagbtn:not(#_):is([aria-pressed=true],.on){box-shadow:var(--neu-in-s);color:var(--accent)}

@@ -704,6 +704,61 @@
     $("#seed").onclick = function (e) { e.target.disabled = true; MX.api("ln.seed").then(function (j) { var n = Object.keys(j.added).reduce(function (a, k) { return a + j.added[k]; }, 0); MX.toast(n ? "Restored " + n + " starter records." : "Nothing was missing.", "ok"); return MX.reload(); }).catch(function (err) { MX.toast(err.message, "err"); e.target.disabled = false; }); };
   };
 
+  /* ---------- My profile: what the student shows about themselves, with a live preview ---------- */
+  TT.profile = function () { return [MX.L("My profile")]; };
+  V.profile = function (v) {
+    var p = MX.profile(), me = S.me || {}, LEVELS = [["beginner", "Beginner"], ["intermediate", "Intermediate"], ["advanced", "Advanced"]];
+    var COLORS = Object.keys(MX.AVATAR);
+    var provider = me.provider ? me.provider.charAt(0).toUpperCase() + me.provider.slice(1) : (S.role === "student" ? "Student" : "Admin password");
+    var field = function (id, label, value, attrs, hint) { return '<div class="field"><label for="' + id + '">' + label + '</label><input class="input" id="' + id + '" value="' + esc(value || "") + '"' + (attrs || "") + ">" + (hint ? '<span class="hint">' + hint + "</span>" : "") + "</div>"; };
+    v.innerHTML = head("Profile", MX.L("My profile"), "How you appear in Max’s Code. Only you can see your learning space." + (S.demo ? " <b>Demo:</b> changes stay in this tab." : "")) +
+      '<div class="grid g-side"><div class="card"><h2>Edit profile</h2><div class="form">' +
+        field("pfName", "Display name", p.name || me.name || "", ' maxlength="60" autocomplete="name"', "Used in the sidebar and greetings.") +
+        field("pfHead", "Headline", p.headline, ' maxlength="100" placeholder="e.g. Learning Python to build AI tools"') +
+        '<div class="field"><label for="pfLevel">Level</label><select class="input" id="pfLevel">' + LEVELS.map(function (l) { return '<option value="' + l[0] + '"' + ((p.level || "beginner") === l[0] ? " selected" : "") + ">" + l[1] + "</option>"; }).join("") + "</select></div>" +
+        field("pfCity", "City", p.city, ' maxlength="60" placeholder="e.g. Tashkent"') +
+        '<div class="field" style="grid-column:1/-1"><label for="pfGoal">Learning goal</label><input class="input" id="pfGoal" maxlength="200" value="' + esc(p.goal || "") + '" placeholder="e.g. Finish the Python track and ship my first project"></div>' +
+        '<div class="field" style="grid-column:1/-1"><label for="pfBio">About me</label><textarea class="input" id="pfBio" rows="4" maxlength="600" placeholder="A few words about you and why you are learning.">' + esc(p.bio || "") + "</textarea></div>" +
+        field("pfGh", "GitHub", p.github, ' maxlength="40" placeholder="username" autocapitalize="none" spellcheck="false"') +
+        field("pfTg", "Telegram", p.telegram, ' maxlength="40" placeholder="username" autocapitalize="none" spellcheck="false"') +
+        '<div class="field" style="grid-column:1/-1"><label for="pfWeb">Website</label><input class="input" id="pfWeb" type="url" maxlength="300" value="' + esc(p.website || "") + '" placeholder="https://"></div>' +
+        '<div class="field" style="grid-column:1/-1"><label>Avatar colour</label><div class="pf-colors" role="radiogroup" aria-label="Avatar colour">' + COLORS.map(function (c) {
+          return '<button type="button" class="pf-color" role="radio" data-color="' + c + '" aria-checked="' + ((p.color || "accent") === c) + '" aria-label="' + c + '" style="background:' + MX.AVATAR[c] + '"></button>'; }).join("") + "</div></div>" +
+      '</div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn primary" id="pfSave">' + ico("check") + "Save profile</button></div></div>" +
+      '<div class="stack"><div class="card pf-card" id="pfPreview"></div>' +
+        '<div class="card"><h2>Account</h2><dl class="pf-dl"><dt>Signed in with</dt><dd>' + esc(provider) + "</dd>" + (me.email ? "<dt>Email / handle</dt><dd>" + esc(me.email) + "</dd>" : "") + "<dt>Role</dt><dd>" + esc(S.role === "student" ? "Student" : "Admin") + "</dd></dl>" +
+        '<p class="small faint" style="margin:10px 0 0">Your sign-in account is managed by ' + esc(provider === "Demo" ? "the public demo" : provider) + ". This page only changes how you appear here.</p></div></div></div>";
+    var color = p.color || "accent";
+    function val(id) { return $("#" + id).value.trim(); }
+    function preview() {
+      var name = val("pfName") || "Student", lvl = $("#pfLevel").value, links = [];
+      var gh = val("pfGh").replace(/^@+/, ""), tg = val("pfTg").replace(/^@+/, ""), web = val("pfWeb");
+      if (gh) links.push('<a href="https://github.com/' + encodeURIComponent(gh) + '" target="_blank" rel="noopener">GitHub · ' + esc(gh) + "</a>");
+      if (tg) links.push('<a href="https://t.me/' + encodeURIComponent(tg) + '" target="_blank" rel="noopener">Telegram · @' + esc(tg) + "</a>");
+      if (/^https?:\/\//i.test(web)) links.push('<a href="' + esc(web) + '" target="_blank" rel="noopener">' + esc(web.replace(/^https?:\/\//i, "").replace(/\/$/, "")) + "</a>");
+      $("#pfPreview").innerHTML = '<div class="pf-top"><span class="pf-av" style="background:' + MX.AVATAR[color] + '">' + esc(name.charAt(0).toUpperCase()) + '</span><div class="pf-id"><b>' + esc(name) + "</b>" +
+        (val("pfHead") ? "<span>" + esc(val("pfHead")) + "</span>" : '<span class="faint">Add a headline</span>') + "</div></div>" +
+        '<div class="chips" style="margin:12px 0 0"><span class="pill info">' + esc(LEVELS.filter(function (l) { return l[0] === lvl; })[0][1]) + "</span>" + (val("pfCity") ? '<span class="chip">' + esc(val("pfCity")) + "</span>" : "") + "</div>" +
+        (val("pfGoal") ? '<p class="pf-goal"><b>Goal</b> ' + esc(val("pfGoal")) + "</p>" : "") +
+        (val("pfBio") ? '<p class="pf-bio">' + esc(val("pfBio")) + "</p>" : "") +
+        (links.length ? '<div class="pf-links">' + links.join("") + "</div>" : "");
+    }
+    v.addEventListener("input", function (e) { if (e.target.closest(".form")) preview(); });
+    $("#pfLevel").onchange = preview;
+    $$(".pf-color", v).forEach(function (b) { b.onclick = function () { color = b.dataset.color; $$(".pf-color", v).forEach(function (x) { x.setAttribute("aria-checked", String(x === b)); }); preview(); }; });
+    preview();
+    $("#pfSave").onclick = function () {
+      var web = val("pfWeb");
+      if (web && !/^https?:\/\/[^\s"'<>]+$/i.test(web)) return MX.toast("The website must start with https://", "err");
+      var b = $("#pfSave"); b.disabled = true;
+      MX.saveSettings({ profile: { name: val("pfName"), headline: val("pfHead"), level: $("#pfLevel").value, city: val("pfCity"), goal: val("pfGoal"), bio: $("#pfBio").value.trim(),
+        github: val("pfGh"), telegram: val("pfTg"), website: web, color: color } }, !!S.demo).then(function () {
+        if (!S.demo) MX.toast("Profile saved.", "ok");
+        b.disabled = false; MX.render();
+      }).catch(function () { b.disabled = false; });
+    };
+  };
+
   V.notfound = function (v) { v.innerHTML = empty("Not found", "This page or record does not exist (it may have been deleted).", '<a class="btn" href="#/overview">Go to Overview</a>'); };
 
   // study reminder (only while the tab is open; Notification permission asked from Settings)

@@ -1517,3 +1517,29 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 [dir="rtl"] .eco-tile:hover .eco-go{transform:scaleX(-1) translateX(3px)}
 @media (max-width:1000px){.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.eco-grid{grid-template-columns:1fr}}
+
+/* ===== v12.3 · footer in neo + glass: glass tiles, soft raised / pressed controls ===== */
+.footer{--neu:#141821;--neu-hi:rgba(255,255,255,.05);--neu-lo:rgba(0,0,0,.6);
+  background:radial-gradient(900px 520px at 85% 0%,rgba(var(--accent-rgb),.14),transparent 62%),radial-gradient(700px 480px at 0% 100%,rgba(124,149,255,.10),transparent 60%),var(--neu)}
+:root[data-theme="light"] .footer{--neu:#e8ecf2;--neu-hi:#ffffff;--neu-lo:#c4cbd7}
+.footer{--neu-out:7px 7px 16px var(--neu-lo),-6px -6px 14px var(--neu-hi);--neu-out-s:4px 4px 9px var(--neu-lo),-4px -4px 9px var(--neu-hi);
+  --neu-in:inset 4px 4px 9px var(--neu-lo),inset -4px -4px 9px var(--neu-hi);--neu-in-s:inset 3px 3px 6px var(--neu-lo),inset -3px -3px 6px var(--neu-hi)}
+/* glass: the ecosystem tiles */
+.footer .eco-tile{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 55%),color-mix(in srgb,var(--neu) 55%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 20%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:0 20px 44px -28px var(--neu-lo),inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-theme="light"] .footer .eco-tile{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.3) 60%),color-mix(in srgb,var(--neu) 50%,transparent);border-color:rgba(255,255,255,.9)}
+.footer .eco-tile:hover{border-color:rgba(var(--accent-rgb),.55);box-shadow:0 26px 52px -26px var(--neu-lo),inset 0 1px 0 rgba(255,255,255,.16)}
+/* neumorphic: icon badges pressed in, social buttons / languages / back-to-top raised */
+.footer .eco-ico{background:var(--neu);border-color:transparent;box-shadow:var(--neu-in-s)}
+.footer .footer-social a:not(#_){background:var(--neu);border-color:transparent;border-radius:12px;box-shadow:var(--neu-out-s)}
+.footer .footer-social a:not(#_):hover{box-shadow:var(--neu-out);color:var(--accent);border-color:transparent}
+.footer .footer-social a:not(#_):active{box-shadow:var(--neu-in-s);transform:none}
+.footer .footer-langs{gap:2px;padding:4px;border-radius:999px;background:var(--neu);box-shadow:var(--neu-in-s)}
+.footer .footer-langs a{padding:5px 9px;border-radius:999px;line-height:1}
+.footer .footer-langs a.on{color:var(--accent);background:var(--neu);box-shadow:var(--neu-out-s)}
+.footer .to-top{background:var(--neu);border-color:transparent;box-shadow:var(--neu-out-s)}
+.footer .to-top:hover{box-shadow:var(--neu-out);border-color:transparent}
+.footer .to-top:active{box-shadow:var(--neu-in-s)}
+.footer .footer-base{border-top:0;box-shadow:inset 0 2px 0 -1px var(--neu-hi),inset 0 1px 0 var(--neu-lo)}
+.footer .footer-base .footer-emblem{padding:4px;border-radius:50%;background:var(--neu);box-shadow:var(--neu-out-s)}

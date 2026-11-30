@@ -121,6 +121,14 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   check("same Telegram account → same private space", (await TS({ action: "ln.load" })).json.data.journal.some(j => j.title === "Telegram note") && (await call(login, { provider: "telegram", auth: signTg(tgUser) })).json.token !== TL.json.token);
   const tampered = TL.json.token.replace(/\.([^.]+)\./, (m, p) => "." + Buffer.from(JSON.stringify(Object.assign(JSON.parse(Buffer.from(p, "base64").toString()), { uid: UID }))).toString("base64").replace(/=+$/, "") + ".");
   check("edited student token (other uid) → 401", (await call(wsApi, { action: "ln.load" }, { authorization: "Bearer " + tampered })).status === 401);
+  // My profile: saved in the student's own settings, every field cleaned
+  const PF = await TS({ action: "ln.settings", settings: { profile: { name: "  Aziza  ", headline: "Learning Python", level: "advanced", color: "violet", github: "@aziza-dev!", telegram: "@aziza_t", website: "javascript:alert(1)", bio: "Hi", evil: "<x>" } } });
+  const pf = PF.json && PF.json.settings && PF.json.settings.profile;
+  check("profile saves for a student", PF.status === 200 && pf.name === "Aziza" && pf.headline === "Learning Python" && pf.level === "advanced" && pf.color === "violet" && pf.bio === "Hi", PF.json);
+  check("profile cleans handles, drops unsafe links and unknown fields", pf && pf.github === "aziza-dev" && pf.telegram === "aziza_t" && pf.website === "" && !("evil" in pf), pf);
+  check("profile: unknown level/colour fall back", (await TS({ action: "ln.settings", settings: { profile: { name: "A", level: "god", color: "neon" } } })).json.settings.profile.level === "beginner");
+  check("profile stays when other settings change", (await TS({ action: "ln.settings", settings: { dailyMinutes: 45 } })).json.settings.profile.name === "A");
+  check("profile is private to that student", !((await W({ action: "ln.load" })).json.data.settings.profile || {}).name);
   const signed = signTg(tgUser);
   delete process.env.TELEGRAM_LOGIN_BOT_TOKEN;
   check("Telegram login switched off without a bot → 503", (await call(login, { provider: "telegram", auth: signed })).status === 503);

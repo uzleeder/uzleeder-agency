@@ -122,7 +122,15 @@ const TYPES = {
 const REQUIRED = { courses: "title", chapters: "title", lessons: "title", exercises: "title", journal: "title", snippets: "title", vocab: "en", projects: "name", assessments: "title", resources: "title", stages: "title", sessions: "minutes", submissions: "exerciseId", attempts: "assessmentId" };
 const NAMES = Object.keys(TYPES);
 
+// the student's own profile (My profile page): what they choose to show about themselves inside their space
+const handle = v => S(v, 40).trim().replace(/^@+/, "").replace(/[^\w.-]/g, "").slice(0, 39);
+const PROFILE = {
+  name: T.str(60), headline: T.str(100), bio: T.text(600), goal: T.str(200), city: T.str(60),
+  level: T.enum(["beginner", "intermediate", "advanced"]), color: T.enum(["accent", "blue", "green", "violet", "amber", "pink"]),
+  github: handle, telegram: handle, website: T.url()
+};
 const SETTINGS = {
+  profile: v => clean(PROFILE, v && typeof v === "object" ? v : {}),
   studyDays: T.list(7, 3), dailyMinutes: T.num(10, 600), videosPerDay: T.num(1, 10), weeklyTarget: T.num(0, 10000),
   reminders: T.bool(), reminderTime: v => /^\d{2}:\d{2}$/.test(v || "") ? v : "",
   schedule: v => { const o = {}; ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].forEach(d => { o[d] = T.list(8, 120)(v && v[d]); }); return o; },
