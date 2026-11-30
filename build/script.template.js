@@ -473,7 +473,7 @@ const CASE_STATIC = {
       { type: "img", src: "projects/markethub-cover.png", alt: "MarketHub — portal overview" }
     ],
     links: [
-      { href: "https://t.me/uzleeder", key: "proj_buy", primary: true, ext: true },
+      { href: "https://t.me/si_leeder", key: "proj_buy", primary: true, ext: true },
       { href: "certificate-markethub.html", key: "proj_certificate", ext: true }
     ]
   }
