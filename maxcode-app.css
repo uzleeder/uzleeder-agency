@@ -404,3 +404,46 @@ button.chip[aria-pressed=true]{border-color:var(--accent);background:rgba(var(--
 .top-tools{display:inline-flex;align-items:center;gap:8px;flex:none}
 .top-tools .theme-sw{width:34px;height:34px;padding:0;display:inline-grid;place-items:center;border-radius:999px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 60%,transparent)}
 .top-tools .theme-sw:hover{border-color:var(--accent)}
+
+/* ===================== Neumorphism (soft UI) — the Max's Code app =====================
+   One soft base colour per theme; raised surfaces use a dark + a light shadow, pressed ones the same inset.
+   The accent still comes from the Control Center design. */
+:root,:root[data-theme="dark"]{--neu:#181c25;--neu-hi:rgba(255,255,255,.055);--neu-lo:rgba(0,0,0,.62)}
+:root[data-theme="light"]{--neu:#e7ebf1;--neu-hi:#ffffff;--neu-lo:#c3cad6}
+:root{--neu-out:8px 8px 18px var(--neu-lo),-7px -7px 16px var(--neu-hi);--neu-out-s:4px 4px 10px var(--neu-lo),-4px -4px 9px var(--neu-hi);
+  --neu-in:inset 5px 5px 10px var(--neu-lo),inset -4px -4px 9px var(--neu-hi);--neu-in-s:inset 3px 3px 6px var(--neu-lo),inset -3px -3px 6px var(--neu-hi)}
+html body,html .app,html .main,html .view{background:var(--neu)}
+html .side{background:var(--neu);border-right:0;box-shadow:8px 0 22px -16px var(--neu-lo);-webkit-backdrop-filter:none;backdrop-filter:none}
+html .top{background:color-mix(in srgb,var(--neu) 90%,transparent);border-bottom:0;box-shadow:0 10px 22px -18px var(--neu-lo)}
+html :is(.card,.part,.modal,.gate-card,.flash-face){background:var(--neu);border-color:transparent;border-radius:20px;box-shadow:var(--neu-out);-webkit-backdrop-filter:none;backdrop-filter:none}
+html .card.flat{box-shadow:var(--neu-in-s)}
+html .btn{background:var(--neu);border-color:transparent;box-shadow:var(--neu-out-s);border-radius:12px;transition:box-shadow .18s,transform .1s,color .15s}
+html .btn:hover{box-shadow:var(--neu-out)}
+html .btn:active{box-shadow:var(--neu-in-s);transform:translateY(1px)}
+html .btn.primary{background:var(--grad,var(--accent));color:var(--on-accent);box-shadow:var(--neu-out-s),inset 0 1px 0 rgba(255,255,255,.22)}
+html .btn.primary:active{box-shadow:var(--neu-in-s)}
+html .btn.ghost{background:transparent;box-shadow:none}
+html .btn.ghost:hover{background:var(--neu);box-shadow:var(--neu-out-s)}
+html :is(.input,select.input,textarea.input){background:var(--neu);border-color:transparent;border-radius:12px;box-shadow:var(--neu-in)}
+html :is(.input,select.input,textarea.input):focus{box-shadow:var(--neu-in),0 0 0 2px rgba(var(--accent-rgb),.5)}
+html .nav{gap:6px}
+html .nav a{border-radius:12px;transition:box-shadow .18s,color .15s}
+html .nav a:hover{background:transparent;box-shadow:var(--neu-out-s)}
+html .nav a[aria-current=page]{background:var(--neu);color:var(--accent);box-shadow:var(--neu-in-s)}
+html .nav a[aria-current=page] svg{color:var(--accent)}
+html .chip,html .pill:not(.ok):not(.warn):not(.bad):not(.info):not(.violet){background:var(--neu);border-color:transparent;box-shadow:var(--neu-out-s)}
+html .brand{background:var(--neu);border-color:transparent;box-shadow:var(--neu-out)}
+html .brand .brand-mark{background:var(--neu);border-color:transparent;box-shadow:var(--neu-in-s)}
+html .lang-sw{background:var(--neu);border-color:transparent;box-shadow:var(--neu-in-s)}
+html .lang-sw button[aria-pressed=true]{box-shadow:var(--neu-out-s)}
+html .top-tools .theme-sw{background:var(--neu);border-color:transparent;box-shadow:var(--neu-out-s)}
+html .top-tools .theme-sw:active{box-shadow:var(--neu-in-s)}
+html .gate{background:radial-gradient(70% 60% at 85% 0%,rgba(var(--accent-rgb),.08),transparent 70%),var(--neu)}
+html .gate-soon{border-color:transparent;box-shadow:var(--neu-in-s)}
+html .demo-box{border:0;background:var(--neu);box-shadow:var(--neu-in)}
+html .demo-h code{background:var(--neu);box-shadow:var(--neu-out-s)}
+html .mx-load{background:var(--neu)}
+html .mx-load-orb{background:var(--neu);border-color:transparent;box-shadow:var(--neu-out)}
+html .mx-load-bar{height:7px;border-radius:7px;background:var(--neu);box-shadow:var(--neu-in-s)}
+html .mx-load-bar i{border-radius:7px}
+html .or::before,html .or::after{background:transparent;height:2px;box-shadow:var(--neu-in-s)}
