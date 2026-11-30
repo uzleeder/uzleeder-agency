@@ -231,3 +231,9 @@ a.mc-chip:hover{color:var(--text);border-color:var(--text)}
 /* code blocks are glass cards too; the code colours follow the theme (light code on dark glass, dark code on light glass) */
 .mc-code{background:var(--glass-sheen) color-mix(in srgb,var(--mc-code-bg) 55%,transparent);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
   border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--glass-hi),var(--glass-shadow)}
+
+/* Beta: a badge on the Max’s Code name and a tooltip on the Login button */
+.mc-beta{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid currentColor;border-radius:999px;color:var(--mc-term);font:700 .6rem/1.45 var(--mono);letter-spacing:.12em;text-transform:uppercase;vertical-align:2px}
+.mc-login{position:relative}
+.mc-login::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);right:0;padding:4px 10px;border-radius:6px;background:var(--mc-term);color:#04130a;font:700 .7rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s,transform .15s;z-index:30}
+.mc-login:hover::after,.mc-login:focus-visible::after{opacity:1;transform:none}

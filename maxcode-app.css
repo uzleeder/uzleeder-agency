@@ -341,3 +341,8 @@ button.chip[aria-pressed=true]{border-color:var(--accent);background:rgba(var(--
 .gate{background:radial-gradient(60% 60% at 80% 18%,rgba(var(--accent-rgb),.14),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) -1px -1px/44px 44px,linear-gradient(90deg,var(--line) 1px,transparent 1px) -1px -1px/44px 44px,var(--bg)}
 .gate-h{font-weight:800}
 .gate-h span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent)}
+
+/* Beta badge and the coming-soon note on the sign-in card */
+.beta{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid currentColor;border-radius:999px;color:var(--mc-term,#3fb950);font:700 10px/1.45 var(--mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;vertical-align:2px}
+.gate-soon{margin:10px 0 2px;padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--mc-term,#3fb950) 45%,transparent);background:color-mix(in srgb,var(--mc-term,#3fb950) 10%,transparent);font-size:13px}
+.gate-soon b{color:var(--mc-term,#3fb950)}
