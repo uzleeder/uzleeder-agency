@@ -125,6 +125,22 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   delete process.env.TELEGRAM_LOGIN_BOT_TOKEN;
   check("Telegram login switched off without a bot → 503", (await call(login, { provider: "telegram", auth: signed })).status === 503);
 
+  // the public demo account: shown on the sign-in card, read-only, never an admin
+  check("demo: wrong password → 401", (await call(login, { provider: "demo", login: "demo", password: "nope" })).status === 401);
+  check("demo password is not the admin password", (await call(login, { password: "demo2026" })).status === 401);
+  const DL = await call(login, { provider: "demo", login: "Demo", password: "demo2026" });
+  check("demo login → a read-only student session", DL.status === 200 && DL.json.token.startsWith("st.") && DL.json.me.demo === true && DL.json.me.role === "student", DL.json);
+  const DS = b => call(wsApi, b, { authorization: "Bearer " + DL.json.token });
+  const DD = await DS({ action: "ln.load" });
+  check("demo space starts with the student curriculum", DD.status === 200 && DD.json.data.courses.length === 5 && DD.json.data.chapters.length === 14 && DD.json.data.courses.every(c => c.status === "not_started"), DD.json);
+  check("demo: ln.me says demo", (await DS({ action: "ln.me" })).json.me.demo === true);
+  for (const a of [{ action: "ln.save", type: "journal", item: { title: "spam" } }, { action: "ln.delete", type: "courses", id: "c1" }, { action: "ln.settings", settings: { goal: 1 } }, { action: "ln.seed" }, { action: "ln.import", data: { journal: [{ title: "x" }] } }])
+    check("demo cannot " + a.action, (await DS(a)).status === 403);
+  check("demo nothing stored by visitors", (await DS({ action: "ln.load" })).json.data.journal.length === 0);
+  check("demo token cannot reach admin actions", (await DS({ action: "startups.list" })).status === 403);
+  const forged = DL.json.token.replace(/\.([^.]+)\./, (m, p) => "." + Buffer.from(JSON.stringify(Object.assign(JSON.parse(Buffer.from(p, "base64").toString()), { d: 0 }))).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") + ".");
+  check("edited demo token (demo flag removed) → 401", (await call(wsApi, { action: "ln.save", type: "journal", item: { title: "x" } }, { authorization: "Bearer " + forged })).status === 401);
+
   const fails = results.filter(r => r.startsWith("FAIL"));
   results.forEach(r => console.log(r));
   console.log("\n" + (fails.length ? fails.length + " FAILED" : "ALL " + results.length + " LEARNING APP TESTS PASSED"));

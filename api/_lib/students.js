@@ -34,9 +34,20 @@ function telegramCheck(d) {
   return { role: "student", uid, email: d.username ? "@" + String(d.username).slice(0, 40) : "", provider: "telegram",
     name: [d.first_name, d.last_name].filter(Boolean).join(" ").slice(0, 80), avatar: /^https:\/\/t\.me\/i\/userpic\//.test(d.photo_url || "") ? String(d.photo_url).slice(0, 400) : "" };
 }
+/* ---------- demo account ----------
+   A public, shared demo of the learning app. The login and password are printed on the sign-in card on purpose — they
+   are not secrets. A demo session is a student session with d:1: it can read its own seeded space (ln/students/<DEMO_UID>/)
+   but every write is refused by api/workspace.js, so no visitor can leave anything behind for the next one. */
+const DEMO = { login: "demo", password: "demo2026" };
+const DEMO_UID = "00000000-0000-4000-8000-000000000de0";
+const DEMO_MS = 24 * 3600e3;
+function demoCheck(login, password) {
+  if (String(login || "").trim().toLowerCase() !== DEMO.login || String(password || "") !== DEMO.password) return null;
+  return { role: "student", uid: DEMO_UID, name: "Demo Student", email: "", avatar: "", provider: "demo", demo: true };
+}
 function issue(who) {
-  const exp = Date.now() + STUDENT_MS;
-  const payload = b64url(JSON.stringify({ r: "student", uid: who.uid, n: who.name, e: who.email, a: who.avatar, p: who.provider, exp }));
+  const exp = Date.now() + (who.demo ? DEMO_MS : STUDENT_MS);
+  const payload = b64url(JSON.stringify(Object.assign({ r: "student", uid: who.uid, n: who.name, e: who.email, a: who.avatar, p: who.provider, exp }, who.demo ? { d: 1 } : {})));
   return { token: "st." + payload + "." + b64url(crypto.createHmac("sha256", studentKey()).update(payload).digest()), exp };
 }
 function verifyLocal(token) {
@@ -46,7 +57,9 @@ function verifyLocal(token) {
   if (good.length !== sig.length || !crypto.timingSafeEqual(Buffer.from(good), Buffer.from(sig))) return null;
   let o; try { o = JSON.parse(Buffer.from(payload.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8")); } catch (e) { return null; }
   if (!o || o.r !== "student" || !/^[0-9a-f-]{36}$/.test(o.uid || "") || !(o.exp > Date.now())) return null;
-  return { role: "student", uid: o.uid, name: o.n || "", email: o.e || "", avatar: o.a || "", provider: o.p || "" };
+  const who = { role: "student", uid: o.uid, name: o.n || "", email: o.e || "", avatar: o.a || "", provider: o.p || "" };
+  if (o.d === 1 && o.uid === DEMO_UID) who.demo = true;
+  return who;
 }
 
 async function verify(req) {
@@ -77,4 +90,4 @@ async function verify(req) {
   return who;
 }
 
-module.exports = { verify, configured, telegramCheck, tgConfigured, issue };
+module.exports = { verify, configured, telegramCheck, tgConfigured, issue, demoCheck, DEMO, DEMO_UID };

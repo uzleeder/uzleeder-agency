@@ -20,6 +20,13 @@ module.exports = async (req, res) => {
     const s = students.issue(who);
     return json(res, 200, { ok: true, token: s.token, exp: s.exp, me: { role: "student", name: who.name, email: who.email, avatar: who.avatar, provider: "telegram" } });
   }
+  // MAX'S CODE demo: the public demo login → a 1-day, read-only student session (never an admin token)
+  if (data && data.provider === "demo") {
+    const who = students.demoCheck(data.login, data.password);
+    if (!who) { await new Promise(r => setTimeout(r, 400)); return json(res, 401, { ok: false, error: "Wrong demo login or password." }); }
+    const s = students.issue(who);
+    return json(res, 200, { ok: true, token: s.token, exp: s.exp, me: { role: "student", name: who.name, provider: "demo", demo: true } });
+  }
   if (!(await auth.checkPassword(data.password))) {
     await store.log({ actor: "Unknown", action: "security.login_failed", object: "Admin sign-in", detail: [ctx.country, ctx.ip].filter(Boolean).join(" · "), level: "warning" });
     await new Promise(r => setTimeout(r, 600));                     // slows down password guessing

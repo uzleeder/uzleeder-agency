@@ -39,6 +39,7 @@
   var S = MX.S = { token: sessionStorage.getItem("mxc_token") || "", data: null, revs: {}, settings: {}, route: { name: "overview", id: "" } };
   MX.TYPES = ["courses", "chapters", "lessons", "exercises", "submissions", "journal", "snippets", "vocab", "projects", "assessments", "attempts", "sessions", "resources", "stages"];
   function api(action, params) {
+    if (S.demo && !/^ln\.(me|load|export)$/.test(action)) return Promise.reject(new Error(L("The demo doesn't save changes. Sign in with Telegram or email to keep your work.")));
     return fetch("/api/workspace", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + S.token }, body: JSON.stringify(Object.assign({ action: action }, params || {})) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         if (r.status === 401) { logout(true); throw new Error("Your session ended — sign in again."); }
@@ -47,10 +48,69 @@
       }); });
   }
   MX.api = api;
+
+  /* ---------- language (EN / UZ) for the app frame: menu, top bar, sign-in, loading and demo messages ----------
+     Uzbek is written in the old spelling here; uz-latin.js shows it in the 2026 alphabet (lang="uz"). */
+  var UZ = {
+    "Overview": "Umumiy ko‘rinish", "Learning Roadmap": "O‘quv yo‘l xaritasi", "Courses": "Kurslar", "Video Lessons": "Video darslar",
+    "Coding Lab": "Kod laboratoriyasi", "Projects": "Loyihalar", "My Journals": "Kundaliklarim", "Code Snippets": "Kod parchalari",
+    "Vocabulary": "Lug‘at", "Assessments": "Baholashlar", "Progress Analytics": "Rivojlanish tahlili", "Resources": "Manbalar", "Settings": "Sozlamalar",
+    "Collapse sidebar": "Yon panelni yig‘ish", "Switch theme": "Mavzuni almashtirish", "Sign out": "Chiqish", "Open menu": "Menyuni ochish",
+    "Student": "Talaba", "Demo": "Demo", "by UzLeeder": "UzLeeder loyihasi", "Language": "Til",
+    "Learning Today.": "Bugun o‘rganaman.", "Engineering Tomorrow.": "Ertaga quraman.",
+    "Courses, lessons, a real Python lab, journals, vocabulary and projects — your learning, organised and private.": "Kurslar, darslar, haqiqiy Python laboratoriyasi, kundaliklar, lug‘at va loyihalar — o‘qishingiz tartibli va shaxsiy.",
+    "Sign in to MAX'S CODE": "MAX'S CODE'ga kirish", "You’re using the beta/demo version.": "Siz beta/demo versiyadan foydalanyapsiz.",
+    "The full version is coming soon.": "To‘liq versiya tez orada chiqadi.", "Try the demo": "Demoni sinab ko‘ring", "Login": "Login", "Password": "Parol",
+    "Demo login": "Demo login", "Demo password": "Demo parol", "Open demo": "Demoni ochish", "or sign in": "yoki kiring",
+    "Students: log in with Telegram, or get a sign-in code by email. New here? Your account is created the first time — no password needed.": "Talabalar: Telegram orqali kiring yoki emailga kirish kodini oling. Yangimisiz? Hisobingiz birinchi kirishda yaratiladi — parol kerak emas.",
+    "or with email": "yoki email orqali", "Admin": "Admin", "Admin password": "Admin paroli", "Open admin panel": "Admin panelni ochish",
+    "Email": "Email", "Send me a code": "Menga kod yuboring", "Please enter a valid email address.": "To‘g‘ri email manzilini kiriting.",
+    "Starting Max’s Code…": "Max’s Code ishga tushmoqda…", "Connecting…": "Ulanmoqda…", "Loading your courses…": "Kurslaringiz yuklanmoqda…",
+    "Preparing the Python lab…": "Python laboratoriyasi tayyorlanmoqda…", "Almost ready…": "Deyarli tayyor…",
+    "Demo: changes stay in this tab and aren't saved.": "Demo: o‘zgarishlar faqat shu oynada qoladi va saqlanmaydi.",
+    "The demo doesn't save changes. Sign in with Telegram or email to keep your work.": "Demo o‘zgarishlarni saqlamaydi. Ishingizni saqlash uchun Telegram yoki email orqali kiring."
+  };
+  MX.lang = (function () { try { var l = localStorage.getItem("mxc_lang") || localStorage.getItem("uzleeder_lang"); return l === "uz" ? "uz" : "en"; } catch (e) { return "en"; } })();
+  function L(s) { return MX.lang === "uz" && UZ[s] ? UZ[s] : s; }
+  MX.L = L;
+  document.documentElement.setAttribute("lang", MX.lang);
+  function langSwitch() {
+    return '<div class="lang-sw" role="group" aria-label="' + L("Language") + '">' + ["en", "uz"].map(function (l) {
+      return '<button type="button" data-mxlang="' + l + '" aria-pressed="' + (MX.lang === l) + '">' + l.toUpperCase() + "</button>"; }).join("") + "</div>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-mxlang]"); if (!b || b.dataset.mxlang === MX.lang) return;
+    MX.lang = b.dataset.mxlang; try { localStorage.setItem("mxc_lang", MX.lang); } catch (err) {}
+    document.documentElement.setAttribute("lang", MX.lang);
+    if (S.data) render(); else if ($(".gate")) gate();
+  });
+  MX.loader = function (text) {
+    return "<div class=\"mx-load\" role=\"status\" aria-live=\"polite\"><div class=\"mx-load-orb\" aria-hidden=\"true\"><svg viewBox=\"0 0 48 44\"><path class=\"g\" d=\"M4 41 24 5l20 36\"/><path class=\"g gb\" d=\"M14 41 24 23l10 18\"/><path class=\"a\" d=\"M4 41 24 5l20 36\"/><path class=\"b\" d=\"M14 41 24 23l10 18\"/></svg></div><div class=\"mx-load-word\"><span class=\"term\">&gt;_</span> Max’s Code<i class=\"mx-caret\" aria-hidden=\"true\"></i><span class=\"beta\">Beta/Demo</span></div><div class=\"mx-load-bar\" aria-hidden=\"true\"><i></i></div><p class=\"mx-load-t\">" + esc(L(text)) + "</p></div>";
+  };
+  MX.loaderSteps = function (steps) {
+    var i = 0, t = setInterval(function () {
+      var el = $(".mx-load-t"); if (!el) return clearInterval(t);
+      i = Math.min(i + 1, steps.length - 1); el.textContent = L(steps[i]); if (i === steps.length - 1) clearInterval(t);
+    }, 1250);
+  };
   // writes go one at a time, so revisions never race each other
   var queue = Promise.resolve();
   function serial(fn) { var p = queue.then(fn, fn); queue = p.catch(function () {}); return p; }
+  // the public demo account: everything works, but changes live only in this tab (the server stores nothing for it)
+  var LOADER_MS = 5000;              // the loading screen shows for 5 seconds
+  S.loaderUntil = Date.now() + LOADER_MS;
+  var DEMO_NOTE = "Demo: changes stay in this tab and aren't saved.";
+  var demoToastShown = false;
+  function demoNote(quiet) { if (!quiet || !demoToastShown) MX.toast(L(DEMO_NOTE), "ok"); demoToastShown = true; }
   MX.save = function (type, item, quiet) {
+    if (S.demo) {
+      var now = new Date().toISOString(), list = S.data[type];
+      var saved = Object.assign({}, item, { id: item.id || "demo-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), updatedAt: now, createdAt: item.createdAt || now });
+      var k = list.findIndex(function (x) { return x.id === saved.id; });
+      if (k >= 0) list[k] = saved; else list.push(saved);
+      demoNote(quiet);
+      return Promise.resolve(saved);
+    }
     return serial(function () {
       return api("ln.save", { type: type, item: item, rev: S.revs[type] }).then(function (j) {
         S.revs[type] = j.rev;
@@ -62,6 +122,7 @@
     }).catch(function (e) { if (e.status === 409) MX.toast("This list changed in another tab — reloading.", "err"), MX.reload(); else MX.toast(e.message, "err"); throw e; });
   };
   MX.remove = function (type, id) {
+    if (S.demo) { S.data[type] = S.data[type].filter(function (x) { return x.id !== id; }); demoNote(); return Promise.resolve(); }
     return serial(function () {
       return api("ln.delete", { type: type, id: id, rev: S.revs[type] }).then(function (j) {
         S.revs[type] = j.rev; S.data[type] = S.data[type].filter(function (x) { return x.id !== id; });
@@ -70,6 +131,7 @@
     }).catch(function (e) { MX.toast(e.message, "err"); throw e; });
   };
   MX.saveSettings = function (patch, quiet) {
+    if (S.demo) { S.settings = Object.assign({}, S.settings, patch); demoNote(quiet); return Promise.resolve(S.settings); }
     return serial(function () { return api("ln.settings", { settings: patch }); }).then(function (j) { S.settings = j.settings; if (!quiet) MX.toast("Settings saved.", "ok"); return j.settings; })
       .catch(function (e) { MX.toast(e.message, "err"); throw e; });
   };
@@ -408,7 +470,7 @@
   function logout(expired) {
     MX.py.stop();
     var wasStudent = S.role === "student";
-    S.token = ""; S.role = ""; S.me = null; S.data = null; sessionStorage.removeItem("mxc_token"); localStorage.removeItem("mxc_st_token");
+    S.token = ""; S.role = ""; S.me = null; S.data = null; S.demo = false; sessionStorage.removeItem("mxc_token"); localStorage.removeItem("mxc_st_token");
     var done = function () { gate(expired ? "Your session ended. Sign in again." : ""); };
     if (wasStudent && SB.client) SB.client.auth.signOut().then(done, done); else done();
   }
@@ -420,11 +482,11 @@
     var box = $("#emailStep"), err = function (t) { $("#oerr").textContent = t || ""; };
     if (!box) return;
     if (!sentTo) {
-      box.innerHTML = '<form id="sendCode"><div class="field"><label for="em">Email</label><input class="input" id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>' +
-        '<button class="btn primary" style="width:100%;justify-content:center;margin-top:10px" type="submit">' + ico("arrow") + "Send me a code</button></form>";
+      box.innerHTML = '<form id="sendCode"><div class="field"><label for="em">' + L("Email") + '</label><input class="input" id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>' +
+        '<button class="btn primary" style="width:100%;justify-content:center;margin-top:10px" type="submit">' + ico("arrow") + L("Send me a code") + "</button></form>";
       $("#sendCode").onsubmit = function (e) {
         e.preventDefault(); err(""); var email = $("#em").value.trim().toLowerCase(), b = $("button", e.target);
-        if (!EMAIL_RE.test(email)) return err("Please enter a valid email address.");
+        if (!EMAIL_RE.test(email)) return err(L("Please enter a valid email address."));
         b.disabled = true;
         supa().then(function (c) {
           if (!c) throw new Error("Sign-in is not configured on this server.");
@@ -488,17 +550,33 @@
     return m || "Something went wrong. Please try again.";
   }
   function gate(msg) {
+    if (S.loaderUntil && Date.now() < S.loaderUntil) { clearTimeout(S.loaderWait); S.loaderWait = setTimeout(function () { gate(msg); }, S.loaderUntil - Date.now()); return; }
+    S.loaderUntil = 0;
     S.data = null;
-    $("#root").innerHTML = '<div class="gate"><div class="gate-in"><div class="gate-hero">' + BRAND +
-      '<h1 class="gate-h">Learning Today.<br><span>Engineering Tomorrow.</span></h1><p class="muted">Courses, lessons, a real Python lab, journals, vocabulary and projects — your learning, organised and private.</p></div>' +
-      '<div class="card gate-card"><h2>Sign in to MAX\'S CODE <span class="beta">Beta/Demo</span></h2>' +
-      '<p class="gate-soon"><b>You’re using the beta/demo version.</b> The full version is coming soon.</p>' +
-      '<p class="muted small" style="margin:4px 0 16px">Students: log in with Telegram, or get a sign-in code by email. New here? Your account is created the first time — no password needed.</p>' +
+    $("#root").innerHTML = '<div class="gate"><div class="gate-top">' + langSwitch() + '</div><div class="gate-in"><div class="gate-hero">' + brand() +
+      '<h1 class="gate-h">' + L("Learning Today.") + '<br><span>' + L("Engineering Tomorrow.") + '</span></h1><p class="muted">' + L("Courses, lessons, a real Python lab, journals, vocabulary and projects — your learning, organised and private.") + '</p></div>' +
+      '<div class="card gate-card"><h2>' + L("Sign in to MAX'S CODE") + ' <span class="beta">Beta/Demo</span></h2>' +
+      '<p class="gate-soon"><b>' + L("You’re using the beta/demo version.") + '</b> ' + L("The full version is coming soon.") + '</p>' +
+      // the public demo account: its login and password are meant to be shown
+      '<div class="demo-box"><div class="demo-h"><b>' + L("Try the demo") + '</b><span class="small muted">' + L("Login") + ' <code>demo</code> · ' + L("Password") + ' <code>demo2026</code></span></div>' +
+      '<form id="demoForm" class="demo-form" autocomplete="off"><label class="sr" for="dLogin">' + L("Demo login") + '</label><input class="input" id="dLogin" placeholder="' + L("Login") + '" autocomplete="off" autocapitalize="none" spellcheck="false" required>' +
+      '<label class="sr" for="dPw">' + L("Demo password") + '</label><input class="input" id="dPw" type="password" placeholder="' + L("Password") + '" autocomplete="off" required>' +
+      '<button class="btn primary" type="submit">' + L("Open demo") + '</button></form><p class="small faint" id="derr" role="alert"></p></div>' +
+      '<div class="or"><span>' + L("or sign in") + '</span></div>' +
+      '<p class="muted small" style="margin:4px 0 16px">' + L("Students: log in with Telegram, or get a sign-in code by email. New here? Your account is created the first time — no password needed.") + '</p>' +
       (msg ? '<p class="small" style="color:var(--warn)">' + esc(msg) + "</p>" : "") +
-      '<div id="tgLogin" class="tg-login" hidden></div><div class="or" id="tgOr" hidden><span>or with email</span></div>' +
+      '<div id="tgLogin" class="tg-login" hidden></div><div class="or" id="tgOr" hidden><span>' + L("or with email") + '</span></div>' +
       '<div id="emailStep"></div><p class="small faint" id="oerr" role="alert" style="min-height:1.2em;margin:8px 0 0"></p>' +
-      '<div class="or"><span>Admin</span></div><form id="login"><div class="field"><label for="pw">Admin password</label><input class="input" id="pw" type="password" autocomplete="current-password" required></div>' +
-      '<button class="btn" style="width:100%;justify-content:center;margin-top:10px" type="submit">' + ico("settings") + 'Open admin panel</button><p class="small faint" id="lerr" role="alert"></p></form></div></div></div>';
+      '<div class="or"><span>' + L("Admin") + '</span></div><form id="login"><div class="field"><label for="pw">' + L("Admin password") + '</label><input class="input" id="pw" type="password" autocomplete="current-password" required></div>' +
+      '<button class="btn" style="width:100%;justify-content:center;margin-top:10px" type="submit">' + ico("settings") + L("Open admin panel") + '</button><p class="small faint" id="lerr" role="alert"></p></form></div></div></div>';
+    // demo login → a read-only demo session (kept like a Telegram session, for a day)
+    $("#demoForm").onsubmit = function (e) {
+      e.preventDefault(); var b = $("button", e.target); b.disabled = true; $("#derr").textContent = "";
+      fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ provider: "demo", login: $("#dLogin").value, password: $("#dPw").value }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.token) throw new Error(j.error || "Demo login failed."); return j; }); })
+        .then(function (j) { localStorage.setItem(ST_KEY, j.token); boot(); })
+        .catch(function (err) { $("#derr").textContent = err.message; b.disabled = false; });
+    };
     emailStep(sessionStorage.getItem("mxc_otp_email") || "");
     telegramWidget();
     // admin: the password opens the Control Center (admin panel) on the Max's Code page
@@ -511,8 +589,9 @@
     };
   }
   // UzLeeder mark (accent + inner stroke from the site palette) with the Max's Code terminal wordmark
-  var BRAND = '<a class="brand" href="/maxcode" title="Max’s Code on uzleeder.uz" style="color:inherit;text-decoration:none"><span class="brand-mark"><svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></svg></span>' +
-    '<div><b><span class="term">&gt;_</span> Max’s Code <span class="beta">Beta/Demo</span></b><small>by UzLeeder · From Learning to Engineering</small></div></a>';
+  function brand() { return BRAND.replace("@@BY", L("by UzLeeder")); }
+  var BRAND = '<a class="brand" href="/maxcode" title="Max’s Code — From Learning to Engineering" style="color:inherit;text-decoration:none"><span class="brand-mark"><svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></svg></span>' +
+    '<div class="brand-t"><b><span class="term">&gt;_</span> Max’s Code</b><span class="brand-sub"><span class="beta">Beta/Demo</span><small>@@BY</small></span></div></a>';
   function renderShell() {
     var sec = SECTION_OF[S.route.name] || S.route.name, collapsed = localStorage.getItem("mxc_nav") === "1";
     var app = $(".app");
@@ -526,13 +605,13 @@
     }
     app.classList.toggle("collapsed", collapsed);
     var theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
-    $(".side", app).innerHTML = BRAND + '<nav class="nav">' +
-      MX.NAV.map(function (n, i) { return (i === 12 ? '<div class="sep"></div>' : "") + '<a href="#/' + n[0] + '"' + (sec === n[0] ? ' aria-current="page"' : "") + ' title="' + esc(n[1]) + '">' + ico(n[0]) + "<span>" + esc(n[1]) + "</span></a>"; }).join("") +
+    $(".side", app).innerHTML = brand() + '<nav class="nav">' +
+      MX.NAV.map(function (n, i) { return (i === 12 ? '<div class="sep"></div>' : "") + '<a href="#/' + n[0] + '"' + (sec === n[0] ? ' aria-current="page"' : "") + ' title="' + esc(L(n[1])) + '">' + ico(n[0]) + "<span>" + esc(L(n[1])) + "</span></a>"; }).join("") +
       '</nav>' + (S.me ? '<div class="me" title="' + esc(S.me.email || S.me.name || "") + '">' + (S.me.avatar ? '<img src="' + esc(S.me.avatar) + '" alt="" referrerpolicy="no-referrer">' : '<span class="me-i">' + esc((MX.firstName() || "?").charAt(0).toUpperCase()) + "</span>") +
-        '<div class="me-t"><b>' + esc(S.me.name || MX.firstName() || "Student") + "</b><small>" + esc(S.role === "student" ? "Student" + (S.me.provider ? " · " + S.me.provider.charAt(0).toUpperCase() + S.me.provider.slice(1) : "") : "Admin") + "</small></div></div>" : "") +
-      '<div class="side-foot"><button class="btn ghost icon" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar">' + ico("collapse") + '</button><button class="btn ghost icon" id="theme" title="Switch theme" aria-label="Switch theme">' + ico(theme === "light" ? "moon" : "sun") + '</button><button class="btn ghost icon" id="out" title="Sign out" aria-label="Sign out">' + ico("logout") + "</button></div>";
+        '<div class="me-t"><b>' + esc(S.me.name || MX.firstName() || "Student") + "</b><small>" + esc(S.role === "student" ? L("Student") + (S.me.provider ? " · " + S.me.provider.charAt(0).toUpperCase() + S.me.provider.slice(1) : "") : "Admin") + "</small></div></div>" : "") +
+      '<div class="side-foot"><button class="btn ghost icon" id="collapse" title="' + L("Collapse sidebar") + '" aria-label="' + L("Collapse sidebar") + '">' + ico("collapse") + '</button><button class="btn ghost icon" id="theme" title="' + L("Switch theme") + '" aria-label="' + L("Switch theme") + '">' + ico(theme === "light" ? "moon" : "sun") + '</button><button class="btn ghost icon" id="out" title="' + L("Sign out") + '" aria-label="' + L("Sign out") + '">' + ico("logout") + "</button></div>";
     var crumbs = (MX.titles[S.route.name] || function () { return [MX.NAV.find(function (n) { return n[0] === sec; }) ? MX.NAV.find(function (n) { return n[0] === sec; })[1] : ""]; })(S.route);
-    $(".top", app).innerHTML = '<button class="btn ghost icon menu-btn" id="menu" aria-label="Open menu">' + ico("menu") + '</button><div class="crumbs">' + crumbs.map(function (c, i) { return i < crumbs.length - 1 && Array.isArray(c) ? '<a href="#/' + c[1] + '">' + esc(c[0]) + "</a><span>/</span>" : "<span>" + esc(Array.isArray(c) ? c[0] : c) + "</span>"; }).join("") + '</div><div class="grow"></div>' + timerHtml();
+    $(".top", app).innerHTML = '<button class="btn ghost icon menu-btn" id="menu" aria-label="' + L("Open menu") + '">' + ico("menu") + '</button><div class="crumbs">' + crumbs.map(function (c, i) { return i < crumbs.length - 1 && Array.isArray(c) ? '<a href="#/' + c[1] + '">' + esc(L(c[0])) + "</a><span>/</span>" : "<span>" + esc(L(Array.isArray(c) ? c[0] : c)) + "</span>"; }).join("") + '</div><div class="grow"></div>' + timerHtml() + langSwitch();
     $("#menu").onclick = function () { app.classList.toggle("nav-open"); };
     $("#collapse").onclick = function () { localStorage.setItem("mxc_nav", collapsed ? "0" : "1"); renderShell(); };
     // the site's own theme switch: changing it here changes uzleeder.uz too (and the other way round)
@@ -542,6 +621,9 @@
   }
   function render() {
     if (!S.data) return;
+    // the loading screen stays up for its full time (LOADER_MS), then the app appears
+    if (S.loaderUntil && Date.now() < S.loaderUntil) { clearTimeout(S.loaderWait); S.loaderWait = setTimeout(render, S.loaderUntil - Date.now()); return; }
+    S.loaderUntil = 0;
     S.route = parseRoute();
     renderShell();
     var v = $("#view"), fn = MX.views[S.route.name] || MX.views.notfound;
@@ -557,9 +639,11 @@
   });
   // who is signed in: an admin session from this tab (Max's own learning space) or a student via Supabase
   function boot() {
-    $("#root").innerHTML = '<div class="loading"><div class="spin"></div>Loading your learning data…</div>';
+    $("#root").innerHTML = MX.loader("Connecting…");
+    S.loaderUntil = Date.now() + LOADER_MS;
+    MX.loaderSteps(["Connecting…", "Loading your courses…", "Preparing the Python lab…", "Almost ready…"]);
     var start = function () {
-      return api("ln.me").then(function (j) { S.me = j.me; S.role = j.me.role; return MX.reload(); });
+      return api("ln.me").then(function (j) { S.me = j.me; S.role = j.me.role; S.demo = !!j.me.demo; return MX.reload(); });
     };
     if (S.token) { S.role = "admin"; return start().catch(function () {}); }
     var st = localStorage.getItem("mxc_st_token");                 // Telegram student session (30 days)
