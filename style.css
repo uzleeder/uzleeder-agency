@@ -1497,3 +1497,23 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 @media (max-width:900px){.footer-grid{grid-template-columns:1fr}.footer-cta{padding:24px}}
 @media (max-width:600px){.footer-nav{grid-template-columns:1fr 1fr}.fcol-contact{grid-column:1/-1}.footer-base{flex-direction:column;align-items:flex-start}.footer-cta-btns,.footer-cta-btns .btn{width:100%;justify-content:center}}
 .footer-cta-t{flex:1 1 380px}
+
+/* ===== v12.2 · footer ecosystem band (replaces the CTA that repeated the Contact section) ===== */
+.footer-eco{margin-top:52px}
+.footer-eco-h{margin:0 0 14px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.eco-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.eco-tile{position:relative;display:flex;align-items:center;gap:13px;padding:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:var(--text);
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),.10),transparent 55%),var(--surface);transition:border-color .2s,transform .2s,box-shadow .2s}
+.eco-tile:hover{border-color:rgba(var(--accent-rgb),.55);transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(var(--accent-rgb),.8);color:var(--text)}
+.eco-ico{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--accent);background:rgba(var(--accent-rgb),.1);border:1px solid rgba(var(--accent-rgb),.3)}
+.eco-ico .ico{width:20px;height:20px}
+.eco-term{font:700 .95rem/1 var(--mono);color:#3fb950}
+.eco-t{display:grid;gap:3px;min-width:0}
+.eco-t b{font-size:.98rem;font-weight:700}
+.eco-t small{font-size:.8rem;line-height:1.35;color:var(--muted)}
+.eco-go{flex:none;margin-inline-start:auto;width:16px;height:16px;color:var(--muted);opacity:.6;transition:transform .2s,opacity .2s,color .2s}
+.eco-tile:hover .eco-go{opacity:1;color:var(--accent);transform:translateX(3px)}
+[dir="rtl"] .eco-go{transform:scaleX(-1)}
+[dir="rtl"] .eco-tile:hover .eco-go{transform:scaleX(-1) translateX(3px)}
+@media (max-width:1000px){.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.eco-grid{grid-template-columns:1fr}}
