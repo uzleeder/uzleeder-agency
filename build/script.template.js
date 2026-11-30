@@ -480,7 +480,7 @@ const CASE_STATIC = {
 };
 CASE_STATIC.spacezero = {
  title: "SpaceZero Workspace",
- logo: '<div class="sz-logo"><img class="szl-l" src="/projects/spacezero-logo.svg#light" width="1590" height="300" alt="SpaceZero — Celebrate your success"/><img class="szl-d" src="/projects/spacezero-logo.svg" width="1590" height="300" alt="SpaceZero — Celebrate your success"/></div>', statusKey: "own_client", service: "system",
+ logo: '<div class="sz-logo"><img class="szl-l" src="/projects/spacezero-logo.svg#light" width="1590" height="300" alt="SpaceZero — Celebrate your success"/><img class="szl-d" src="/projects/spacezero-logo.svg" width="1590" height="300" alt="SpaceZero — Celebrate your success"/></div>', statusKey: "own_partner", service: "system",
  tech: ["Node.js", "Express", "EJS", "Prisma", "PostgreSQL"],
  hero() { return {type:"animation",src:"projects/spacezero-intro/index.html",alt:"SpaceZero Workspace original globe animation"}; },
  gallery: [], links: [

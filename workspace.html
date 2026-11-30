@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>Workspace · UzLeeder</title>
+<title>UzLeeder — Workspace</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <script>try{var t=localStorage.getItem("uz_ws_theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
@@ -363,7 +363,7 @@ function go(view, param) {
   const hash = "#" + view + (param ? "/" + param : "");
   if (location.hash !== hash) history.replaceState(null, "", hash);
   renderNav();
-  document.title = (TITLE[view] || "Workspace") + " · UzLeeder Workspace";
+  document.title = "UzLeeder — " + (TITLE[view] || "Workspace");
   const v = $("#view"); v.innerHTML = '<p class="muted">Loading…</p>';
   (VIEWS[view] || VIEWS.home)(v, param).catch(e => { v.innerHTML = '<div class="req"><b>Could not load this page</b><p class="muted">' + esc(e.message) + '</p></div>'; });
   v.focus({ preventScroll: true }); window.scrollTo(0, 0);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>Client feedback · UzLeeder</title>
+  <title>UzLeeder — Client Feedback</title>
   <link rel="icon" href="/logo-mark.svg" type="image/svg+xml">
   <style>
     :root{color-scheme:light dark;--bg:#f6f7f9;--surface:#fff;--text:#171c2a;--muted:#565f73;--border:#bfc6d2;--brand:#bd1832;--error:#a51830}
@@ -95,7 +95,7 @@
     function render() {
       const words = copy[language];
       document.documentElement.lang = language;
-      document.title = words.title + " · UzLeeder";
+      document.title = "UzLeeder — " + words.title;
       document.querySelectorAll("[data-text]").forEach(el => { el.textContent = words[el.dataset.text]; });
       status.textContent = words[state] || "";
       status.hidden = state === "open";

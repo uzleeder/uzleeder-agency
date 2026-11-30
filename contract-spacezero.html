@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-title-uz="UzLeeder × SpaceZero — Dasturiy ta'minot ishlab chiqish shartnomasi">
+<html lang="en" data-title-uz="UzLeeder — SpaceZero · Dasturiy ta'minot ishlab chiqish shartnomasi">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=900"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>UzLeeder × SpaceZero — Software Development Agreement</title>
+<title>UzLeeder — SpaceZero · Software Development Agreement</title>
 <script src="/doc-lang.js"></script>
-<meta name="description" content="Software development agreement between UzLeeder and SpaceZero Group for SpaceZero Workspace, the web platform of the SpaceZero ecosystem."/>
+<meta name="description" content="Software development agreement between UzLeeder and SpaceZero LLC for SpaceZero Workspace, the web platform of the SpaceZero ecosystem."/>
 <link rel="icon" type="image/svg+xml" href="/icon.svg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -129,13 +129,6 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
 .fill.fill-days{min-width:2ch;padding:0 .1em;text-align:center;font-variant-numeric:tabular-nums}
 .pagefoot{display:flex;justify-content:space-between;gap:1rem;margin-top:1.2rem;font-size:.64rem;letter-spacing:.06em;color:var(--soft)}
 
-@media(max-width:700px){
-  .sheet{padding:2.4rem 1.4rem 2rem}
-  .parties,.mods,.signs{grid-template-columns:1fr}
-  h1{font-size:1.45rem}
-  .uz-word{font-size:1.45rem}.sz-logo img{width:13.5rem}
-  .corner{display:none}
-}
 @media print{
   body{background:#fff}
   .bar{display:none}
@@ -163,6 +156,8 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
   .signs{margin-top:1rem}
   @page{size:A4;margin:8mm}
 }
+/* a document, not a web page: one fixed layout on every device */
+@media screen{html,body{min-width:900px}}
 </style>
 <script src="/uz-latin.js?v=2"></script>
 </head>
@@ -194,7 +189,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
         <span class="cx" aria-hidden="true">×</span>
         <div class="sz-logo"><img src="/projects/spacezero-logo.svg#light" width="1590" height="300" alt="SpaceZero — Celebrate your success"/></div>
       </div>
-      <p class="kind"><span data-l="en">Client project</span><span data-l="uz" class="tx">Mijoz loyihasi</span></p>
+      <p class="kind"><span data-l="en">In partnership with SpaceZero LLC</span><span data-l="uz" class="tx">SpaceZero LLC bilan hamkorlikda</span></p>
       <h1><span data-l="en">Software Development Agreement</span><span data-l="uz" class="tb">Dasturiy ta'minot ishlab chiqish shartnomasi</span></h1>
       <div class="meta">
         <span><span data-l="en">Agreement No.</span><span data-l="uz" class="tx">Shartnoma №</span>: <span class="fill" contenteditable="true" data-ph="UZL-SZ-…">UZL-SZ-2026-01</span></span>
@@ -206,7 +201,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
     <h2><span class="n">1</span><span data-l="en">Parties</span><span data-l="uz" class="tx">Tomonlar</span></h2>
     <div class="parties">
       <div class="party">
-        <div class="role"><span data-l="en">Developer</span><span data-l="uz" class="tx">Ishlab chiquvchi</span></div>
+        <div class="role"><span data-l="en">Development partner</span><span data-l="uz" class="tx">Ishlab chiquvchi hamkor</span></div>
         <div class="nm">UzLeeder</div>
         <dl>
           <dt><span data-l="en">Represented by</span><span data-l="uz" class="tx">Vakil</span></dt><dd data-both="en" data-en="Mekhriddin Abdualim, Founder" data-uz="Mekhriddin Abdualim, asoschi">Mekhriddin Abdualim, Founder</dd>
@@ -218,10 +213,9 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
         </dl>
       </div>
       <div class="party">
-        <div class="role"><span data-l="en">Client</span><span data-l="uz" class="tx">Buyurtmachi</span></div>
-        <div class="nm">SpaceZero Group</div>
+        <div class="role"><span data-l="en">Partner</span><span data-l="uz" class="tx">Hamkor</span></div>
+        <div class="nm">SpaceZero LLC</div>
         <dl>
-          <dt><span data-l="en">Represented by</span><span data-l="uz" class="tx">Vakil</span></dt><dd data-en="Ali Ahmed, CEO" data-uz="Ali Ahmed, bosh direktor (CEO)" data-both="en">Ali Ahmed, CEO</dd>
           <dt><span data-l="en">Headquarters</span><span data-l="uz" class="tx">Bosh ofis</span></dt><dd data-both="en" data-en="Tashkent, Uzbekistan · Global Operations Center" data-uz="Toshkent, O'zbekiston · Global Operations Center">Tashkent, Uzbekistan · Global Operations Center</dd>
           <dt><span data-l="en">E-mail</span><span data-l="uz" class="tx">E-pochta</span></dt><dd>spacezero.tas@gmail.com</dd>
           <dt><span data-l="en">Phone</span><span data-l="uz" class="tx">Telefon</span></dt><dd>+1 848 305 6680</dd>
@@ -231,7 +225,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
     </div>
 
     <h2><span class="n">2</span><span data-l="en">Subject</span><span data-l="uz" class="tx">Shartnoma predmeti</span></h2>
-    <p class="lead"><span data-l="en">The Developer designs, builds and hands over <b>SpaceZero Workspace</b>, the web platform of the SpaceZero ecosystem, ordered by the Client's CEO Ali Ahmed on September 10, 2026. It runs at <b>workspace.spacezero.uz</b>, where staff sign in with a username or e-mail, a password and a <b>company code</b>. It covers:</span><span data-l="uz" class="tb">Ishlab chiquvchi Buyurtmachining bosh direktori Ali Ahmed tomonidan 2026-yil 10-sentabrda buyurtma qilingan <b>SpaceZero Workspace</b> — SpaceZero ekotizimining veb-platformasini loyihalaydi, ishlab chiqadi va topshiradi. Platforma <b>workspace.spacezero.uz</b> manzilida ishlaydi; xodimlar login yoki e-pochta, parol va <b>kompaniya kodi</b> bilan kiradi. U quyidagilarni qamrab oladi:</span></p>
+    <p class="lead"><span data-l="en">The Developer designs, builds and hands over <b>SpaceZero Workspace</b>, the web platform of the SpaceZero ecosystem, built in partnership with SpaceZero LLC from September 10, 2026. It runs at <b>workspace.spacezero.uz</b>, where staff sign in with a username or e-mail, a password and a <b>company code</b>. It covers:</span><span data-l="uz" class="tb">Ishlab chiquvchi SpaceZero LLC bilan hamkorlikda 2026-yil 10-sentabrdan boshlab <b>SpaceZero Workspace</b> — SpaceZero ekotizimining veb-platformasini loyihalaydi, ishlab chiqadi va topshiradi. Platforma <b>workspace.spacezero.uz</b> manzilida ishlaydi; xodimlar login yoki e-pochta, parol va <b>kompaniya kodi</b> bilan kiradi. U quyidagilarni qamrab oladi:</span></p>
     <div class="mods">
       <div><span><span data-l="en"><b>Sign-in &amp; roles</b> — company code, supervisor permissions, audit log</span><span data-l="uz" class="tb"><b>Kirish va rollar</b> — kompaniya kodi, rahbar ruxsatlari, audit jurnali</span></span></div>
       <div><span><span data-l="en"><b>Employees &amp; onboarding</b> — records, setup checklists, access credentials</span><span data-l="uz" class="tb"><b>Xodimlar va moslashtirish</b> — xodim kartochkalari, tayyorgarlik ro'yxatlari, kirish ma'lumotlari</span></span></div>
@@ -243,21 +237,18 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
       <div><span><span data-l="en"><b>Teams &amp; analytics</b> — team management, team insights, reports</span><span data-l="uz" class="tb"><b>Jamoalar va tahlil</b> — jamoa boshqaruvi, jamoa ko'rsatkichlari, hisobotlar</span></span></div>
       <div><span><span data-l="en"><b>Daily tools</b> — leave requests, notifications, notes, birthdays</span><span data-l="uz" class="tb"><b>Kundalik vositalar</b> — ta'til so'rovlari, bildirishnomalar, qaydlar, tug'ilgan kunlar</span></span></div>
       <div><span><span data-l="en"><b>Office</b> — assets, desks, repairs, activity log</span><span data-l="uz" class="tb"><b>Ofis</b> — jihozlar, ish joylari, ta'mirlar, faoliyat jurnali</span></span></div>
-      <div><span><span data-l="en"><b>Space AI assistant</b> — read-only answers from the Client's own content</span><span data-l="uz" class="tb"><b>Space AI yordamchisi</b> — Buyurtmachi materiallari asosida faqat o'qish uchun javoblar</span></span></div>
+      <div><span><span data-l="en"><b>Space AI assistant</b> — read-only answers from SpaceZero LLC's own content</span><span data-l="uz" class="tb"><b>Space AI yordamchisi</b> — SpaceZero LLC materiallari asosida faqat o'qish uchun javoblar</span></span></div>
       <div><span><span data-l="en"><b>Interface</b> — light / dark theme, phone-friendly</span><span data-l="uz" class="tb"><b>Interfeys</b> — yorug' / qorong'i mavzu, telefonga mos</span></span></div>
     </div>
     <p class="stack"><span><i><span data-l="en">Technologies</span><span data-l="uz" class="tx">Texnologiyalar</span></i> Node.js · Express · EJS · Prisma · PostgreSQL · Google Gemini API</span><span><i><span data-l="en">Detailed scope</span><span data-l="uz" class="tx">Batafsil hajm</span></i> <span class="fill" contenteditable="true" data-en="Annex 1" data-uz="1-ilova">Annex 1</span></span></p>
 
-    <h2><span class="n">3</span><span data-l="en">Timeline &amp; payment</span><span data-l="uz" class="tx">Muddat va to'lov</span></h2>
+    <h2><span class="n">3</span><span data-l="en">Timeline</span><span data-l="uz" class="tx">Muddat</span></h2>
     <table>
       <tr><td class="k"><span data-l="en">Start date</span><span data-l="uz" class="tb">Boshlanish sanasi</span></td><td class="v"><span class="fill" contenteditable="true" data-en="September 10, 2026" data-uz="2026-yil 10-sentabr">September 10, 2026</span></td></tr>
       <tr><td class="k"><span data-l="en">Delivery date</span><span data-l="uz" class="tb">Topshirish sanasi</span></td><td class="v"><span class="fill" contenteditable="true" data-en="November 20, 2026" data-uz="2026-yil 20-noyabr">November 20, 2026</span></td></tr>
-      <tr><td class="k"><span data-l="en">Total fee</span><span data-l="uz" class="tb">Umumiy narx</span></td><td class="v"><b class="price">US$10,000</b></td></tr>
-      <tr><td class="k"><span data-l="en">Payment schedule</span><span data-l="uz" class="tb">To'lov tartibi</span></td><td class="v"><span class="fill" contenteditable="true" data-ph="e.g. advance % / on acceptance %" data-ph-uz="masalan: oldindan % / qabulda %"></span></td></tr>
-      <tr><td class="k"><span data-l="en">Payment method</span><span data-l="uz" class="tb">To'lov usuli</span></td><td class="v"><span class="fill" contenteditable="true" data-ph="bank transfer / card" data-ph-uz="bank o'tkazmasi / karta"></span></td></tr>
     </table>
 
-    <div class="pagefoot"><span>UzLeeder × SpaceZero Group · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 1 / 2</span><span data-l="uz" class="tx">1 / 2-sahifa</span></span></div>
+    <div class="pagefoot"><span>UzLeeder × SpaceZero LLC · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 1 / 2</span><span data-l="uz" class="tx">1 / 2-sahifa</span></span></div>
   </section>
 
   <!-- ===================== PAGE 2 ===================== -->
@@ -267,13 +258,13 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
 
     <h2 style="margin-top:.2rem"><span class="n">4</span><span data-l="en">Terms</span><span data-l="uz" class="tx">Shartlar</span></h2>
     <ol class="terms">
-      <li><div><span data-l="en"><b>Delivery and acceptance.</b> The Developer hands over the platform, access and handover notes. The Client reviews it within <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="review" data-ph="…">10</span> working days</span> and either signs the acceptance act or lists the defects in writing; agreed defects are fixed and re-submitted.</span><span data-l="uz" class="tb"><b>Topshirish va qabul qilish.</b> Ishlab chiquvchi platformani, kirish ma'lumotlarini va topshirish yo'riqnomasini topshiradi. Buyurtmachi uni <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="review" data-ph="…">10</span> ish kuni</span> ichida tekshiradi va qabul-topshirish dalolatnomasini imzolaydi yoki kamchiliklarni yozma ravishda ko'rsatadi; kelishilgan kamchiliklar tuzatilib, qayta topshiriladi.</span></div></li>
-      <li><div><span data-l="en"><b>Changes.</b> Work outside Annex 1 is done only after both parties agree its scope, price and timeline in writing.</span><span data-l="uz" class="tb"><b>O'zgarishlar.</b> 1-ilovadan tashqari ishlar faqat ularning hajmi, narxi va muddati ikki tomon o'rtasida yozma kelishilgandan keyin bajariladi.</span></div></li>
-      <li><div><span data-l="en"><b>Rights.</b> After full payment the Client owns the source code and content made specifically for this project. The Developer keeps its pre-existing tools and components and grants the Client a free, permanent licence to use them inside the platform. The Developer may name the project in its portfolio without disclosing confidential data.</span><span data-l="uz" class="tb"><b>Huquqlar.</b> To'liq to'lovdan so'ng ushbu loyiha uchun maxsus yaratilgan dastur kodi va kontent Buyurtmachiga tegishli bo'ladi. Ishlab chiquvchi o'zining avvaldan mavjud vositalari va komponentlarini saqlab qoladi hamda Buyurtmachiga ulardan platforma ichida bepul va muddatsiz foydalanish huquqini beradi. Ishlab chiquvchi maxfiy ma'lumotlarni oshkor qilmagan holda loyihani o'z portfoliosida ko'rsatishi mumkin.</span></div></li>
-      <li><div><span data-l="en"><b>Confidentiality and personal data.</b> Each party keeps the other's confidential information secret, including traveller and client details, fares, bookings, partner terms, and the GDS and other access credentials kept in the platform. Employee and client personal data is processed only for this project, under the Law of the Republic of Uzbekistan "On Personal Data", with access limited to the people who need it; at the end of the work it is returned or deleted as the Client instructs.</span><span data-l="uz" class="tb"><b>Maxfiylik va shaxsga doir ma'lumotlar.</b> Har bir tomon ikkinchi tomonning maxfiy ma'lumotlarini, jumladan sayohatchi va mijozlar ma'lumotlari, tariflar, bronlar, hamkorlik shartlari hamda platformada saqlanadigan GDS va boshqa kirish ma'lumotlarini sir saqlaydi. Xodimlar va mijozlarning shaxsga doir ma'lumotlari faqat ushbu loyiha uchun, O'zbekiston Respublikasining "Shaxsga doir ma'lumotlar to'g'risida"gi Qonuniga muvofiq ishlanadi va ularga faqat zarur shaxslar kira oladi; ish yakunida ular Buyurtmachi ko'rsatmasiga ko'ra qaytariladi yoki o'chiriladi.</span></div></li>
-      <li><div><span data-l="en"><b>AI features.</b> Space AI and the AI practice tools send only the text each feature needs to the Google Gemini API, under an account chosen by the Client. Their answers support staff and never replace a supervisor's decision.</span><span data-l="uz" class="tb"><b>AI imkoniyatlari.</b> Space AI va AI mashq vositalari har bir funksiya uchun zarur matnnigina Buyurtmachi tanlagan hisob orqali Google Gemini API'ga yuboradi. Ularning javoblari xodimlarga yordam beradi va hech qachon rahbar qarorining o'rnini bosmaydi.</span></div></li>
-      <li><div><span data-l="en"><b>Deployment and support.</b> UzLeeder deploys the platform together with its technical partner shohcodes. As an UzLeeder client, SpaceZero receives support free of charge and without time limit for any kind of issue with the platform.</span><span data-l="uz" class="tb"><b>Joylashtirish va qo'llab-quvvatlash.</b> Platformani UzLeeder o'zining texnik hamkori shohcodes bilan birga joylashtiradi. SpaceZero UzLeeder mijozi bo'lgani uchun platformadagi har qanday muammo bo'yicha qo'llab-quvvatlash bepul va muddatsiz beriladi.</span></div></li>
-      <li><div><span data-l="en"><b>Termination.</b> Either party may end the agreement with <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="notice" data-ph="…">15</span> days’</span> written notice. The Client pays for the work completed up to that date and receives it.</span><span data-l="uz" class="tb"><b>Bekor qilish.</b> Har bir tomon <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="notice" data-ph="…">15</span> kun</span> oldin yozma ogohlantirib, shartnomani bekor qilishi mumkin. Buyurtmachi shu sanagacha bajarilgan ish uchun haq to'laydi va uni qabul qilib oladi.</span></div></li>
+      <li><div><span data-l="en"><b>Delivery and acceptance.</b> The Developer hands over the platform, access and handover notes. SpaceZero LLC reviews it within <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="review" data-ph="…">10</span> working days</span> and either signs the acceptance act or lists the defects in writing; agreed defects are fixed and re-submitted.</span><span data-l="uz" class="tb"><b>Topshirish va qabul qilish.</b> Ishlab chiquvchi platformani, kirish ma'lumotlarini va topshirish yo'riqnomasini topshiradi. SpaceZero LLC uni <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="review" data-ph="…">10</span> ish kuni</span> ichida tekshiradi va qabul-topshirish dalolatnomasini imzolaydi yoki kamchiliklarni yozma ravishda ko'rsatadi; kelishilgan kamchiliklar tuzatilib, qayta topshiriladi.</span></div></li>
+      <li><div><span data-l="en"><b>Changes.</b> Work outside Annex 1 is done only after both parties agree its scope and timeline in writing.</span><span data-l="uz" class="tb"><b>O'zgarishlar.</b> 1-ilovadan tashqari ishlar faqat ularning hajmi va muddati ikki tomon o'rtasida yozma kelishilgandan keyin bajariladi.</span></div></li>
+      <li><div><span data-l="en"><b>Rights.</b> On acceptance SpaceZero LLC owns the source code and content made specifically for this project. The Developer keeps its pre-existing tools and components and grants SpaceZero LLC a free, permanent licence to use them inside the platform. The Developer may name the project in its portfolio without disclosing confidential data.</span><span data-l="uz" class="tb"><b>Huquqlar.</b> Qabul qilingandan so'ng ushbu loyiha uchun maxsus yaratilgan dastur kodi va kontent SpaceZero LLC'ga tegishli bo'ladi. Ishlab chiquvchi o'zining avvaldan mavjud vositalari va komponentlarini saqlab qoladi hamda SpaceZero LLC'ga ulardan platforma ichida bepul va muddatsiz foydalanish huquqini beradi. Ishlab chiquvchi maxfiy ma'lumotlarni oshkor qilmagan holda loyihani o'z portfoliosida ko'rsatishi mumkin.</span></div></li>
+      <li><div><span data-l="en"><b>Confidentiality and personal data.</b> Each party keeps the other's confidential information secret, including traveller and client details, fares, bookings, partner terms, and the GDS and other access credentials kept in the platform. Employee and client personal data is processed only for this project, under the Law of the Republic of Uzbekistan "On Personal Data", with access limited to the people who need it; at the end of the work it is returned or deleted as SpaceZero LLC instructs.</span><span data-l="uz" class="tb"><b>Maxfiylik va shaxsga doir ma'lumotlar.</b> Har bir tomon ikkinchi tomonning maxfiy ma'lumotlarini, jumladan sayohatchi va mijozlar ma'lumotlari, tariflar, bronlar, hamkorlik shartlari hamda platformada saqlanadigan GDS va boshqa kirish ma'lumotlarini sir saqlaydi. Xodimlar va mijozlarning shaxsga doir ma'lumotlari faqat ushbu loyiha uchun, O'zbekiston Respublikasining "Shaxsga doir ma'lumotlar to'g'risida"gi Qonuniga muvofiq ishlanadi va ularga faqat zarur shaxslar kira oladi; ish yakunida ular SpaceZero LLC ko'rsatmasiga ko'ra qaytariladi yoki o'chiriladi.</span></div></li>
+      <li><div><span data-l="en"><b>AI features.</b> Space AI and the AI practice tools send only the text each feature needs to the Google Gemini API, under an account chosen by SpaceZero LLC. Their answers support staff and never replace a supervisor's decision.</span><span data-l="uz" class="tb"><b>AI imkoniyatlari.</b> Space AI va AI mashq vositalari har bir funksiya uchun zarur matnnigina SpaceZero LLC tanlagan hisob orqali Google Gemini API'ga yuboradi. Ularning javoblari xodimlarga yordam beradi va hech qachon rahbar qarorining o'rnini bosmaydi.</span></div></li>
+      <li><div><span data-l="en"><b>Deployment and support.</b> UzLeeder deploys the platform together with its technical partner shohcodes. As UzLeeder's partner, SpaceZero LLC receives support free of charge and without time limit for any kind of issue with the platform.</span><span data-l="uz" class="tb"><b>Joylashtirish va qo'llab-quvvatlash.</b> Platformani UzLeeder o'zining texnik hamkori shohcodes bilan birga joylashtiradi. SpaceZero LLC UzLeeder hamkori bo'lgani uchun platformadagi har qanday muammo bo'yicha qo'llab-quvvatlash bepul va muddatsiz beriladi.</span></div></li>
+      <li><div><span data-l="en"><b>Termination.</b> Either party may end the agreement with <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="notice" data-ph="…">15</span> days’</span> written notice. SpaceZero LLC receives the work completed up to that date.</span><span data-l="uz" class="tb"><b>Bekor qilish.</b> Har bir tomon <span class="term-days"><span class="fill fill-days" contenteditable="plaintext-only" inputmode="numeric" data-sync="notice" data-ph="…">15</span> kun</span> oldin yozma ogohlantirib, shartnomani bekor qilishi mumkin. SpaceZero LLC shu sanagacha bajarilgan ishni qabul qilib oladi.</span></div></li>
       <li><div><span data-l="en"><b>Disputes and governing law.</b> This agreement is governed by the laws of the Republic of Uzbekistan. Disputes are first settled by negotiation, then by the competent court in Tashkent.</span><span data-l="uz" class="tb"><b>Nizolar va qo'llaniladigan huquq.</b> Ushbu shartnoma O'zbekiston Respublikasi qonunchiligiga bo'ysunadi. Nizolar avval muzokaralar yo'li bilan, kelishuvga erishilmasa, Toshkent shahridagi vakolatli sud tomonidan hal qilinadi.</span></div></li>
       <li><div><span data-l="en"><b>Final provisions.</b> Changes to this agreement are valid only in writing and signed by both parties. The agreement is made in two copies of equal legal force, one for each party, and takes effect on signing.</span><span data-l="uz" class="tb"><b>Yakuniy qoidalar.</b> Ushbu shartnomaga o'zgartirishlar faqat yozma shaklda va ikki tomon imzosi bilan haqiqiy hisoblanadi. Shartnoma teng yuridik kuchga ega ikki nusxada, har bir tomon uchun bittadan tuziladi va imzolangan kundan kuchga kiradi.</span></div></li>
     </ol>
@@ -291,7 +282,7 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
 
     <div class="signs">
       <div class="sign uzl">
-        <div class="side"><span data-l="en">Developer</span><span data-l="uz" class="tx">Ishlab chiquvchi</span></div>
+        <div class="side"><span data-l="en">Development partner</span><span data-l="uz" class="tx">Ishlab chiquvchi hamkor</span></div>
         <img class="sig" src="/sign-founder.png" alt="Signature of Mekhriddin Abdualim, Founder of UzLeeder"/>
         <img class="stamp" src="/emblem-stamp.svg" alt="UzLeeder official stamp"/>
         <div class="line"></div>
@@ -299,14 +290,14 @@ body.signed .sig{display:block;position:absolute;left:-.3rem;bottom:2.55rem;heig
         <div class="rl"><span data-l="en">Founder, UzLeeder</span><span data-l="uz" class="tx">UzLeeder asoschisi</span><br><em><span data-l="en">Signature · date</span><span data-l="uz" class="tx">Imzo · sana</span></em></div>
       </div>
       <div class="sign">
-        <div class="side"><span data-l="en">Client</span><span data-l="uz" class="tx">Buyurtmachi</span></div>
+        <div class="side"><span data-l="en">Partner</span><span data-l="uz" class="tx">Hamkor</span></div>
         <div class="line"></div>
-        <div class="nm">Ali Ahmed</div>
-        <div class="rl"><span data-l="en">CEO, SpaceZero Group</span><span data-l="uz" class="tx">SpaceZero Group bosh direktori</span><br><em><span data-l="en">Signature · date</span><span data-l="uz" class="tx">Imzo · sana</span></em></div>
+        <div class="nm">SpaceZero LLC</div>
+        <div class="rl"><span data-l="en">Authorized representative</span><span data-l="uz" class="tx">Vakolatli vakil</span><br><em><span data-l="en">Signature · date</span><span data-l="uz" class="tx">Imzo · sana</span></em></div>
       </div>
     </div>
 
-    <div class="pagefoot"><span>UzLeeder × SpaceZero Group · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 2 / 2</span><span data-l="uz" class="tx">2 / 2-sahifa</span></span></div>
+    <div class="pagefoot"><span>UzLeeder × SpaceZero LLC · <span data-l="en">Software Development Agreement</span><span data-l="uz" class="tx">Dasturiy ta'minot ishlab chiqish shartnomasi</span></span><span><span data-l="en">Page 2 / 2</span><span data-l="uz" class="tx">2 / 2-sahifa</span></span></div>
   </section>
 </div>
 

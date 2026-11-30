@@ -2,7 +2,7 @@
 <html lang="en" data-title-uz="UzLeeder — Rasmiy xizmatlar va narxlar">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=900"/>
 <meta name="robots" content="noindex, nofollow"/>
 <title>UzLeeder — Official Services & Pricing</title>
 <link rel="icon" type="image/svg+xml" href="/icon.svg"/>
@@ -77,12 +77,6 @@ tr:last-child td{border-bottom:none}
 .stamp img{width:100%;height:100%;display:block;transform:rotate(-8deg);opacity:.88;mix-blend-mode:multiply}
 .stamp .st-txt{font-size:.52rem;font-weight:800;letter-spacing:.05em;color:var(--accent);text-transform:uppercase;line-height:1.2;transform:rotate(-8deg)}
 
-@media(max-width:680px){
-  .inner{padding:2rem 1.3rem}
-  .plans{grid-template-columns:1fr 1fr}
-  .cols,.contact{grid-template-columns:1fr}
-  .foot{flex-direction:column;align-items:center;gap:1.4rem;text-align:center}
-}
 @media print{
   body{background:#fff}
   .bar{display:none}
@@ -97,7 +91,8 @@ tr:last-child td{border-bottom:none}
 .logo-lockup .brand .uz{color:#1c2233}.logo-lockup .brand .lr{color:#e5243b}
 .logo-lockup .brand-sub{margin-top:.35rem;letter-spacing:.42em}
 .head-for{font-family:'Segoe UI',system-ui,sans-serif;font-size:.62rem;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.8rem}
-@media(max-width:560px){.logo-mark{width:46px;height:42px}.logo-lockup .brand{font-size:1.7rem}}
+/* a document, not a web page: one fixed layout on every device */
+@media screen{html,body{min-width:900px}}
 </style>
 <script src="/doc-lang.js"></script>
 <script src="/uz-latin.js?v=2"></script>

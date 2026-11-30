@@ -18,7 +18,7 @@
       p1_t: "Identify", p1_d: "Discover meaningful problems and underserved opportunities.", p2_t: "Build", p2_d: "Turn validated concepts into usable products through thoughtful engineering and product design.",
       p3_t: "Evolve", p3_d: "Test, learn, improve, and expand when the evidence supports the next step.", d_k: "Directory", d_h: "Our Ventures",
       d_p: "Explore the products and initiatives we are developing, researching, and bringing to life.", note: "“Research” means there is no public product yet. Figures in the decks are hypotheses, not results.",
-      f_home: "Home", title: "Startups & Ventures | UzLeeder",
+      f_home: "Home", title: "UzLeeder — Startups & Ventures",
       desc: "Explore UzLeeder ventures, emerging technology initiatives, and digital products being developed for the AI era.", preview: "Preview — unpublished drafts", preview_err: "Preview unavailable — sign in to the Control Center first", filter: "Filter by category" },
     uz: { skip: "Kontentga o'tish", nav_services: "Xizmatlar", nav_work: "Ishlar", nav_startups: "Startaplar", nav_how: "Qanday ishlaymiz", nav_about: "Haqida", nav_contact: "Aloqa", btn_discuss: "Loyihani muhokama qilish",
       eyebrow: "UzLeeder Ventures", h1: "Keyingi bosqichni <em>quramiz.</em>", lead: "Real muammolarni hal qiladigan, foydali raqamli mahsulotlar yaratadigan va AI davrida yangi imkoniyatlar ochadigan texnologik loyihalarni quramiz va o'rganamiz.",
@@ -27,7 +27,7 @@
       p1_t: "Aniqlash", p1_d: "Muhim muammolar va e'tibordan chetda qolgan imkoniyatlarni topish.", p2_t: "Qurish", p2_d: "Tasdiqlangan g'oyalarni puxta muhandislik va mahsulot dizayni orqali foydali mahsulotga aylantirish.",
       p3_t: "Rivojlantirish", p3_d: "Sinash, o'rganish, yaxshilash — va dalillar tasdiqlaganda kengaytirish.", d_k: "Katalog", d_h: "Bizning loyihalar",
       d_p: "Ishlab chiqayotgan, o'rganayotgan va hayotga tatbiq etayotgan mahsulot va tashabbuslarimiz.", note: "“Tadqiqot” — hali ochiq mahsulot yo'q degani. Taqdimotlardagi raqamlar natija emas, faraz.",
-      f_home: "Bosh sahifa", title: "Startaplar va loyihalar | UzLeeder",
+      f_home: "Bosh sahifa", title: "UzLeeder — Startaplar va loyihalar",
       desc: "UzLeeder loyihalari, yangi texnologik tashabbuslar va AI davri uchun ishlab chiqilayotgan raqamli mahsulotlar.", preview: "Ko'rib chiqish — e'lon qilinmagan qoralamalar", preview_err: "Ko'rib chiqish ishlamadi — avval Control Center'ga kiring", filter: "Kategoriya bo'yicha saralash" },
     ru: { skip: "К содержимому", nav_services: "Услуги", nav_work: "Работы", nav_startups: "Стартапы", nav_how: "Как мы работаем", nav_about: "О нас", nav_contact: "Контакты", btn_discuss: "Обсудить проект",
       eyebrow: "UzLeeder Ventures", h1: "Строим то, что <em>будет дальше.</em>", lead: "Мы создаём и исследуем технологические проекты, которые решают реальные задачи, дают полезные цифровые продукты и открывают новые возможности эпохи AI.",
@@ -36,7 +36,7 @@
       p1_t: "Найти", p1_d: "Находить значимые проблемы и недооценённые возможности.", p2_t: "Построить", p2_d: "Превращать проверенные идеи в рабочие продукты через продуманную инженерию и дизайн.",
       p3_t: "Развивать", p3_d: "Тестировать, учиться, улучшать и расширяться, когда это подтверждают факты.", d_k: "Каталог", d_h: "Наши проекты",
       d_p: "Продукты и инициативы, которые мы разрабатываем, исследуем и воплощаем.", note: "«Исследование» значит, что публичного продукта пока нет. Цифры в презентациях — гипотезы, а не результаты.",
-      f_home: "Главная", title: "Стартапы и проекты | UzLeeder",
+      f_home: "Главная", title: "UzLeeder — Стартапы и проекты",
       desc: "Проекты UzLeeder, новые технологические инициативы и цифровые продукты, создаваемые для эпохи AI.", preview: "Предпросмотр — неопубликованные черновики", preview_err: "Предпросмотр недоступен — сначала войдите в Control Center", filter: "Фильтр по категории" }
   };
 
@@ -105,8 +105,8 @@
     if (m) {
       $("#suDetailBody").innerHTML = v ? SU.detail(v, lang)
         : '<div class="su-notfound"><a class="su-back" href="/startups" data-su-link=""><span aria-hidden="true">← </span>' + SU.esc(SU.t("back", lang)) + "</a><h1>" + SU.esc(SU.t("notfound", lang)) + "</h1></div>";
-      if (v) setMeta(v.name + " — " + SU.t("st_" + v.status, lang) + " | UzLeeder", SU.tx(v.tagline, lang) || SU.tx(v.summary, lang) || p("desc"), "/startups/" + v.slug);
-      else setMeta(SU.t("notfound", lang) + " | UzLeeder", p("desc"), "/startups");
+      if (v) setMeta("UzLeeder — " + v.name, SU.tx(v.tagline, lang) || SU.tx(v.summary, lang) || p("desc"), "/startups/" + v.slug);
+      else setMeta("UzLeeder — " + SU.t("notfound", lang), p("desc"), "/startups");
       // unknown or unpublished address: keep it out of search results
       var rb = $("meta[name=robots]"); if (rb) rb.setAttribute("content", v ? "index, follow" : "noindex, follow");
       if (focus) { var h = $("#suDetail h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }

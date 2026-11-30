@@ -183,7 +183,7 @@
     var note = o && !o[lang] ? '<p class="mc-note">' + esc(lang === "uz" ? t("otherLang") : T.en.otherLang) + "</p>" : "";
     return note + '<div class="mc-prose" lang="' + txLang(o) + '">' + M.render(tx(o), { shift: 0 }).html + "</div>";
   }
-  function setTitle(s) { document.title = s + " — Max’s Code"; }
+  function setTitle(s) { document.title = "UzLeeder — " + (s || "Coding & Learning Journey"); }
   // "3 entries · 2 videos · 1 project · since 2 Nov 2026" — from the real published counts
   function countLine(st) {
     var n = function (k, one, many, uz) { return k + " " + (lang === "uz" ? uz : k === 1 ? one : many); };
@@ -217,6 +217,7 @@
       '</dl><p class="mc-st-foot">' + esc(t("stFrom")) + "</p></div>";
   }
   V.home = function (d) {
+    setTitle("");
     var s = d.settings || {}, st = d.stats || {};
     var html = '<section class="mc-hero"><div class="container mc-hero-in"><div class="mc-hero-t"><p class="mc-kicker"><span aria-hidden="true">&gt;_</span> ' + esc(t("eyebrow")) + "</p>" +
       '<h1><span>' + esc(t("h1a")) + '</span> <span class="mc-h1b">' + esc(t("h1b")) + '</span></h1><p class="mc-lede">' + esc(tx(s.description) || t("desc")) + "</p>" +

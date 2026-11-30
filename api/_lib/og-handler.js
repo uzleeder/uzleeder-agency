@@ -45,7 +45,7 @@ async function logoData(s, base) {
 
 function withMeta(html, s, base) {
   const name = s.name || s.slug, tagline = en(s.tagline) || en(s.summary);
-  const title = name + (tagline ? " — " + tagline : "") + " | UzLeeder";
+  const title = "UzLeeder — " + name;   // one naming system: UzLeeder — [section]
   const desc = (en(s.summary) || tagline || "A UzLeeder venture.").replace(/\s+/g, " ").slice(0, 280);
   const url = "https://uzleeder.uz/startups/" + s.slug;
   const img = base + "/startups/" + s.slug + "/card.png?v=" + version(s);

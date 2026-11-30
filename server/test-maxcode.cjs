@@ -117,7 +117,7 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
 
   /* ---------- SEO: page meta, sitemap ---------- */
   const page = (await PUB({ mcpage: "journal/" + j1.slug })).buf.toString();
-  check("article page has its own title and canonical", page.includes("<title>Day 1: Variables in Python — Max’s Code</title>") && page.includes('<link rel="canonical" href="https://uzleeder.uz/maxcode/journal/' + j1.slug + '"'));
+  check("article page has its own title and canonical", page.includes("<title>UzLeeder — Day 1: Variables in Python</title>") && page.includes('<link rel="canonical" href="https://uzleeder.uz/maxcode/journal/' + j1.slug + '"'));
   check("article page carries BlogPosting JSON-LD", /"@type":"BlogPosting"/.test(page));
   const draft2 = (await W("mc.save", { kind: "journal", title: { en: "Secret draft" }, summary: { en: "s" }, content: { en: "c" } })).json.item;
   const dp = (await PUB({ mcpage: "journal/" + draft2.slug })).buf.toString();

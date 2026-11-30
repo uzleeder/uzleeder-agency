@@ -11,6 +11,7 @@
             [data-sync="key"]  fields that repeat in the English and Uzbek text keep one value
             [data-date="today" | "YYYY-MM-DD"]  a date written in the document's language
             <html data-title-uz="…">  Uzbek page title (data-title-en overrides the English one)
+   Fields are view-only for visitors; only a confirmed admin session unlocks them (see lock / checkAdmin).
    The switch sits in the toolbar (.bar), which is never printed. Nothing is stored or sent. */
 (function () {
   "use strict";
@@ -37,7 +38,11 @@
     ".dl-right{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}" +
     ".dl-edit-field{outline:1px dashed currentColor;outline-offset:2px;cursor:text}" +
     ".dl-edit-field:focus{outline:2px solid #2461ab;outline-offset:2px}" +
-    "@media print{.dl-switch{display:none!important}.dl-edit-field{outline:0!important}}";
+    "@media print{.dl-switch{display:none!important}.dl-edit-field{outline:0!important}}" +
+    // view-only until the UzLeeder admin is confirmed: fields read as plain text, empty ones as blank lines
+    "html.dl-locked .fill,html.dl-locked [data-dl-ce]{cursor:default!important}" +
+    "html.dl-locked .fill:empty::before{content:''!important}" +
+    "html.dl-locked .fill:focus{background:none!important}";
   (d.head || root).appendChild(css);
 
   var MONTHS = {
@@ -138,7 +143,56 @@
     if (firstField) firstField.focus({ preventScroll: true });
   }
 
+  // Only the UzLeeder admin types in documents. Every field starts locked (and the founder's-signature
+  // switch hidden); they open only after /api/content?draft=1 accepts the admin's session token
+  // (signed in at /admin in this browser tab; the Control Center's Edit button passes it on).
+  var HINT = {
+    locked: [["en", "View only — the UzLeeder admin edits this document. You can print or save it as a PDF."],
+             ["uz", "Faqat ko‘rish uchun — hujjatni UzLeeder administratori tahrirlaydi. Uni chop etish yoki PDF qilib saqlash mumkin."]]
+  };
+  var hintNodes = null;
+  function setHint(lines) {
+    var hint = d.querySelector(".bar p");
+    if (!hint) return;
+    if (!hintNodes) hintNodes = Array.from(hint.childNodes);
+    hint.replaceChildren();
+    if (!lines) { hintNodes.forEach(function (n) { hint.appendChild(n); }); return; }
+    lines.forEach(function (tr) {
+      var s = d.createElement("span"); s.dataset.l = tr[0]; s.textContent = tr[1]; hint.appendChild(s);
+    });
+  }
+  function signSwitch() { var box = d.getElementById("signToggle"); return box && (box.closest("label") || box); }
+  function lock() {
+    root.classList.add("dl-locked");
+    d.querySelectorAll("[contenteditable]").forEach(function (el) {
+      if (!el.hasAttribute("data-dl-ce")) el.setAttribute("data-dl-ce", el.getAttribute("contenteditable"));
+      el.setAttribute("contenteditable", "false");
+      el.removeAttribute("tabindex");
+    });
+    var sw = signSwitch(); if (sw) sw.hidden = true;
+    var box = d.getElementById("signToggle"); if (box && box.checked) { box.checked = false; d.body.classList.remove("signed"); }
+    setHint(HINT.locked);
+  }
+  function unlock() {
+    root.classList.remove("dl-locked");
+    d.querySelectorAll("[data-dl-ce]").forEach(function (el) {
+      el.setAttribute("contenteditable", el.getAttribute("data-dl-ce")); el.removeAttribute("data-dl-ce");
+    });
+    var sw = signSwitch(); if (sw) sw.hidden = false;
+    setHint(null);
+    mountEditor();
+  }
+  function checkAdmin() {
+    var token = "";
+    try { token = sessionStorage.getItem("uz_admin_token") || ""; } catch (e) {}
+    if (!token || !window.fetch) return;
+    fetch("/api/content?draft=1", { cache: "no-store", headers: { Authorization: "Bearer " + token } })
+      .then(function (r) { if (r.ok) unlock(); })
+      .catch(function () {});
+  }
+
   function init() {
+    lock();
     // someone typed into a field: keep their text in every language
     d.addEventListener("input", function (e) {
       if (!e.target.closest) return;
@@ -149,7 +203,7 @@
     });
     mountSwitch();
     apply();
-    mountEditor();
+    checkAdmin();
   }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", init); else init();
 

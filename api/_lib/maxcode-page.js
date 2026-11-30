@@ -22,14 +22,14 @@ const origin = req => {
 };
 const absImg = (u, base) => !u ? "" : /^https:\/\//i.test(u) ? u : base + u;
 const SECTION = {
-  "": ["Max’s Code — Building the Future, One Line at a Time.", "A public development journey through Python, software engineering, AI systems, experiments and the technologies shaping tomorrow — by UzLeeder’s founder."],
-  journal: ["Coding Journal — Max’s Code", "What I learned, built and fixed — the coding journal of UzLeeder’s founder."],
-  projects: ["Projects — Max’s Code", "Software projects and experiments, each with its real status."],
-  roadmap: ["Learning Roadmap — Max’s Code", "The learning roadmap: topics, honest statuses and dates."],
-  snippets: ["Code Snippets — Max’s Code", "Reusable code examples with explanations."],
-  videos: ["Videos — Max’s Code", "Coding lessons and development videos from the Max’s Code YouTube channel, with the code and notes that go with them."],
-  topics: ["Topics — Max’s Code", "Browse lessons, videos, snippets and projects by topic."],
-  about: ["About — Max’s Code", "Why Max’s Code exists: learning in public inside UzLeeder."]
+  "": ["UzLeeder — Coding & Learning Journey", "A public development journey through Python, software engineering, AI systems, experiments and the technologies shaping tomorrow — by UzLeeder’s founder."],
+  journal: ["UzLeeder — Coding Journal", "What I learned, built and fixed — the coding journal of UzLeeder’s founder."],
+  projects: ["UzLeeder — Coding Projects", "Software projects and experiments, each with its real status."],
+  roadmap: ["UzLeeder — Learning Roadmap", "The learning roadmap: topics, honest statuses and dates."],
+  snippets: ["UzLeeder — Code Snippets", "Reusable code examples with explanations."],
+  videos: ["UzLeeder — Coding Videos", "Coding lessons and development videos from the Max’s Code YouTube channel, with the code and notes that go with them."],
+  topics: ["UzLeeder — Topics", "Browse lessons, videos, snippets and projects by topic."],
+  about: ["UzLeeder — About the Journey", "Why Max’s Code exists: learning in public inside UzLeeder."]
 };
 const KIND = { journal: "journal", projects: "project", snippets: "snippet", videos: "video" };
 
@@ -53,25 +53,25 @@ function setMeta(html, m) {
 async function pageMeta(path, base) {
   const parts = String(path || "").replace(/^\/+|\/+$/g, "").split("/").filter(Boolean).slice(0, 2);
   const sec = parts[0] || "";
-  if (!SECTION[sec]) return { title: "Not found — Max’s Code", desc: SECTION[""][1], url: BASE, noindex: true };
+  if (!SECTION[sec]) return { title: "UzLeeder — Not Found", desc: SECTION[""][1], url: BASE, noindex: true };
   if (sec === "topics" && parts[1]) {
     // a topic page exists only while something published carries that tag
     const P = await mc.publishedAll(), tag = parts[1].toLowerCase();
     const n = ["journal", "snippet", "video", "project"].reduce((a, k) => a + P[k].filter(r => (r.tags || []).includes(tag)).length, 0);
-    return { title: "#" + tag + " — Topics — Max’s Code", desc: n + " published lesson" + (n === 1 ? "" : "s") + ", videos, snippets and projects about " + tag + " in Max’s Code.", url: BASE + "/topics/" + tag, noindex: !n || !mc.SLUG.test(tag) };
+    return { title: "UzLeeder — #" + tag, desc: n + " published lesson" + (n === 1 ? "" : "s") + ", videos, snippets and projects about " + tag + " in Max’s Code.", url: BASE + "/topics/" + tag, noindex: !n || !mc.SLUG.test(tag) };
   }
   if (!parts[1] || !KIND[sec]) {
     const s = sec ? null : await mc.settings().catch(() => null);
-    const title = (s && s.seoTitle) || SECTION[sec][0], desc = (s && s.seoDescription) || SECTION[sec][1];
+    const title = SECTION[sec][0], desc = (s && s.seoDescription) || SECTION[sec][1];
     return { title, desc, url: BASE + (sec ? "/" + sec : ""), ld: sec ? null : { "@context": "https://schema.org", "@type": "Blog", name: "Max’s Code", url: BASE, publisher: { "@type": "Organization", name: "UzLeeder", url: "https://uzleeder.uz" } } };
   }
   let item = null;
   try { item = await mc.publicItem(KIND[sec], parts[1]); } catch (e) { item = null; }
-  if (!item) return { title: "Not found — Max’s Code", desc: SECTION[sec][1], url: BASE + "/" + sec, noindex: true };
+  if (!item) return { title: "UzLeeder — Not Found", desc: SECTION[sec][1], url: BASE + "/" + sec, noindex: true };
   const url = BASE + "/" + sec + "/" + item.slug, name = txt(item.title);
   if (sec === "journal") {
     const desc = item.seoDescription || txt(item.summary) || SECTION.journal[1];
-    return { title: (item.seoTitle || name) + " — Max’s Code", desc, url, type: "article", image: absImg(item.coverImage, base),
+    return { title: "UzLeeder — " + (item.seoTitle || name), desc, url, type: "article", image: absImg(item.coverImage, base),
       ld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: name, description: desc, url, datePublished: item.publishedAt, dateModified: item.updatedAt,
         image: item.coverImage ? absImg(item.coverImage, base) : undefined, inLanguage: item.content && item.content.uz && !item.content.en ? "uz" : "en",
         author: { "@type": "Person", name: "Max", url: BASE + "/about" }, publisher: { "@type": "Organization", name: "UzLeeder", url: "https://uzleeder.uz" }, keywords: (item.tags || []).join(", ") || undefined } };

@@ -7,7 +7,7 @@ const PROJECT = path.join(__dirname, "..");
 const DOMAIN = "https://uzleeder.uz";
 const LANGS = ["en", "uz", "ru", "fa", "ar"];
 const OG = { en: "en_US", uz: "uz_UZ", ru: "ru_RU", fa: "fa_IR", ar: "ar_AR" };
-const TITLE = "Max — Prompt Engineer & AI-Assisted Developer | UzLeeder";   // the V2 title, same in every language
+const TITLE = "UzLeeder — Toward Superintelligence";   // the homepage title, same in every language
 const META = {
   en: [TITLE, "Max (Mekhriddin Abdualim) — prompt engineer, AI-assisted developer and founder of UzLeeder. Real digital products, AI systems, learning platforms and modern web experiences, built in Tashkent, Uzbekistan."],
   uz: [TITLE, "Max (Mekhriddin Abdualim) — prompt engineer, AI yordamida işlaydigan dasturçi va UzLeeder asosçisi. Real raqamli mahsulotlar, AI tizimlari, ta'lim platformalari va zamonaviy veb-loyihalar — Toşkent, Özbekiston."],

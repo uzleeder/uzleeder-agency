@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="theme-color" content="#07090d"/>
-<title>UzLeeder Control Center</title>
+<title>UzLeeder — Control Center</title>
 <link rel="icon" href="/icon.svg" type="image/svg+xml"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -927,7 +927,7 @@ function go(view, opts) {
   if (location.hash !== "#/" + view) history.replaceState(null, "", "#/" + view);
   $("#crumb").textContent = TITLES[view][0];
   $("#topTitle").textContent = TITLES[view][1];
-  document.title = TITLES[view][1] + " · UzLeeder Control Center";
+  document.title = "UzLeeder — Control Center · " + TITLES[view][1];
   setDrawer(false);
   renderNav();
   VIEWS[view](opts || {});
@@ -1416,7 +1416,7 @@ const BUILTIN = [
     link: "https://t.me/uzleeder", tech: "Python · Flask · SQLite · 2FA · Docker", value: "$2500+"
   },
   {
-    id: "spacezero", name: "SpaceZero Workspace", note: "Client project · SpaceZero Group", prefix: "w_space",
+    id: "spacezero", name: "SpaceZero Workspace", note: "Partnership project · SpaceZero LLC", prefix: "w_space",
     link: "https://workspace.spacezero.uz/", tech: "Node.js · Express · EJS · Prisma · PostgreSQL", value: "Not disclosed"
   },
   {
@@ -2205,8 +2205,8 @@ VIEWS.documents = function (opts) {
     '<p class="hint" style="margin:-6px 0 14px">Choose a language to open a document, or use Edit to fill its fields before saving it as a PDF.</p>' +
     '<div class="doc-cards">' + BUILTIN_DOCS.map(([f, kind, t, note]) =>
       '<article class="doc-card"><div class="doc-card-h"><span class="act-ico gold">' + ico(kind === "Certificate" ? "award" : "file") + '</span><div class="grow"><div class="t">' + esc(t) + '</div><div class="d"><span class="pill">' + esc(kind) + "</span> " + esc(note) + '</div></div></div>' +
-      '<div class="doc-langs">' + DOC_LANGS.map(([l, label, sub]) => '<a class="doc-lang" href="/' + f + (l === "en" ? "" : "?lang=" + l) + '" target="_blank" rel="noopener"><b>' + label + "</b><span>" + sub + "</span></a>").join("") + "</div>" +
-      '<div class="doc-card-footer"><a class="btn btn-ghost btn-sm" href="/' + f + '?edit=1" target="_blank" rel="noopener" aria-label="Edit ' + esc(t) + '">Edit</a><span class="mono doc-path" title="/' + f + '">/' + f + '</span></div></article>').join("") + "</div></div>";
+      '<div class="doc-langs">' + DOC_LANGS.map(([l, label, sub]) => '<a class="doc-lang" href="/' + f + (l === "en" ? "" : "?lang=" + l) + '" target="_blank" rel="opener"><b>' + label + "</b><span>" + sub + "</span></a>").join("") + "</div>" +
+      '<div class="doc-card-footer"><a class="btn btn-ghost btn-sm" href="/' + f + '?edit=1" target="_blank" rel="opener" aria-label="Edit ' + esc(t) + '">Edit</a><span class="mono doc-path" title="/' + f + '">/' + f + '</span></div></article>').join("") + "</div></div>";
   $("#view").innerHTML = html;
   list.forEach((d, i) => {
     const ed = $('[data-ed="' + i + '"]');

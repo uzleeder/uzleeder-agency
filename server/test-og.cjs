@@ -47,7 +47,7 @@ const size = b => [b.readUInt32BE(16), b.readUInt32BE(20)];
 
   const p = await call({ page: "caiber-learn" }), h = p.body.toString();
   check("startup page keeps the app (same HTML, 200)", p.status === 200 && h.length > STATIC.length - 400 && /startups/i.test(h));
-  check("page title is the startup's", /<title>CAIBER Learn — Learn smarter/.test(h));
+  check("page title is UzLeeder — the startup", h.includes("<title>UzLeeder — CAIBER Learn</title>"));
   check("og:image points to this startup's card (versioned)", /og:image" content="https:\/\/uzleeder\.uz\/startups\/caiber-learn\/card\.png\?v=[0-9a-f]{10}"/.test(h));
   check("twitter:image matches og:image", (h.match(/twitter:image" content="([^"]*)/) || [])[1] === (h.match(/og:image" content="([^"]*)/) || [])[1]);
   check("canonical and og:url use uzleeder.uz", /canonical" href="https:\/\/uzleeder\.uz\/startups\/caiber-learn"/.test(h) && /og:url" content="https:\/\/uzleeder\.uz\/startups\/caiber-learn"/.test(h));

@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="robots" content="noindex, nofollow"/>
-<title>Verify a UzLeeder Record</title>
+<title>UzLeeder — Verify a Record</title>
 <meta name="description" content="Check whether a UzLeeder venture record certificate was issued by UzLeeder and whether it is still valid."/>
 <link rel="icon" type="image/svg+xml" href="/icon.svg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -150,7 +150,7 @@ footer a{display:inline-block;padding:8px 0}
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
-    document.title = t("title");
+    document.title = "UzLeeder — " + t("kicker");
     if (last) show(last);
   }
   function row(k, v, cls) { return v ? "<dt>" + esc(t(k)) + '</dt><dd class="' + (cls || "") + '">' + esc(v) + "</dd>" : ""; }
