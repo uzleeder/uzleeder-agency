@@ -1,7 +1,7 @@
 // Portfolio V4 strings — merged last by build-i18n.js. UZ/RU/FA/AR are drafts for native review.
 module.exports = {
 en: {
-  st_live_own: "Live UzLeeder product", st_delivered: "Delivered to the client", own_uzleeder: "UzLeeder product", own_client: "Client project", own_partner: "Partnership project", view_card: "View my digital card",
+  st_live_own: "Live UzLeeder product", st_delivered: "Delivered to the client", own_uzleeder: "UzLeeder product", own_client: "Client project", own_partner: "Partnership project", view_card: "View my digital card", foot_explore: "Explore", foot_company: "Company", foot_top: "Back to top",
   st_demo: "Demonstration", st_dev: "In development", st_private: "Private project", st_concept: "Concept", st_archived: "Archived",
   nav_services: "Services", nav_how: "How it works", nav_about: "About",
   btn_discuss: "Discuss your project", btn_projects: "See real projects",
@@ -72,7 +72,7 @@ en: {
   cs_status_markethub: "Product available for deployment — offered for sale; a walkthrough is available on request."
 },
 uz: {
-  st_live_own: "Ishlayotgan UzLeeder mahsuloti", st_delivered: "Mijozga topshirilgan", own_uzleeder: "UzLeeder mahsuloti", own_client: "Mijoz loyihasi", own_partner: "Hamkorlik loyihasi", view_card: "Raqamli vizitkani ko‘rish",
+  st_live_own: "Ishlayotgan UzLeeder mahsuloti", st_delivered: "Mijozga topshirilgan", own_uzleeder: "UzLeeder mahsuloti", own_client: "Mijoz loyihasi", own_partner: "Hamkorlik loyihasi", view_card: "Raqamli vizitkani ko‘rish", foot_explore: "Bo‘limlar", foot_company: "Kompaniya", foot_top: "Yuqoriga",
   st_demo: "Namoyish", st_dev: "Ishlab chiqilmoqda", st_private: "Yopiq loyiha", st_concept: "Konsepsiya", st_archived: "Arxivlangan",
   nav_services: "Xizmatlar", nav_how: "Qanday ishlaymiz", nav_about: "Haqida",
   btn_discuss: "Loyihani muhokama qilish", btn_projects: "Real loyihalarni ko'rish",
@@ -143,7 +143,7 @@ uz: {
   cs_status_markethub: "Joylashtirishga tayyor mahsulot — sotuvda; so'rov bo'yicha namoyish qilinadi."
 },
 ru: {
-  st_live_own: "Работающий продукт UzLeeder", st_delivered: "Сдан клиенту", own_uzleeder: "Продукт UzLeeder", own_client: "Клиентский проект", own_partner: "Партнёрский проект", view_card: "Открыть цифровую визитку",
+  st_live_own: "Работающий продукт UzLeeder", st_delivered: "Сдан клиенту", own_uzleeder: "Продукт UzLeeder", own_client: "Клиентский проект", own_partner: "Партнёрский проект", view_card: "Открыть цифровую визитку", foot_explore: "Разделы", foot_company: "Компания", foot_top: "Наверх",
   st_demo: "Демонстрация", st_dev: "В разработке", st_private: "Закрытый проект", st_concept: "Концепция", st_archived: "В архиве",
   nav_services: "Услуги", nav_how: "Как мы работаем", nav_about: "О нас",
   btn_discuss: "Обсудить проект", btn_projects: "Смотреть реальные проекты",
@@ -214,7 +214,7 @@ ru: {
   cs_status_markethub: "Продукт, готовый к развёртыванию — продаётся; демонстрация по запросу."
 },
 fa: {
-  st_live_own: "محصول فعال UzLeeder", st_delivered: "تحویل‌شده به مشتری", own_uzleeder: "محصول UzLeeder", own_client: "پروژهٔ مشتری", own_partner: "پروژهٔ مشارکتی", view_card: "مشاهده کارت ویزیت دیجیتال",
+  st_live_own: "محصول فعال UzLeeder", st_delivered: "تحویل‌شده به مشتری", own_uzleeder: "محصول UzLeeder", own_client: "پروژهٔ مشتری", own_partner: "پروژهٔ مشارکتی", view_card: "مشاهده کارت ویزیت دیجیتال", foot_explore: "بخش‌ها", foot_company: "شرکت", foot_top: "بازگشت به بالا",
   st_demo: "نمایشی", st_dev: "در حال توسعه", st_private: "پروژهٔ خصوصی", st_concept: "مفهومی", st_archived: "بایگانی‌شده",
   nav_services: "خدمات", nav_how: "روند کار", nav_about: "درباره",
   btn_discuss: "گفت‌وگو دربارهٔ پروژه", btn_projects: "دیدن پروژه‌های واقعی",
@@ -285,7 +285,7 @@ fa: {
   cs_status_markethub: "محصول آمادهٔ استقرار — برای فروش عرضه شده؛ نمایش حضوری در صورت درخواست."
 },
 ar: {
-  st_live_own: "منتج UzLeeder قيد التشغيل", st_delivered: "سُلِّم إلى العميل", own_uzleeder: "منتج UzLeeder", own_client: "مشروع عميل", own_partner: "مشروع شراكة", view_card: "عرض البطاقة الرقمية",
+  st_live_own: "منتج UzLeeder قيد التشغيل", st_delivered: "سُلِّم إلى العميل", own_uzleeder: "منتج UzLeeder", own_client: "مشروع عميل", own_partner: "مشروع شراكة", view_card: "عرض البطاقة الرقمية", foot_explore: "الأقسام", foot_company: "الشركة", foot_top: "العودة للأعلى",
   st_demo: "عرض توضيحي", st_dev: "قيد التطوير", st_private: "مشروع خاص", st_concept: "مفهوم", st_archived: "مؤرشف",
   nav_services: "الخدمات", nav_how: "طريقة العمل", nav_about: "من نحن",
   btn_discuss: "ناقش مشروعك", btn_projects: "شاهد مشاريع حقيقية",
