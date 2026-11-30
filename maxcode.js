@@ -436,7 +436,7 @@
   function fallback(text) { try { var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); ta.remove(); return ok; } catch (e) { return false; } }
 
   /* ---------- language toggle ---------- */
-  function syncLang() { root.setAttribute("lang", lang); $$(".mc-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); }); }
+  function syncLang() { root.setAttribute("lang", lang); $$("[data-uz][data-en]").forEach(function (el) { el.textContent = lang === "uz" ? el.dataset.uz : el.dataset.en; }); $$(".mc-copy").forEach(function (b) { b.textContent = t("copy"); }); $$(".mc-lang button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"); }); }
   $$(".mc-lang button").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.lang === lang) return; lang = b.dataset.lang; try { localStorage.setItem(LKEY, lang); } catch (e) {} syncLang(); draw(); }); });
 
   /* ---------- go ---------- */
@@ -444,6 +444,7 @@
   function draw() {
     var sub = $$("#mcSub a"); sub.forEach(function (a) { a.textContent = t(a.dataset.sec); });
     var lg = $("#mcLogin span"); if (lg) lg.textContent = lang === "uz" ? "Kirish" : "Login";
+    setTimeout(syncLang, 0);   // menu, footer and Copy buttons drawn with this screen follow the language too
     if ((slug && sec !== "topics") || pv) {
       var kind = pv ? pv[1].toLowerCase() : KIND[sec];
       if (!kind) return notFound();
