@@ -4,6 +4,7 @@
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var root = document.documentElement;
+  var GENERAL_EMAIL = "uzleeder@gmail.com";        // UzLeeder's main inbox, listed under the privacy contact too
   var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 
   /* ---------- header: menu + theme (same storage key as the homepage) ---------- */
@@ -31,7 +32,8 @@
       '<p class="pp-version">The full rules are in the <a href="/partners/policy">UzLeeder Partner Program Policy</a> (version ' + esc(n.version) + "). The conditions below summarise it.</p>" +
       block("conditions", "Partnership conditions", n.conditions) + block("privacy", "Privacy notice", n.privacy) +
       '<dl class="pp-facts"><div><dt>Responsible organization</dt><dd>' + esc(c.organization || "Not configured yet — applications stay closed until it is") + "</dd></div>" +
-      "<div><dt>Privacy contact</dt><dd>" + (c.contact ? '<a href="mailto:' + esc(c.contact) + '">' + esc(c.contact) + "</a>" : "Not configured yet") + "</dd></div>" +
+      // the program's privacy address plus UzLeeder's main inbox (shown once if they are the same)
+      "<div><dt>Privacy contact</dt><dd>" + (c.contact ? [c.contact, GENERAL_EMAIL].filter(function (m, i, a) { return a.indexOf(m) === i; }).map(function (m) { return '<a href="mailto:' + esc(m) + '">' + esc(m) + "</a>"; }).join("<br>") : "Not configured yet") + "</dd></div>" +
       "<div><dt>Closed applications are kept for</dt><dd>" + esc(c.retentionDays) + " days, then deleted (unless a documented legal hold applies)</dd></div></dl>";
   }
 
