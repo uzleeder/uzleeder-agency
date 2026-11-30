@@ -1393,3 +1393,69 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 :root[data-theme="dark"] .sz-logo .szl-d{display:block}
 .case-head .sz-logo{display:block;width:fit-content;margin-bottom:14px}
 .case-head .sz-logo img{width:282px}
+
+/* ===== v11.9 · redesigned blocks: Method timeline, scope card, contact tiles ===== */
+/* Method — four-up steps with numbered nodes on a connecting rail; human-led steps glow */
+.method{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.method-step{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(var(--accent-rgb),.05),transparent 42%),var(--surface)}
+.method-step::after{display:none}
+.method-step::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.9),transparent 75%);opacity:.35;transition:opacity .3s}
+.method-step:hover::before{opacity:1}
+.method-n{display:inline-grid;place-items:center;width:42px;height:42px;margin:0 0 6px;border-radius:12px;font-size:.8rem;font-weight:700;letter-spacing:.04em;
+  color:var(--accent);border:1px solid rgba(var(--accent-rgb),.45);background:rgba(var(--accent-rgb),.08);box-shadow:0 10px 24px -14px rgba(var(--accent-rgb),.9)}
+.method-step h3{font-size:1.14rem;margin:0}
+.method-step p{font-size:.9rem;line-height:1.6;margin:0}
+.method-step.is-human{border-color:rgba(var(--accent-rgb),.5);background:radial-gradient(120% 90% at 0% 0%,rgba(var(--accent-rgb),.16),transparent 60%),var(--surface)}
+.method-step.is-human .method-n{background:var(--accent);color:var(--on-accent,#fff);border-color:transparent}
+.method-step:last-child{background:linear-gradient(135deg,rgba(var(--accent-rgb),.12),transparent 60%),var(--surface)}
+.method-note{position:relative;overflow:hidden;gap:22px;padding:26px 30px;border-radius:18px;background:radial-gradient(90% 160% at 0% 50%,rgba(var(--accent-rgb),.14),transparent 60%),var(--surface)}
+.method-note .method-mark{width:48px;height:44px;padding:10px;box-sizing:content-box;border-radius:14px;border:1px solid rgba(var(--accent-rgb),.35);background:rgba(var(--accent-rgb),.08)}
+
+/* Scope — a two-part card: the promise on the left, six checked terms on the right */
+.scope{display:grid;grid-template-columns:minmax(220px,.85fr) 2fr;align-items:center;gap:20px 34px;padding:28px 30px;border-radius:18px;border-inline-start-width:1px;
+  background:radial-gradient(110% 140% at 0% 0%,rgba(var(--accent-rgb),.12),transparent 55%),var(--surface)}
+.scope h3{display:flex;align-items:flex-start;gap:14px;margin:0;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.3}
+.scope h3::before{content:"";flex:none;width:44px;height:44px;border-radius:13px;border:1px solid rgba(var(--accent-rgb),.4);
+  background:rgba(var(--accent-rgb),.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13l2 2 4-4'/%3E%3C/svg%3E") center/22px no-repeat}
+.scope ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.scope li{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:.9rem;color:var(--text);
+  background:color-mix(in srgb,var(--bg) 45%,transparent);transition:border-color .2s,transform .2s}
+.scope li:hover{border-color:rgba(var(--accent-rgb),.45);transform:translateY(-1px)}
+.scope li::before{content:"";position:static;flex:none;width:20px;height:20px;border-radius:50%;background:var(--accent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/svg%3E") center/contain,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 10.5 2.6 2.6L14 7.6'/%3E%3C/svg%3E") center/contain;
+  -webkit-mask-composite:xor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10'/%3E%3C/svg%3E") center/contain,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 10.5 2.6 2.6L14 7.6'/%3E%3C/svg%3E") center/contain;mask-composite:exclude}
+
+/* Contact — channel tiles: icon badge, label and handle, an arrow that moves on hover */
+.contact-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:0}
+.contact-links>a.cl-item,.contact-links .copy-row{display:flex;align-items:center;gap:13px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);font-weight:600;transition:border-color .2s,transform .2s,background .2s}
+.contact-links>a.cl-item:hover,.contact-links .copy-row:hover{border-color:rgba(var(--accent-rgb),.5);transform:translateY(-2px);color:inherit;
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),.08),transparent 60%),var(--surface)}
+.contact-links .cl-wide{grid-column:1/-1;padding:16px 16px 16px 15px;background:radial-gradient(120% 160% at 0% 0%,rgba(var(--accent-rgb),.12),transparent 55%),var(--surface)}
+.contact-links .copy-main{display:flex;align-items:center;gap:13px;min-width:0;flex:1}
+.contact-links .ico.cl-ico{flex:none;width:20px;height:20px;padding:10px;box-sizing:content-box;border-radius:12px;color:var(--accent);background:rgba(var(--accent-rgb),.1);border:1px solid rgba(var(--accent-rgb),.25)}
+.contact-links .cl-t{display:grid;gap:2px;min-width:0}
+.contact-links .cl-t b{font-weight:700;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact-links .cl-t em{display:block;margin:0;font-style:normal;font-family:var(--mono);font-size:.76rem;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.contact-links .ico.cl-go{flex:none;margin-inline-start:auto;width:16px;height:16px;color:var(--muted);opacity:.6;transition:transform .2s,opacity .2s,color .2s}
+.contact-links a.cl-item:hover .cl-go{opacity:1;color:var(--accent);transform:translate(2px,-2px)}
+.contact-links .copy-btn{flex:none}
+.contact-links .contact-loc{grid-column:1/-1;justify-self:start;margin-top:4px;padding:8px 14px;border:1px dashed var(--line-2);border-radius:999px;font-size:.86rem}
+[dir="rtl"] .contact-links a.cl-item:hover .cl-go{transform:translate(-2px,-2px)}
+
+@media (max-width:1100px){.method{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.scope{grid-template-columns:1fr}.method{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.method,.scope ul,.contact-links{grid-template-columns:1fr}.scope{padding:22px}.method-note{padding:22px}}
+/* the last step ("Ship") fills the rest of its row at every width */
+.method-step:last-child{grid-column:span 2}
+@media (max-width:1100px){.method-step:last-child{grid-column:span 3}}
+@media (max-width:900px){.method-step:last-child{grid-column:span 2}}
+@media (max-width:600px){.method-step:last-child{grid-column:auto}}
+.contact-links a.cl-item .cl-t b{white-space:normal;overflow:visible;line-height:1.25}
+/* the digital business card link under the contact channels */
+.contact-links a.cl-card{border-color:rgba(var(--accent-rgb),.45);background:linear-gradient(120deg,rgba(var(--accent-rgb),.18),rgba(var(--accent-rgb),.04) 60%),var(--surface)}
+.contact-links a.cl-card .cl-ico{background:var(--bg);border-color:rgba(var(--accent-rgb),.45)}
+.contact-links a.cl-card .cl-go{opacity:1;color:var(--accent)}
+.contact-links a.cl-card:hover .cl-go{transform:translateX(3px)}
+[dir="rtl"] .contact-links a.cl-card .cl-go{transform:scaleX(-1)}

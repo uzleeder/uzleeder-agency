@@ -78,6 +78,19 @@
     return '<div class="lang-sw" role="group" aria-label="' + L("Language") + '">' + ["en", "uz"].map(function (l) {
       return '<button type="button" data-mxlang="' + l + '" aria-pressed="' + (MX.lang === l) + '">' + l.toUpperCase() + "</button>"; }).join("") + "</div>";
   }
+  // light / dark, next to the language switch (top bar and sign-in page). It is the site's own theme setting,
+  // so changing it here changes uzleeder.uz too (and the other way round).
+  function isLight() { return document.documentElement.getAttribute("data-theme") === "light"; }
+  function themeBtn() {
+    return '<button type="button" class="btn ghost icon theme-sw" data-mxtheme title="' + L("Switch theme") + '" aria-label="' + L("Switch theme") + '">' + ico(isLight() ? "moon" : "sun") + "</button>";
+  }
+  document.addEventListener("click", function (e) {
+    if (!(e.target.closest && e.target.closest("[data-mxtheme]"))) return;
+    var n = isLight() ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", n);
+    try { localStorage.setItem("uzleeder_theme", n); } catch (err) {}
+    $$("[data-mxtheme]").forEach(function (b) { b.innerHTML = ico(n === "light" ? "moon" : "sun"); });
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-mxlang]"); if (!b || b.dataset.mxlang === MX.lang) return;
     MX.lang = b.dataset.mxlang; try { localStorage.setItem("mxc_lang", MX.lang); } catch (err) {}
@@ -553,7 +566,7 @@
     if (S.loaderUntil && Date.now() < S.loaderUntil) { clearTimeout(S.loaderWait); S.loaderWait = setTimeout(function () { gate(msg); }, S.loaderUntil - Date.now()); return; }
     S.loaderUntil = 0;
     S.data = null;
-    $("#root").innerHTML = '<div class="gate"><div class="gate-top">' + langSwitch() + '</div><div class="gate-in"><div class="gate-hero">' + brand() +
+    $("#root").innerHTML = '<div class="gate"><div class="gate-top top-tools">' + langSwitch() + themeBtn() + '</div><div class="gate-in"><div class="gate-hero">' + brand() +
       '<h1 class="gate-h">' + L("Learning Today.") + '<br><span>' + L("Engineering Tomorrow.") + '</span></h1><p class="muted">' + L("Courses, lessons, a real Python lab, journals, vocabulary and projects — your learning, organised and private.") + '</p></div>' +
       '<div class="card gate-card"><h2>' + L("Sign in to MAX'S CODE") + ' <span class="beta">Beta/Demo</span></h2>' +
       '<p class="gate-soon"><b>' + L("You’re using the beta/demo version.") + '</b> ' + L("The full version is coming soon.") + '</p>' +
@@ -609,13 +622,11 @@
       MX.NAV.map(function (n, i) { return (i === 12 ? '<div class="sep"></div>' : "") + '<a href="#/' + n[0] + '"' + (sec === n[0] ? ' aria-current="page"' : "") + ' title="' + esc(L(n[1])) + '">' + ico(n[0]) + "<span>" + esc(L(n[1])) + "</span></a>"; }).join("") +
       '</nav>' + (S.me ? '<div class="me" title="' + esc(S.me.email || S.me.name || "") + '">' + (S.me.avatar ? '<img src="' + esc(S.me.avatar) + '" alt="" referrerpolicy="no-referrer">' : '<span class="me-i">' + esc((MX.firstName() || "?").charAt(0).toUpperCase()) + "</span>") +
         '<div class="me-t"><b>' + esc(S.me.name || MX.firstName() || "Student") + "</b><small>" + esc(S.role === "student" ? L("Student") + (S.me.provider ? " · " + S.me.provider.charAt(0).toUpperCase() + S.me.provider.slice(1) : "") : "Admin") + "</small></div></div>" : "") +
-      '<div class="side-foot"><button class="btn ghost icon" id="collapse" title="' + L("Collapse sidebar") + '" aria-label="' + L("Collapse sidebar") + '">' + ico("collapse") + '</button><button class="btn ghost icon" id="theme" title="' + L("Switch theme") + '" aria-label="' + L("Switch theme") + '">' + ico(theme === "light" ? "moon" : "sun") + '</button><button class="btn ghost icon" id="out" title="' + L("Sign out") + '" aria-label="' + L("Sign out") + '">' + ico("logout") + "</button></div>";
+      '<div class="side-foot"><button class="btn ghost icon" id="collapse" title="' + L("Collapse sidebar") + '" aria-label="' + L("Collapse sidebar") + '">' + ico("collapse") + '</button><button class="btn ghost icon" id="out" title="' + L("Sign out") + '" aria-label="' + L("Sign out") + '">' + ico("logout") + "</button></div>";
     var crumbs = (MX.titles[S.route.name] || function () { return [MX.NAV.find(function (n) { return n[0] === sec; }) ? MX.NAV.find(function (n) { return n[0] === sec; })[1] : ""]; })(S.route);
-    $(".top", app).innerHTML = '<button class="btn ghost icon menu-btn" id="menu" aria-label="' + L("Open menu") + '">' + ico("menu") + '</button><div class="crumbs">' + crumbs.map(function (c, i) { return i < crumbs.length - 1 && Array.isArray(c) ? '<a href="#/' + c[1] + '">' + esc(L(c[0])) + "</a><span>/</span>" : "<span>" + esc(L(Array.isArray(c) ? c[0] : c)) + "</span>"; }).join("") + '</div><div class="grow"></div>' + timerHtml() + langSwitch();
+    $(".top", app).innerHTML = '<button class="btn ghost icon menu-btn" id="menu" aria-label="' + L("Open menu") + '">' + ico("menu") + '</button><div class="crumbs">' + crumbs.map(function (c, i) { return i < crumbs.length - 1 && Array.isArray(c) ? '<a href="#/' + c[1] + '">' + esc(L(c[0])) + "</a><span>/</span>" : "<span>" + esc(L(Array.isArray(c) ? c[0] : c)) + "</span>"; }).join("") + '</div><div class="grow"></div>' + timerHtml() + '<div class="top-tools">' + langSwitch() + themeBtn() + "</div>";
     $("#menu").onclick = function () { app.classList.toggle("nav-open"); };
     $("#collapse").onclick = function () { localStorage.setItem("mxc_nav", collapsed ? "0" : "1"); renderShell(); };
-    // the site's own theme switch: changing it here changes uzleeder.uz too (and the other way round)
-    $("#theme").onclick = function () { var n = theme === "light" ? "dark" : "light"; document.documentElement.setAttribute("data-theme", n); try { localStorage.setItem("uzleeder_theme", n); } catch (e) {} renderShell(); };
     $("#out").onclick = function () { logout(false); };
     clearInterval(tick); if (S.settings.timer && S.settings.timer.startedAt) { paintTimer(); tick = setInterval(paintTimer, 1000); }
   }

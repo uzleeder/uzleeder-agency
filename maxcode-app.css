@@ -400,3 +400,7 @@ button.chip[aria-pressed=true]{border-color:var(--accent);background:rgba(var(--
 .lang-sw button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .lang-sw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .gate-top{position:fixed;top:14px;right:16px;z-index:30}
+/* language + theme switches sit together (top bar and sign-in page) */
+.top-tools{display:inline-flex;align-items:center;gap:8px;flex:none}
+.top-tools .theme-sw{width:34px;height:34px;padding:0;display:inline-grid;place-items:center;border-radius:999px;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.top-tools .theme-sw:hover{border-color:var(--accent)}
