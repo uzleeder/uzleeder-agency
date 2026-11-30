@@ -491,8 +491,8 @@
     S.data = null;
     $("#root").innerHTML = '<div class="gate"><div class="gate-in"><div class="gate-hero">' + BRAND +
       '<h1 class="gate-h">Learning Today.<br><span>Engineering Tomorrow.</span></h1><p class="muted">Courses, lessons, a real Python lab, journals, vocabulary and projects — your learning, organised and private.</p></div>' +
-      '<div class="card gate-card"><h2>Sign in to MAX\'S CODE <span class="beta">Beta</span></h2>' +
-      '<p class="gate-soon"><b>You’re using the beta.</b> The full version is coming soon.</p>' +
+      '<div class="card gate-card"><h2>Sign in to MAX\'S CODE <span class="beta">Beta/Demo</span></h2>' +
+      '<p class="gate-soon"><b>You’re using the beta/demo version.</b> The full version is coming soon.</p>' +
       '<p class="muted small" style="margin:4px 0 16px">Students: log in with Telegram, or get a sign-in code by email. New here? Your account is created the first time — no password needed.</p>' +
       (msg ? '<p class="small" style="color:var(--warn)">' + esc(msg) + "</p>" : "") +
       '<div id="tgLogin" class="tg-login" hidden></div><div class="or" id="tgOr" hidden><span>or with email</span></div>' +
@@ -512,7 +512,7 @@
   }
   // UzLeeder mark (accent + inner stroke from the site palette) with the Max's Code terminal wordmark
   var BRAND = '<a class="brand" href="/maxcode" title="Max’s Code on uzleeder.uz" style="color:inherit;text-decoration:none"><span class="brand-mark"><svg class="logo-mark" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" style="fill:none;stroke:var(--accent);stroke-width:7;stroke-miterlimit:10"/><path d="M14 41 24 23l10 18" style="fill:none;stroke:var(--mark-inner);stroke-width:5.5;stroke-miterlimit:10"/></svg></span>' +
-    '<div><b><span class="term">&gt;_</span> Max’s Code <span class="beta">Beta</span></b><small>by UzLeeder · From Learning to Engineering</small></div></a>';
+    '<div><b><span class="term">&gt;_</span> Max’s Code <span class="beta">Beta/Demo</span></b><small>by UzLeeder · From Learning to Engineering</small></div></a>';
   function renderShell() {
     var sec = SECTION_OF[S.route.name] || S.route.name, collapsed = localStorage.getItem("mxc_nav") === "1";
     var app = $(".app");
