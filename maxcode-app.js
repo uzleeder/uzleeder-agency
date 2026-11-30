@@ -622,12 +622,12 @@
       MX.NAV.map(function (n, i) { return (i === 12 ? '<div class="sep"></div>' : "") + '<a href="#/' + n[0] + '"' + (sec === n[0] ? ' aria-current="page"' : "") + ' title="' + esc(L(n[1])) + '">' + ico(n[0]) + "<span>" + esc(L(n[1])) + "</span></a>"; }).join("") +
       '</nav>' + (S.me ? '<div class="me" title="' + esc(S.me.email || S.me.name || "") + '">' + (S.me.avatar ? '<img src="' + esc(S.me.avatar) + '" alt="" referrerpolicy="no-referrer">' : '<span class="me-i">' + esc((MX.firstName() || "?").charAt(0).toUpperCase()) + "</span>") +
         '<div class="me-t"><b>' + esc(S.me.name || MX.firstName() || "Student") + "</b><small>" + esc(S.role === "student" ? L("Student") + (S.me.provider ? " · " + S.me.provider.charAt(0).toUpperCase() + S.me.provider.slice(1) : "") : "Admin") + "</small></div></div>" : "") +
-      '<div class="side-foot"><button class="btn ghost icon" id="collapse" title="' + L("Collapse sidebar") + '" aria-label="' + L("Collapse sidebar") + '">' + ico("collapse") + '</button><button class="btn ghost icon" id="out" title="' + L("Sign out") + '" aria-label="' + L("Sign out") + '">' + ico("logout") + "</button></div>";
+      '<div class="side-foot"><button class="btn ghost icon" id="collapse" title="' + L("Collapse sidebar") + '" aria-label="' + L("Collapse sidebar") + '">' + ico("collapse") + '</button><button class="btn ghost icon" id="signout" title="' + L("Sign out") + '" aria-label="' + L("Sign out") + '">' + ico("logout") + "</button></div>";
     var crumbs = (MX.titles[S.route.name] || function () { return [MX.NAV.find(function (n) { return n[0] === sec; }) ? MX.NAV.find(function (n) { return n[0] === sec; })[1] : ""]; })(S.route);
     $(".top", app).innerHTML = '<button class="btn ghost icon menu-btn" id="menu" aria-label="' + L("Open menu") + '">' + ico("menu") + '</button><div class="crumbs">' + crumbs.map(function (c, i) { return i < crumbs.length - 1 && Array.isArray(c) ? '<a href="#/' + c[1] + '">' + esc(L(c[0])) + "</a><span>/</span>" : "<span>" + esc(L(Array.isArray(c) ? c[0] : c)) + "</span>"; }).join("") + '</div><div class="grow"></div>' + timerHtml() + '<div class="top-tools">' + langSwitch() + themeBtn() + "</div>";
     $("#menu").onclick = function () { app.classList.toggle("nav-open"); };
     $("#collapse").onclick = function () { localStorage.setItem("mxc_nav", collapsed ? "0" : "1"); renderShell(); };
-    $("#out").onclick = function () { logout(false); };
+    $("#signout").onclick = function () { logout(false); };
     clearInterval(tick); if (S.settings.timer && S.settings.timer.startedAt) { paintTimer(); tick = setInterval(paintTimer, 1000); }
   }
   function render() {
