@@ -96,7 +96,7 @@ function runIntro(el) {
   const cached = !!(nav && nav.transferSize === 0 && nav.decodedBodySize > 0);
   root.style.overflow = "hidden";                                  // no scrolling behind the intro
 
-  const finish = introCloser(el, () => timers.forEach(clearTimeout));
+  const finish = introCloser(el, () => { timers.forEach(clearTimeout); if (window.uzIntroSound) window.uzIntroSound.stop(); });
   el.addEventListener("click", finish);                            // click / any key skips the intro
   document.addEventListener("keydown", finish, { once: true });
 
@@ -110,6 +110,7 @@ function runIntro(el) {
   const s0 = +($(".ib-l", el).getBoundingClientRect().height / 100).toFixed(3) || .55;
   el.style.setProperty("--s0", s0);
   el.classList.add("play");
+  if (window.uzIntroSound) window.uzIntroSound.start(el);        // intro music (intro-music.js)
   at(2150, () => {
     // "<" folds into the outer Λ, ">" into the inner Λ (outer ×0.5, 9.5/44 of the mark lower),
     // each travelling from its slot in the text to the centre of the 100×92 mark
@@ -138,7 +139,7 @@ function runIntro(el) {
       setState(INTRO_STATES.length - 1);
       at(160, () => el.classList.add("ready"));
       // brand moment: the new era, then the homepage
-      at(300, () => el.classList.add("era"));
+      at(300, () => { el.classList.add("era"); if (window.uzIntroSound) window.uzIntroSound.era(); });
       at(1000, finish);
     }
     at(gap(), step);

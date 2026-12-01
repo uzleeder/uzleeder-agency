@@ -1568,3 +1568,14 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
   text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(0,0,0,.25),0 12px 26px -14px rgba(0,0,0,.85)}
 :root[data-ds-preset="mono"][data-theme="light"] :is(.btn-primary,.nav-cta,.btn.primary,.mc-login,.pp-cta-go):not(#_){text-shadow:0 -1px 0 rgba(0,0,0,.35);border-color:rgba(0,0,0,.25)}
 :root[data-ds-preset="mono"] :is(.btn-primary,.nav-cta,.btn.primary,.mc-login,.pp-cta-go):not(#_):hover{filter:brightness(1.07)}
+
+/* intro music switch (intro-music.js) — bottom-right of the intro, does not skip the intro when pressed */
+.intro-sound{position:absolute;right:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line-2);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--muted);font:600 12px/1 var(--mono);letter-spacing:.06em;cursor:pointer;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:color .2s,border-color .2s;animation:introSoundIn .5s ease .6s both}
+.intro-sound svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.intro-sound:hover,.intro-sound.on{color:var(--text);border-color:rgba(var(--accent-rgb),.6)}
+.intro-sound:not(.on)::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:1px solid rgba(var(--accent-rgb),.5);animation:introSoundPulse 1.8s ease-out infinite}
+@keyframes introSoundIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes introSoundPulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.intro-sound,.intro-sound::after{animation:none}}
