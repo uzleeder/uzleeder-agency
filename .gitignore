@@ -12,3 +12,6 @@ server/.localdata/
 
 # a separate copy of the academy site (its own git repo) — kept locally, never pushed here
 server/academy-deploy/
+
+# local exports (videos, renders) — not part of the site
+exports/
