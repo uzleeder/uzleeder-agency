@@ -1,15 +1,12 @@
 /* UzLeeder intro music — an original theme played with the Web Audio API (no audio file, nothing downloaded).
    Timed to the intro in script.js: key ticks while "UzLeeder / For Leaders" types, a whoosh as the brackets fold
    into the Λ, a warm chord + bell when the logo appears, a deep boom with shimmer on "SALAAM NEW ERA.", then a fade.
-   Browsers only let sound start after the visitor interacts, so when autoplay is blocked a small "Sound" button on the
-   intro starts it. The choice is remembered (localStorage "uzleeder_sound": "on" | "off"). */
+   Sound is on by default; where the browser blocks sound until the visitor interacts, it starts on the first click,
+   tap or key press. */
 (function () {
   "use strict";
-  var KEY = "uzleeder_sound";
-  var pref = function () { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } };
-  var setPref = function (v) { try { localStorage.setItem(KEY, v); } catch (e) {} };
   var AC = window.AudioContext || window.webkitAudioContext;
-  var ctx = null, master = null, t0 = 0, started = false, playing = false, eraDone = false, btn = null, introEl = null, nodes = [];
+  var ctx = null, master = null, t0 = 0, started = false, playing = false, eraDone = false, nodes = [];
 
   function ensure() {
     if (ctx || !AC) return ctx;
@@ -85,43 +82,27 @@
   }
   // fade out when the intro closes (the tail rings into the homepage)
   function stop() {
+    unlisten();
     if (!ctx || !master) return;
     var n = ctx.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value, n); master.gain.linearRampToValueAtTime(0, n + 1.8);
     setTimeout(function () { nodes.forEach(function (x) { try { x.stop(); } catch (e) {} }); try { ctx.close(); } catch (e) {} ctx = null; }, 2100);
-    if (btn) btn.remove();
   }
-  function label(on) {
-    if (!btn) return;
-    btn.classList.toggle("on", on);
-    btn.setAttribute("aria-pressed", String(on));
-    btn.setAttribute("aria-label", on ? "Turn intro sound off" : "Turn intro sound on");
-    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>' + (on ? '<path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12"/>' : '<path d="m16 9 5 6m0-6-5 6"/>') + "</svg><span>" + (on ? "Sound on" : "Sound") + "</span>";
+  // sound is on by default. Where the browser blocks sound until the visitor interacts, the music starts on the
+  // first click, tap or key press (from the point the intro has reached).
+  var GESTURES = ["pointerdown", "keydown", "touchstart"];
+  function kick() {
+    if (!ctx) return;
+    unlisten();
+    ctx.resume().then(function () { if (ctx && !playing) play((performance.now() - t0) / 1000); }).catch(function () {});
   }
-  function toggle(e) {
-    e.preventDefault(); e.stopPropagation();
-    if (!ensure()) return;
-    if (playing && master.gain.value > .01) {                     // turn off
-      setPref("off"); var n = ctx.currentTime; master.gain.cancelScheduledValues(n); master.gain.setValueAtTime(master.gain.value, n); master.gain.linearRampToValueAtTime(0, n + .3); label(false); return;
-    }
-    setPref("on");
-    ctx.resume().then(function () {
-      if (playing) { var n = ctx.currentTime; master.gain.cancelScheduledValues(n); master.gain.linearRampToValueAtTime(.9, n + .3); }
-      else play((performance.now() - t0) / 1000);
-      label(true);
-    });
-  }
+  function unlisten() { GESTURES.forEach(function (ev) { document.removeEventListener(ev, kick, true); }); }
   window.uzIntroSound = {
     start: function (el) {
-      if (started || !AC) return; started = true; introEl = el; t0 = performance.now();
-      btn = document.createElement("button");
-      btn.type = "button"; btn.className = "intro-sound";
-      ["click", "pointerdown", "mousedown", "touchstart"].forEach(function (ev) { btn.addEventListener(ev, function (e) { e.stopPropagation(); if (ev === "click") toggle(e); }, { passive: ev === "touchstart" ? true : false }); });
-      el.appendChild(btn); label(false);
-      if (pref() === "off") return;
+      if (started || !AC) return; started = true; t0 = performance.now();
       ensure();
-      // plays straight away where the browser allows it; otherwise it waits for the Sound button
-      if (ctx.state === "running") { play(0); label(true); }
-      else ctx.resume().then(function () { if (ctx && ctx.state === "running" && !playing) { play((performance.now() - t0) / 1000); label(true); } }).catch(function () {});
+      if (ctx.state === "running") { play(0); return; }
+      GESTURES.forEach(function (ev) { document.addEventListener(ev, kick, true); });
+      ctx.resume().then(function () { if (ctx && ctx.state === "running" && !playing) { unlisten(); play((performance.now() - t0) / 1000); } }).catch(function () {});
     },
     era: era,
     stop: stop
