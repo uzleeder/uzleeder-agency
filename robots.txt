@@ -6,4 +6,4 @@ Disallow: /api/
 Disallow: /maxcode/*?preview=
 
 Sitemap: https://uzleeder.uz/sitemap.xml
-Sitemap: https://uzleeder.uz/sitemap-maxcode.xml
+Sitemap: https://code.uzleeder.uz/sitemap.xml

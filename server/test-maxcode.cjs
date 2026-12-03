@@ -125,7 +125,7 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   const home = (await PUB({ mcpage: "" })).buf.toString();
   check("home page canonical is uzleeder.uz/maxcode", home.includes('<link rel="canonical" href="https://uzleeder.uz/maxcode"'));
   const sm = (await PUB({ mcsitemap: "1" })).buf.toString();
-  check("sitemap lists published pages only", sm.includes("/maxcode/journal/" + j1.slug) && sm.includes("/maxcode/projects/" + p1.slug) && !sm.includes(draft2.slug));
+  check("sitemap lists published pages only", sm.includes("https://code.uzleeder.uz/journal/" + j1.slug) && sm.includes("https://code.uzleeder.uz/projects/" + p1.slug) && !sm.includes(draft2.slug));
 
   /* ---------- Telegram: explicit, recorded, no duplicates ---------- */
   check("Telegram refused while the bot is not configured", /not configured/.test((await W("mc.telegram", { id: j1.id, confirm: true, text: "New post" })).json.error || ""));
@@ -227,7 +227,7 @@ const check = (name, ok, got) => results.push((ok ? "PASS " : "FAIL ") + name + 
   const tp = (await PUB({ mcpage: "topics/loops" })).buf.toString(), tn = (await PUB({ mcpage: "topics/nothing-here" })).buf.toString();
   check("a topic page with content is indexable; an empty one is noindex", !/noindex/.test(tp) && /#loops/.test(tp) && /noindex/.test(tn));
   const sm2 = (await PUB({ mcsitemap: "1" })).buf.toString();
-  check("sitemap lists videos and topics", sm2.includes("/maxcode/videos/" + vA1b.slug) && sm2.includes("/maxcode/topics/loops"));
+  check("sitemap lists videos and topics", sm2.includes("https://code.uzleeder.uz/videos/" + vA1b.slug) && sm2.includes("https://code.uzleeder.uz/topics/loops"));
   delete process.env.CRON_SECRET;
   check("cron sync is closed without CRON_SECRET", (await PUB({ mcsync: "1" })).status === 401);
   process.env.CRON_SECRET = "cron-secret-0123456789";

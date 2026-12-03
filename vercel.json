@@ -92,14 +92,6 @@
       "destination": "/startups.html"
     },
     {
-      "source": "/maxcode/app",
-      "destination": "/maxcode-app.html"
-    },
-    {
-      "source": "/maxcode/app/",
-      "destination": "/maxcode-app.html"
-    },
-    {
       "source": "/maxcode",
       "destination": "/api/content?mcpage="
     },
@@ -110,10 +102,6 @@
     {
       "source": "/maxcode/:path*",
       "destination": "/api/content?mcpage=:path*"
-    },
-    {
-      "source": "/sitemap-maxcode.xml",
-      "destination": "/api/content?mcsitemap=1"
     },
     {
       "source": "/startups/:slug/card.png",
@@ -231,30 +219,61 @@
       "permanent": true
     },
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "code.uzleeder.uz"
-        }
-      ],
-      "destination": "https://uzleeder.uz/maxcode",
-      "permanent": true
-    },
-    {
-      "source": "/:path+",
-      "has": [
-        {
-          "type": "host",
-          "value": "code.uzleeder.uz"
-        }
-      ],
-      "destination": "https://uzleeder.uz/maxcode/:path+",
-      "permanent": true
-    },
-    {
       "source": "/startups/uzport",
       "destination": "/startups/t-port",
+      "permanent": true
+    },
+    {
+      "source": "/maxcode/app",
+      "destination": "https://code.uzleeder.uz/app",
+      "permanent": true
+    },
+    {
+      "source": "/maxcode/app/",
+      "destination": "https://code.uzleeder.uz/app",
+      "permanent": true
+    },
+    {
+      "source": "/maxcode-app.html",
+      "destination": "https://code.uzleeder.uz/app",
+      "permanent": true
+    },
+    {
+      "source": "/maxcode",
+      "missing": [
+        {
+          "type": "query",
+          "key": "preview"
+        }
+      ],
+      "destination": "https://code.uzleeder.uz/",
+      "permanent": true
+    },
+    {
+      "source": "/maxcode/",
+      "missing": [
+        {
+          "type": "query",
+          "key": "preview"
+        }
+      ],
+      "destination": "https://code.uzleeder.uz/",
+      "permanent": true
+    },
+    {
+      "source": "/maxcode/:path*",
+      "missing": [
+        {
+          "type": "query",
+          "key": "preview"
+        }
+      ],
+      "destination": "https://code.uzleeder.uz/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap-maxcode.xml",
+      "destination": "https://code.uzleeder.uz/sitemap.xml",
       "permanent": true
     }
   ],

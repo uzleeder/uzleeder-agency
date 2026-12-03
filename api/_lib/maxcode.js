@@ -407,7 +407,7 @@ async function telegram(id, p, actor, tg) {
   const t = rec.telegram || {};
   need(!(t.status === "sent" && p.resend !== true), "Already posted to Telegram on " + String(t.at || "").slice(0, 10) + ". Tick “post again” to send another message.", 409);
   need(!(t.status === "sending" && Date.now() - Date.parse(t.at || 0) < 120000), "A Telegram post for this entry is already in progress.", 409);
-  const link = "https://uzleeder.uz/maxcode/journal/" + rec.slug;
+  const link = "https://code.uzleeder.uz/journal/" + rec.slug;
   rec.telegram = { status: "sending", at: new Date().toISOString(), by: actor };
   await ws.put("mcjournal", rec);
   let r;
@@ -422,7 +422,7 @@ async function telegram(id, p, actor, tg) {
 
 // sitemap entries for published pages (canonical uzleeder.uz addresses)
 async function sitemapUrls() {
-  const base = "https://uzleeder.uz/maxcode", P = await publishedAll();
+  const base = "https://code.uzleeder.uz", P = await publishedAll();
   const tags = new Set(); ["journal", "snippet", "video", "project"].forEach(k => P[k].forEach(r => (r.tags || []).forEach(t => tags.add(t))));
   return ["", "/journal", "/videos", "/projects", "/roadmap", "/snippets", "/topics", "/about"].map(p => ({ loc: base + p }))
     .concat(["journal", "project", "snippet", "video"].flatMap(k => P[k].map(r => ({ loc: base + "/" + SEC[k] + "/" + r.slug, lastmod: (r.updatedAt || r.publishedAt || "").slice(0, 10) }))))

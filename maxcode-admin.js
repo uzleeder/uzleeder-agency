@@ -59,8 +59,8 @@
   /* ---------- shell ---------- */
   var TABS = [["overview", "Overview"], ["journal", "Journal"], ["videos", "Videos"], ["projects", "Projects"], ["roadmap", "Roadmap"], ["snippets", "Snippets"], ["media", "Media"], ["settings", "Settings"]];
   function shell(inner) {
-    return '<div class="mca"><div class="mca-bar"><div><h2 style="margin:0">Max’s Code</h2><p class="muted" style="margin:4px 0 0">The founder’s public coding journal at <a href="/maxcode" target="_blank" rel="noopener">uzleeder.uz/maxcode</a>. Drafts stay private until you publish.</p></div>' +
-      '<a class="btn btn-ghost btn-sm" href="/maxcode" target="_blank" rel="noopener">' + icon("eye") + "Open public page</a></div>" +
+    return '<div class="mca"><div class="mca-bar"><div><h2 style="margin:0">Max’s Code</h2><p class="muted" style="margin:4px 0 0">The founder’s public coding journal at <a href="https://code.uzleeder.uz/" target="_blank" rel="noopener">code.uzleeder.uz</a>. Drafts stay private until you publish.</p></div>' +
+      '<a class="btn btn-ghost btn-sm" href="https://code.uzleeder.uz/" target="_blank" rel="noopener">' + icon("eye") + "Open public page</a></div>" +
       '<div class="mca-tabs" role="tablist">' + TABS.map(function (x) { return '<button type="button" class="btn btn-ghost btn-sm" role="tab" data-mca-tab="' + x[0] + '" aria-selected="' + (S.tab === x[0]) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>" +
       '<div id="mcaBody">' + inner + "</div></div>";
   }
@@ -104,7 +104,7 @@
     var K = KINDS[kind];
     var rows = items.map(function (r) {
       var live = r.status === "published";
-      return '<div class="row"><div class="grow"><b>' + esc(tx(r.title) || "(untitled)") + '</b><span class="mca-sub">' + (r.slug ? "/maxcode/" + K.sec + "/" + esc(r.slug) + " · " : "") + "updated " + esc(fmt(r.updatedAt)) +
+      return '<div class="row"><div class="grow"><b>' + esc(tx(r.title) || "(untitled)") + '</b><span class="mca-sub">' + (r.slug ? "code.uzleeder.uz/" + K.sec + "/" + esc(r.slug) + " · " : "") + "updated " + esc(fmt(r.updatedAt)) +
         (kind === "milestone" ? " · " + esc(S.meta.learnLabels[r.learningStatus] || "") + (r.stage ? " · stage " + r.stage : "") : kind === "project" ? " · " + esc(S.meta.stageLabels[r.stage] || "") : "") +
         (kind === "video" ? " · " + (r.availability === "unavailable" ? '<b style="color:#ef4444">unavailable on YouTube</b>' : "available") + " · " + esc(r.source === "sync" ? "from sync" : "added by link") : "") +
         (r.telegram && r.telegram.status ? " · Telegram: " + esc(r.telegram.status) : "") + "</span></div>" +
@@ -160,7 +160,7 @@
       var m = S.meta, html = '<form class="card mca-form" id="mcaForm" novalidate>';
       html += '<div class="mca-bar"><button type="button" class="btn btn-ghost btn-sm" data-mca-tab="' + Object.keys(TAB_KIND).find(function (t) { return TAB_KIND[t] === kind; }) + '">← Back</button><span class="pill">' + (r.status === "published" ? "Published — saving updates the public page" : "Draft — private") + "</span></div>";
       html += F.loc("title", "Title", r.title, { max: 160 });
-      if (kind !== "milestone") html += F.text("slug", "Address (slug)", r.slug, { ph: "made from the English title if empty", hint: "lowercase letters, numbers and dashes · /maxcode/" + KINDS[kind].sec + "/…" });
+      if (kind !== "milestone") html += F.text("slug", "Address (slug)", r.slug, { ph: "made from the English title if empty", hint: "lowercase letters, numbers and dashes · code.uzleeder.uz/" + KINDS[kind].sec + "/…" });
       if (kind === "video") {
         html += '<div class="mca-img" style="align-items:flex-start"><img src="' + esc(r.thumbnail || "") + '" alt="" style="width:200px;max-width:40%;border-radius:8px;border:1px solid var(--line)"/><div class="mca-hint" style="font-size:.85rem">' +
           '<b>YouTube:</b> <a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.url) + "</a><br/>Uploaded " + esc(fmt(r.youtubePublishedAt)) + " · " +
