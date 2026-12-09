@@ -1,7 +1,7 @@
 // "Max's team" section: one human founder + AI teammates. Roles = how Max actually uses each tool.
 exports.STRINGS = {
   en: {
-    nav_team: "Team", team_kicker: "Team", team_title: "Max's team.",
+    nav_team: "Team", team_kicker: "Team", team_title: "UzLeeder Team",
     team_sub: "One human founder. An AI crew where every model has a job — and nobody takes a day off.",
     team_count: "1 human · 12 AI teammates", team_human: "Human", team_ai: "AI", team_online: "online",
     team_note: "Roles describe how Max actually uses each tool. Final decisions — and responsibility for every release — stay human.",
@@ -20,7 +20,7 @@ exports.STRINGS = {
     tm_n8n_r: "Operations Manager", tm_n8n_d: "Runs the automations behind the scenes — forms, notifications, reports and the workflows that connect every service."
   },
   uz: {
-    nav_team: "Jamoa", team_kicker: "Jamoa", team_title: "Max jamoasi.",
+    nav_team: "Jamoa", team_kicker: "Jamoa", team_title: "UzLeeder Team",
     team_sub: "Bitta inson-asoschi. Har bir model o'z vazifasiga ega AI jamoa — va hech kim dam olish kuni olmaydi.",
     team_count: "1 inson · 12 AI jamoadosh", team_human: "Inson", team_ai: "AI", team_online: "onlayn",
     team_note: "Rollar Max har bir vositadan qanday foydalanishini ko'rsatadi. Yakuniy qaror — va har bir relizning mas'uliyati — insonda qoladi.",
@@ -39,7 +39,7 @@ exports.STRINGS = {
     tm_n8n_r: "Operatsiyalar menejeri", tm_n8n_d: "Ortda ishlaydigan avtomatlashtirishlarni boshqaradi — formalar, bildirishnomalar, hisobotlar va barcha xizmatlarni bog'laydigan jarayonlar."
   },
   tg: {
-    nav_team: "Даста", team_kicker: "Даста", team_title: "Дастаи Max.",
+    nav_team: "Даста", team_kicker: "Даста", team_title: "UzLeeder Team",
     team_sub: "Як асосгузори инсон. Дастаи AI, ки дар он ҳар модел вазифаи худро дорад — ва ҳеҷ кас рӯзи истироҳат намегирад.",
     team_count: "1 инсон · 12 ҳамкори AI", team_human: "Инсон", team_ai: "AI", team_online: "онлайн",
     team_note: "Нақшҳо нишон медиҳанд, ки Max аз ҳар абзор чӣ тавр истифода мебарад. Қарори ниҳоӣ — ва масъулият барои ҳар релиз — дар ихтиёри инсон мемонад.",
@@ -58,7 +58,7 @@ exports.STRINGS = {
     tm_n8n_r: "Менеҷери амалиёт", tm_n8n_d: "Автоматикунониҳоеро идора мекунад, ки ҳамаро пайваст мекунанд."
   },
   ru: {
-    nav_team: "Команда", team_kicker: "Команда", team_title: "Команда Max.",
+    nav_team: "Команда", team_kicker: "Команда", team_title: "UzLeeder Team",
     team_sub: "Один основатель-человек. AI-команда, где у каждой модели своя работа — и никто не берёт выходной.",
     team_count: "1 человек · 12 AI-коллег", team_human: "Человек", team_ai: "AI", team_online: "онлайн",
     team_note: "Роли описывают, как Max на самом деле использует каждый инструмент. Финальные решения — и ответственность за каждый релиз — остаются за человеком.",

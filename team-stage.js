@@ -32,18 +32,16 @@
   function readTeam() {
     var out = [];
     var f = sec.querySelector(".team-lead .tm-card");
-    if (f) out.push({ human: true, name: txt(f, "h3") || "Max", role: txt(f, ".tm-role"), desc: txt(f, ".tm-desc"), rule: txt(f, ".tm-rule"), photo: FOUNDER_PHOTO });
+    if (f) out.push({ human: true, name: txt(f, "h3"), role: txt(f, ".tm-role"), desc: txt(f, ".tm-desc"), rule: txt(f, ".tm-rule"), photo: FOUNDER_PHOTO });
     Array.prototype.forEach.call(sec.querySelectorAll("#aiTeam .tm-card"), function (c) {
       var img = c.querySelector(".tm-avatar img");
       out.push({ human: false, name: txt(c, "h3"), role: txt(c, ".tm-role"), desc: txt(c, ".tm-desc"), icon: img ? img.getAttribute("src") : "" });
     });
     return out.filter(function (m) { return m.name; }).map(function (m, i) {
-      m.color = COLORS[m.name.toLowerCase()] || ROT[i % ROT.length];
+      m.color = COLORS[m.human ? "max" : m.name.toLowerCase()] || ROT[i % ROT.length];
       return m;
     });
   }
-  // the founder's full name in English and Uzbek (owner, Dec 2026); the other languages keep "Max"
-  function fullName(m) { return m.human && /^max$/i.test(m.name) && (lang() === "en" || lang() === "uz") ? "Mehriddin Abdualim (Max)" : m.name; }
   function avatar(m) {
     if (m.human) return '<img src="' + esc(m.photo) + '" alt="" loading="lazy" decoding="async"/>';
     if (m.icon) return '<img src="' + esc(m.icon) + '" alt="" loading="lazy" decoding="async"/>';
@@ -78,9 +76,9 @@
   function slideHTML(m, i) {
     var n = team[(i + 1) % team.length];
     return '<div class="ts-slide' + (m.human ? " ts-is-human" : "") + '" style="--ts-bg:' + m.color + '" aria-hidden="true">' +
-      '<div class="ts-word" dir="ltr"><span style="--ts-len:' + Math.max(3, m.name.length) + '">' + esc(m.name.toUpperCase()) + "</span></div>" +
+      '<div class="ts-word" dir="ltr" aria-hidden="true"><span style="--ts-len:' + Math.max(3, m.name.length) + '">' + esc(m.name.toUpperCase()) + "</span></div>" +
       '<div class="ts-figure">' + (m.human ? '<span class="ts-photo">' + avatar(m) + "</span>" : '<span class="ts-tile">' + avatar(m) + "</span>") + "</div>" +
-      '<div class="ts-info"><span class="ts-badge">' + esc(m.human ? s("human") : "AI") + '</span><h3 class="ts-name">' + esc(fullName(m)) + "</h3>" +
+      '<div class="ts-info"><span class="ts-badge">' + esc(m.human ? s("human") : "AI") + '</span><h3 class="ts-name">' + esc(m.name) + "</h3>" +
         '<p class="ts-role">' + esc(m.role) + "</p>" + (m.rule ? '<p class="ts-rule">' + esc(m.rule) + "</p>" : "") + '<p class="ts-desc">' + esc(m.desc) + "</p></div>" +
       (i < team.length - 1 ? '<button type="button" class="ts-next" tabindex="-1" data-go="' + (i + 1) + '"><span class="ts-next-k">' + esc(s("next")) + '</span><span class="ts-next-n">' + esc(n.name) + "</span>" +
         '<span class="ts-next-th' + (n.human ? " is-human" : "") + '" style="--ts-bg:' + n.color + '">' + avatar(n) + "</span></button>" : "") +
@@ -146,8 +144,8 @@
     cur = i;
     var m = team[i];
     root.querySelector(".ts-count").textContent = String(i + 1).padStart(2, "0") + " / " + String(team.length).padStart(2, "0");
-    stage.setAttribute("aria-label", (i + 1) + " / " + team.length + " — " + fullName(m));
-    live.textContent = fullName(m) + " — " + m.role;
+    stage.setAttribute("aria-label", (i + 1) + " / " + team.length + " — " + m.name);
+    live.textContent = m.name + " — " + m.role;
     slides.forEach(function (el, k) { el.setAttribute("aria-hidden", k === i ? "false" : "true"); var b = el.querySelector(".ts-next"); if (b) b.tabIndex = k === i ? 0 : -1; });
     Array.prototype.forEach.call(tabs.children, function (b, k) {
       var on = k === i;

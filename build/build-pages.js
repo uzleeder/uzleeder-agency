@@ -8,7 +8,7 @@ const PROJECT = path.join(__dirname, "..");
 const DOMAIN = "https://uzleeder.uz";
 const PAGES = [
   { id: "work", file: "work.html", title: "Work — UzLeeder", desc: "Real products, real engineering: the platforms Mehriddin Abdualim (Max) and UzLeeder have built and shipped — education, travel SaaS, workspaces." },
-  { id: "team", file: "team.html", title: "Team — UzLeeder", desc: "Max's team: one human decision-maker and an AI crew where every model has a defined job inside the workflow." }
+  { id: "team", file: "team.html", title: "Team — UzLeeder", desc: "UzLeeder Team: one human decision-maker and an AI crew where every model has a defined job inside the workflow." }
 ];
 const read = f => fs.readFileSync(path.join(PROJECT, f), "utf8");
 const attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
