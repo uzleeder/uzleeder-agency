@@ -21,9 +21,16 @@
   var lang = function () { var l = (d.documentElement.getAttribute("lang") || "en").slice(0, 2); return STR[l] ? l : "en"; };
   var s = function (k) { return STR[lang()][k]; };
   // a stage colour per teammate (deep enough for white text); unknown names take one from the rotation
-  var COLORS = { max: "#1f4fd6", chatgpt: "#0e7a5c", "claude code": "#c45a2c", codex: "#3b3fa0", claude: "#8c4a2f", gemini: "#2f5bd3",
-    perplexity: "#11696d", cursor: "#2a2b31", higgsfield: "#5f7f1f", midjourney: "#4a3d8c", elevenlabs: "#7a5a12", notebooklm: "#4f5e70", n8n: "#b8335a" };
+  var COLORS = { max: "#1f4fd6", chatgpt: "#559aaf", "claude code": "#c57743", codex: "#78a833", claude: "#9d6847", gemini: "#546ec0",
+    perplexity: "#3f9d9f", cursor: "#9152c9", higgsfield: "#bb901d", midjourney: "#87739b", elevenlabs: "#81818f", notebooklm: "#689742", n8n: "#c64561" };
   var ROT = ["#1f4fd6", "#0e7a5c", "#c45a2c", "#4a3d8c", "#11696d", "#b8335a", "#5f7f1f"];
+  // Row-major sprite order, with logo centers and optional widths as percentages of each tile.
+  var ARTWORK = [
+    ["chatgpt", 59, 70], ["claude code", 57, 70], ["codex", 56, 69], ["claude", 57, 71],
+    ["gemini", 59, 66], ["perplexity", 57, 66], ["cursor", 56, 66], ["higgsfield", 56, 65],
+    ["midjourney", 54, 67], ["elevenlabs", 55, 65], ["notebooklm", 30.5, 38.2, 5, " earpiece"], ["n8n", 56, 65]
+  ];
+  var HEAD_CUTS = [59, 56, 55, 55, 53, 53, 54, 54, 58, 54, 54, 55];
   var FOUNDER_PHOTO = "/projects/max-founder.jpg";
   var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var txt = function (el, q) { var n = el.querySelector(q); return n ? n.textContent.trim() : ""; };
@@ -38,6 +45,7 @@
       out.push({ human: false, name: txt(c, "h3"), role: txt(c, ".tm-role"), desc: txt(c, ".tm-desc"), icon: img ? img.getAttribute("src") : "" });
     });
     return out.filter(function (m) { return m.name; }).map(function (m, i) {
+      m.artwork = m.human ? -1 : ARTWORK.findIndex(function (tile) { return tile[0] === m.name.toLowerCase(); });
       m.color = COLORS[m.human ? "max" : m.name.toLowerCase()] || ROT[i % ROT.length];
       return m;
     });
@@ -46,6 +54,13 @@
     if (m.human) return '<img src="' + esc(m.photo) + '" alt="" loading="lazy" decoding="async"/>';
     if (m.icon) return '<img src="' + esc(m.icon) + '" alt="" loading="lazy" decoding="async"/>';
     return '<svg viewBox="0 0 48 44" aria-hidden="true"><use href="#brand-mark"/></svg>';
+  }
+
+  function artwork(m) {
+    var x = (m.artwork % 4) * 100 / 3, y = Math.floor(m.artwork / 4) * 50;
+    var tile = ARTWORK[m.artwork];
+    var logo = m.icon ? '<span class="ts-artwork-logo' + (tile[4] || "") + '" style="left:' + tile[1] + "%;top:" + tile[2] + "%;width:" + (tile[3] || 9) + '%">' + avatar(m) + "</span>" : "";
+    return '<span class="ts-artwork" aria-hidden="true" style="background-position:' + x + "% " + y + '%;--ts-head-cut:' + HEAD_CUTS[m.artwork] + '%">' + logo + "</span>";
   }
 
   /* ---------- markup ---------- */
@@ -76,8 +91,8 @@
   function slideHTML(m, i) {
     var n = team[(i + 1) % team.length];
     return '<div class="ts-slide' + (m.human ? " ts-is-human" : "") + '" style="--ts-bg:' + m.color + '" aria-hidden="true">' +
-      '<div class="ts-word" dir="ltr" aria-hidden="true"><span style="--ts-len:' + Math.max(3, m.name.length) + '">' + esc(m.name.toUpperCase()) + "</span></div>" +
-      '<div class="ts-figure">' + (m.human ? '<span class="ts-photo">' + avatar(m) + "</span>" : '<span class="ts-tile">' + avatar(m) + "</span>") + "</div>" +
+      (m.artwork >= 0 ? "" : '<div class="ts-word" dir="ltr" aria-hidden="true"><span style="--ts-len:' + Math.max(3, m.name.length) + '">' + esc(m.name.toUpperCase()) + "</span></div>") +
+      '<div class="ts-figure">' + (m.human ? '<span class="ts-photo">' + avatar(m) + "</span>" : m.artwork >= 0 ? artwork(m) : '<span class="ts-tile">' + avatar(m) + "</span>") + "</div>" +
       '<div class="ts-info"><span class="ts-badge">' + esc(m.human ? s("human") : "AI") + '</span><h3 class="ts-name">' + esc(m.name) + "</h3>" +
         '<p class="ts-role">' + esc(m.role) + "</p>" + (m.rule ? '<p class="ts-rule">' + esc(m.rule) + "</p>" : "") + '<p class="ts-desc">' + esc(m.desc) + "</p></div>" +
       (i < team.length - 1 ? '<button type="button" class="ts-next" tabindex="-1" data-go="' + (i + 1) + '"><span class="ts-next-k">' + esc(s("next")) + '</span><span class="ts-next-n">' + esc(n.name) + "</span>" +
@@ -141,6 +156,7 @@
     stage.classList.toggle("ts-moved", pos > 0.15);
   }
   function setCurrent(i) {
+    resetChase();
     cur = i;
     var m = team[i];
     root.querySelector(".ts-count").textContent = String(i + 1).padStart(2, "0") + " / " + String(team.length).padStart(2, "0");
@@ -177,6 +193,39 @@
     clearTimeout(idle); idle = setTimeout(settle, 140);
   }, { passive: true });
   addEventListener("resize", function () { layout(); });
+
+  var pose = { x: 0, y: 0 }, pointerTarget = { x: 0, y: 0 };
+  var poseFrame = 0, poseTime = 0;
+
+  function renderPose(time) {
+    var dt = poseTime ? Math.min(time - poseTime, 40) : 16;
+    poseTime = time;
+    var ease = 1 - Math.exp(-dt / 105);
+    pose.x += (pointerTarget.x - pose.x) * ease;
+    pose.y += (pointerTarget.y - pose.y) * ease;
+    var settled = Math.abs(pose.x - pointerTarget.x) + Math.abs(pose.y - pointerTarget.y) < .002;
+    if (settled) { pose.x = pointerTarget.x; pose.y = pointerTarget.y; }
+    stage.style.setProperty("--ts-look-x", pose.x.toFixed(3));
+    stage.style.setProperty("--ts-look-y", pose.y.toFixed(3));
+    poseFrame = settled ? 0 : requestAnimationFrame(renderPose);
+    if (settled) poseTime = 0;
+  }
+
+  function resetChase() {
+    pointerTarget.x = pointerTarget.y = 0;
+    if (!poseFrame && (pose.x || pose.y)) poseFrame = requestAnimationFrame(renderPose);
+  }
+
+  stage.addEventListener("pointermove", function (e) {
+    if (reduce || e.pointerType === "touch" || !team[cur] || team[cur].artwork < 0) return;
+    var figure = slides[cur].querySelector(".ts-figure");
+    var home = figure.getBoundingClientRect();
+    pointerTarget.x = clamp((e.clientX - home.left - home.width * .53) / (home.width * .8), -1, 1);
+    pointerTarget.y = clamp((e.clientY - home.top - home.height * .37) / (home.height * .65), -1, 1);
+    if (!poseFrame) poseFrame = requestAnimationFrame(renderPose);
+  }, { passive: true });
+  stage.addEventListener("pointerleave", resetChase);
+  stage.addEventListener("pointercancel", resetChase);
 
   /* ---------- controls ---------- */
   root.addEventListener("click", function (e) {

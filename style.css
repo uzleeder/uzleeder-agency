@@ -1684,6 +1684,8 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 @keyframes tsWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{opacity:0}}
 .ts-moved .ts-hint{opacity:0}
 .ts-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ts-slide:not(.ts-is-human){background-color:#19191d;
+  background-image:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--ts-bg) 45%,#19191d),transparent 68%),linear-gradient(180deg,#222226,#111114)}
 /* the name, huge, behind the teammate — it lags behind its frame */
 .ts-word{position:absolute;inset:calc(var(--ts-nav) + 5%) 0 auto;display:flex;justify-content:center;pointer-events:none;z-index:0}
 .ts-word span{--ts-len:5;display:block;font-family:"Anton","Outfit",var(--display);font-weight:400;font-size:min(31cqw,calc(176cqw / var(--ts-len)),40vh);line-height:.9;letter-spacing:.005em;white-space:nowrap;
@@ -1699,6 +1701,24 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
 .ts-tile{display:grid;place-items:center;width:min(25cqw,32vh,280px);aspect-ratio:1;border-radius:28%;background:#fff;
   box-shadow:0 34px 70px -26px rgba(0,0,0,.6),0 0 0 12px rgba(255,255,255,.12),0 0 0 26px rgba(255,255,255,.06)}
 .ts-tile img,.ts-tile svg{width:56%;height:56%;object-fit:contain}
+.ts-artwork{position:relative;display:block;width:min(35cqw,48vh,460px);aspect-ratio:9/8}
+.ts-artwork::before,.ts-artwork::after{content:"";position:absolute;inset:0;
+  background-image:url("projects/team-mates-cutouts.png");background-position:inherit;background-size:400% 300%;background-repeat:no-repeat}
+.ts-artwork::before{clip-path:inset(calc(var(--ts-head-cut) - 2%) 0 0)}
+.ts-artwork::after{clip-path:inset(0 0 calc(100% - var(--ts-head-cut)));transform-origin:53% var(--ts-head-cut)}
+@media (prefers-reduced-motion:no-preference){
+  .ts-artwork{transform-origin:52% 92%;
+    transform:perspective(700px) rotateY(calc(var(--ts-look-x,0) * 13deg)) rotateX(calc(var(--ts-look-y,0) * -6deg)) rotateZ(calc(var(--ts-look-x,0) * 3deg))}
+  .ts-artwork::after{transform:perspective(500px) rotateY(calc(var(--ts-look-x,0) * 18deg))
+    rotateX(calc(var(--ts-look-y,0) * -12deg)) rotateZ(calc(var(--ts-look-x,0) * 5deg))}
+}
+.ts-artwork-logo{position:absolute;z-index:1;width:9%;aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(-4deg) skewY(3deg)}
+.ts-artwork-logo img{display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 0 2px #fffc) drop-shadow(0 1px 1px #0006)}
+.ts-artwork-logo.earpiece{transform:translate(-50%,-50%) rotate(-9deg) scaleX(.72);
+  border-radius:50%;overflow:hidden;opacity:.86;box-shadow:inset 0 0 2px #0008}
+.ts-artwork-logo.earpiece img{filter:brightness(.78) saturate(.75)}
 /* role + description, and the next teammate — they fade in as the frame settles */
 .ts-info{position:absolute;inset-inline-start:clamp(18px,4cqw,64px);bottom:clamp(90px,8cqw,110px);max-width:min(30cqw,380px);z-index:2;
   opacity:calc(1 - var(--ad) * 2.2);transform:translate3d(0,calc(var(--d) * 60px),0)}
@@ -1739,6 +1759,7 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
   .ts-figure{height:38%;bottom:40%}
   .ts-slide:not(.ts-is-human) .ts-figure{top:42%}
   .ts-tile{width:40cqw}
+  .ts-artwork{width:min(72cqw,33vh)}
   .ts-photo{border-radius:999px 999px 24px 24px;border-bottom:5px solid rgba(255,255,255,.28)}
   .ts-info{inset-inline:18px;bottom:78px;max-width:none}
   .ts-tabs{padding:12px 14px 14px}
