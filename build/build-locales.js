@@ -9,8 +9,8 @@ const LANGS = ["en", "uz", "ru", "fa", "ar"];
 const OG = { en: "en_US", uz: "uz_UZ", ru: "ru_RU", fa: "fa_IR", ar: "ar_AR" };
 const TITLE = "UzLeeder — Toward Superintelligence";   // the homepage title, same in every language
 const META = {
-  en: [TITLE, "Max (Mekhriddin Abdualim) — prompt engineer, AI-assisted developer and founder of UzLeeder. Real digital products, AI systems, learning platforms and modern web experiences, built in Tashkent, Uzbekistan."],
-  uz: [TITLE, "Max (Mekhriddin Abdualim) — prompt engineer, AI yordamida işlaydigan dasturçi va UzLeeder asosçisi. Real raqamli mahsulotlar, AI tizimlari, ta'lim platformalari va zamonaviy veb-loyihalar — Toşkent, Özbekiston."],
+  en: [TITLE, "Mehriddin Abdualim (Max) — prompt engineer, AI-assisted developer and founder of UzLeeder. Real digital products, AI systems, learning platforms and modern web experiences, built in Tashkent, Uzbekistan."],
+  uz: [TITLE, "Mehriddin Abdualim (Max) — prompt engineer, AI yordamida işlaydigan dasturçi va UzLeeder asosçisi. Real raqamli mahsulotlar, AI tizimlari, ta'lim platformalari va zamonaviy veb-loyihalar — Toşkent, Özbekiston."],
   ru: [TITLE, "Макс (Мехриддин Абдуалим) — промпт-инженер, разработчик с AI и основатель UzLeeder. Реальные цифровые продукты, AI-системы, образовательные платформы и современные веб-проекты — Ташкент, Узбекистан."],
   fa: [TITLE, "مکس (مهرالدین عبدالعلیم) — مهندس پرامپت، توسعه‌دهنده با کمک AI و بنیان‌گذار UzLeeder. محصولات دیجیتال واقعی، سیستم‌های AI، پلتفرم‌های آموزشی و تجربه‌های وب مدرن — تاشکند، ازبکستان."],
   ar: [TITLE, "ماكس (مهر الدين عبد العليم) — مهندس أوامر ومطوّر بمساعدة AI ومؤسس UzLeeder. منتجات رقمية حقيقية وأنظمة AI ومنصات تعليمية وتجارب ويب حديثة — طشقند، أوزبكستان."]
@@ -55,7 +55,7 @@ const today = new Date().toISOString().slice(0, 10);
 const alts = LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${DOMAIN}/${l}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMAIN}/"/>`;
 const urls = ["", ...LANGS].map(l => `  <url>\n    <loc>${DOMAIN}/${l}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${l ? "0.9" : "1.0"}</priority>\n${alts}\n  </url>`).join("\n") +
   // the Startups page and each venture's own page (built-in ventures with a full description)
-  ["/vision", "/partners", "/partners/policy", "/startups"].concat(require("./startups-data.js").filter(v => v.detail !== false && !v.archived).map(v => "/startups/" + v.slug))
+  ["/work", "/team", "/vision", "/partners", "/partners/policy", "/startups"].concat(require("./startups-data.js").filter(v => v.detail !== false && !v.archived).map(v => "/startups/" + v.slug))
     .map(u => `\n  <url>\n    <loc>${DOMAIN}${u}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${u === "/startups" ? "0.8" : "0.7"}</priority>\n  </url>`).join("");
 fs.writeFileSync(path.join(PROJECT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`);
 fs.writeFileSync(path.join(PROJECT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /api/\nDisallow: /maxcode/*?preview=\n\nSitemap: ${DOMAIN}/sitemap.xml\nSitemap: https://code.uzleeder.uz/sitemap.xml\n`);

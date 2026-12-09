@@ -29,6 +29,7 @@ function persisted(file, make) {
 // and a filled-in ADMIN_PASSWORD replaces the generated local one
 const dotenv = {};
 try {
+  if (process.env.UZL_LOCAL_IGNORE_ENV === "1") throw new Error("Environment file disabled for local preview");
   fs.readFileSync(path.join(ROOT, ".env"), "utf8").split(/\r?\n/).forEach(l => {
     const m = /^\s*([A-Z_]+)=(.*)$/.exec(l); if (m && m[2].trim()) dotenv[m[1]] = m[2].trim().replace(/^"|"$/g, "");
   });
@@ -89,6 +90,8 @@ function serveStatic(req, res, url) {
   if (p === "/maxcode/app" || p === "/maxcode/app/") p = "/maxcode-app.html";   // MAX'S CODE learning app (as in vercel.json)
   if (p === "/agi" || p === "/agi/" || p === "/agi.html") { res.writeHead(301, { Location: "/vision" }); return res.end(); }   // as on Vercel/Netlify
   if (p === "/vision" || p === "/vision/") p = "/vision.html";
+  if (p === "/work" || p === "/work/") p = "/work.html";
+  if (p === "/team" || p === "/team/") p = "/team.html";
   if (p === "/card" || p === "/card/") p = "/card/index.html";
   if (p === '/partners/apply' || p === '/partners/apply/') p = '/partner-apply.html';
   if (p === '/partners/policy' || p === '/partners/policy/') p = '/partner-policy.html';
@@ -142,7 +145,7 @@ http.createServer(async (req, res) => {
   try { await require(h.file)(req, res); }
   catch (e) { console.error(e); if (!res.headersSent) { res.statusCode = 500; res.end(JSON.stringify({ error: "Local server error" })); } }
   console.log(new Date().toLocaleTimeString(), req.method, url.pathname, res.statusCode);
-}).listen(PORT, () => {
+}).listen(PORT, process.env.UZL_LOCAL_HOST || undefined, () => {
   console.log("\nUzLeeder local server  →  http://localhost:" + PORT);
   console.log("Control Center         →  http://localhost:" + PORT + "/admin");
   console.log("Workspace              →  http://localhost:" + PORT + "/workspace");

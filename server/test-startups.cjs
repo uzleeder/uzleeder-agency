@@ -14,8 +14,9 @@ const tp = seed.find(v => v.slug === "t-port");
 const cb = seed.find(v => v.slug === "caiber-learn");
 check("T-Port replaces UzPort (old address kept as alias)", tp && !seed.some(v => v.slug === "uzport") && tp.aliases.includes("uzport"));
 check("T-Port: public beta, honest about demonstration data", tp && tp.status === "beta" && /demonstration data/i.test(tp.notice.en) && /does not sell tickets/i.test(tp.notice.en) && /pre-revenue/i.test(tp.notice.en) && tp.links.some(l => l.kind === "demo" && l.url === "https://t-port-uz.vercel.app"));
-check("T-Port: LLC fact names the earlier name", /LLC under the project's earlier name, UzPort/.test(tp.stageNote.en));
-check("CAIBER Learn: research stage, confirmed team only", cb && cb.status === "research" && cb.team.map(m => m.name).join() === "Max,Jack");
+check("T-Port: UzLeeder LLC registration is shown as in progress, never as done", /UzLeeder LLC/.test(tp.stageNote.en) && /in progress/.test(tp.stageNote.en) && !/registered in Uzbekistan as an LLC/.test(tp.stageNote.en) &&
+  tp.roadmap.some(r => /UzLeeder LLC/.test(r.title.en) && r.state === "now") && !tp.roadmap.some(r => /Company registered/.test(r.title.en)));
+check("CAIBER Learn: research stage, confirmed team only", cb && cb.status === "research" && cb.team.map(m => m.name).join() === "Mehriddin Abdualim (Max),Jack");
 check("only T-Port lists technologies, matching its current roadmap phase", seed.filter(v => v !== tp).every(v => v.technologies.length === 0) && tp.technologies.length > 0 && tp.technologies.every(tech => tp.roadmap.some(phase => phase.state === "now" && phase.text.en.includes(tech))));
 check("T-Port labels market estimates and the pre-seed round", /Pre-seed round open/i.test(tp.stageNote.en) && /Market estimates from the investor deck/i.test(tp.notice.en) && /These are estimates, not results/i.test(tp.notice.en));
 check("other ventures omit prices, revenue figures and valuations", !/\$\s?\d|\d\s?[Kk]\b|\b1B\b|valuation|break-even|subscribers/.test(JSON.stringify(seed.filter(v => v !== tp))));
@@ -34,7 +35,7 @@ check("cards link to each venture's own page", html.includes('data-href="/startu
 check("ventures without a pitch invite a conversation", SU.card(Object.assign({}, d0nopitch()), "en", { home: true }).includes('href="#contact"') && SU.card(Object.assign({}, d0nopitch()), "en").includes('href="/#contact"'));
 check("deck wordmarks: T-PORT identity and CAIBER Learn 2.0 in their colours", html.includes('<span style="color:#22B8FF">T</span><span style="color:#F2F6FF">-PORT</span></a>') && html.includes("t-port-mark-2026.png") && html.includes('data-font="michroma"') && html.includes('<span style="color:#8E90FF">Learn</span>') && html.includes('<span style="color:#FFB547">2.0</span>'));
 check("logo, pitch and PDF files exist on the site", seed.every(v => [v.logo, v.pitch].concat((v.links || []).map(l => l.url)).filter(u => u && u.startsWith("/")).every(u => fs.existsSync(path.join(ROOT, u)))));
-check("card shows the confirmed team", html.includes("Max — Founder &amp; Lead Architect · Jack — Project &amp; Ecosystem Manager"));
+check("card shows the confirmed team", html.includes("Mehriddin Abdualim (Max) — Founder &amp; Lead Architect · Jack — Project &amp; Ecosystem Manager"));
 check("status readable without colour", SU.statusPill("research", "en").includes("Stage: </span>Research") && SU.statusPill("research", "en").includes("su-shape"));
 check("unknown status falls back to Exploring", SU.statusPill("hacked", "en").includes("Exploring"));
 check("languages: Uzbek labels, English fallback", SU.card(tp, "uz").includes("Pitchni ko&#39;rish") && SU.tx({ en: "E" }, "ru") === "E");
@@ -59,8 +60,9 @@ check("page: cards pre-rendered, seed and scripts inlined", (page.slice(page.ind
 check("page: one h1 in the directory view", (page.slice(page.indexOf("<main"), page.indexOf('id="suDetail"')).match(/<h1/g) || []).length === 1);
 check("old addresses find the venture (uzport → T-Port)", SU.find(seed, "uzport").slug === "t-port" && SU.find(seed, "future-ventures") === null && SU.find(seed, "nope") === null);
 const index = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-const w = index.indexOf('id="work"'), st = index.indexOf('id="startups"'), era = index.indexOf('id="era"');
-check("index: Startups section comes right after Work", w > 0 && st > w && st < era && !/<section[^>]*id="(?!startups)/.test(index.slice(index.indexOf("</section>", w) + 10, st)));
+// Work and Team are their own pages since Dec 2026 (/work, /team): on the homepage Startups follows Services
+const w = index.indexOf('id="services"'), st = index.indexOf('id="startups"'), era = index.indexOf('id="era"');
+check("index: Startups section comes right after Services; Work and Team are their own pages", w > 0 && st > w && st < era && !/<section[^>]*id="(?!startups)/.test(index.slice(index.indexOf("</section>", w) + 10, st)) && !/id="(work|team)"/.test(index) && /id="workList"/.test(fs.readFileSync(path.join(ROOT, "work.html"), "utf8")) && /id="aiTeam"/.test(fs.readFileSync(path.join(ROOT, "team.html"), "utf8")));
 check("index: cards pre-rendered for visitors without JavaScript", (index.slice(st, era).match(/<article class="su-card/g) || []).length === seed.length);
 const grid = index.slice(index.indexOf('id="suGrid"'), era);
 const cardOf = slug => { const a = grid.indexOf('data-slug="' + slug + '"'); const b = grid.indexOf("</article>", a); return grid.slice(a, b); };

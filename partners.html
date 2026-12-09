@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/style.css?v=12.7"/>
+<link rel="stylesheet" href="/style.css?v=12.11"/>
 <link rel="stylesheet" href="/partner.css?v=7"/>
 <script>
   // same pre-paint step as the homepage: Control Center design + saved theme, no colour flash
@@ -39,8 +39,10 @@
     } catch (e) {}
   })();
 </script>
+<script src="/uz-latin.js?v=2"></script>
 <script src="/partner-ui.js?v=3" defer></script>
-<script src="/partners.js?v=6" defer></script>
+<script src="/partner-lang.js?v=2" defer></script>
+<script src="/partners.js?v=7" defer></script>
 </head>
 <body class="pp-page">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -49,7 +51,7 @@
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
 </defs></svg>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav" id="navbar">
   <a href="/" class="logo" aria-label="UzLeeder — home">
@@ -57,18 +59,19 @@
     <span class="logo-text"><span class="logo-word"><span class="uz">Uz</span><span class="lee">Leeder</span></span><span class="logo-tag">For Leaders</span></span>
   </a>
   <nav class="nav-menu" id="navMenu" aria-label="Primary">
-    <a href="/#services">Services</a>
-    <a href="/#work">Work</a>
-    <a href="/startups">Startups</a>
-    <a href="https://code.uzleeder.uz/" class="nav-mc"><svg class="nav-mc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>Max’s Code</a>
-    <a href="/partners" class="active" aria-current="page">Partners</a>
-    <a href="/#about">About</a>
-    <a href="/#contact">Contact</a>
-    <a href="/workspace/partners">Track application</a>
-    <a href="/partners/apply" class="nav-cta">Apply now</a>
+    <a href="/#services" data-i18n="nav_services">Services</a>
+    <a href="/work" data-i18n="nav_work">Work</a>
+    <a href="/team" data-i18n="nav_team">Team</a>
+    <a href="/startups" data-i18n="nav_startups">Startups</a>
+    <a href="https://code.uzleeder.uz/" class="nav-mc"><svg class="nav-mc-mark" viewBox="31 34 165 122" width="20" height="15" aria-hidden="true" focusable="false"><g class="nav-mc-mark-main" fill="#DCE9B1"><path d="M 35 110 L 72 60 L 105 93 L 155 43 C 160 38, 166 38, 170 42 L 174 46 L 105 115 L 72 82 L 52 109 L 66 123 L 55 134 Z"/><path d="M 140 96 L 118 118 L 152 152 L 192 112 L 175 95 L 175 115 L 152 132 L 138 118 L 140 116 Z"/></g><g fill="#A8C85A"><path d="M 55 134 L 68 147 C 82 138, 86 122, 80 109 L 66 123 Z"/><path d="M 140 96 L 175 61 L 186 72 L 175 83 L 175 95 L 168 88 L 140 116 Z"/></g></svg>Max’s Code</a>
+    <a href="/partners" class="active" aria-current="page" data-i18n="nav_partners">Partners</a>
+    <a href="/#about" data-i18n="nav_about">About</a>
+    <a href="/#contact" data-i18n="nav_contact">Contact</a>
+    <a href="/workspace/partners" data-i18n="nav_track">Track application</a>
+    <a href="/partners/apply" class="nav-cta" data-i18n="nav_apply">Apply now</a>
   </nav>
   <div class="nav-tools">
-    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark and light theme"><svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark and light theme" data-i18n-label="theme"><svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -182,12 +185,122 @@
     </div>
   </section>
 </main>
+<!-- Uzbek version of <main> (old spelling; /uz-latin.js shows the new alphabet). Swapped in by /partner-lang.js. -->
+<template id="pl-uz" data-title="UzLeeder — Hamkorlik va birgalikda ishlash" data-desc="UzLeeder bilan hamkorlik qilish uchun ariza bering. Aniq kutilmalar bilan tizimli ariza, malaka va ko'rib chiqish jarayoni — ariza yuborish qabul qilinishni kafolatlamaydi.">
+  <!-- HERO -->
+  <section class="su-hero" aria-labelledby="ppTitle">
+    <svg class="su-peak" viewBox="0 0 48 44" aria-hidden="true"><path d="M4 41 24 5l20 36" style="stroke:var(--accent);stroke-width:7"/><path d="M14 41 24 23l10 18" style="stroke:var(--text);stroke-width:5.5"/></svg>
+    <div class="container">
+      <p class="su-eyebrow"><i aria-hidden="true"></i><span>UzLeeder hamkorlik dasturi</span></p>
+      <h1 class="su-hero-h pp-hero-h" id="ppTitle">Salohiyatingizni isbotlang. <em>Kelajakni quring.</em></h1>
+      <p class="su-lead">Biz o'z mahoratini qo'shishni, foydali texnologiyalar yaratishni va real hamkorlik orqali o'sishni istagan intiluvchan insonlar va jamoalar bilan bog'lanamiz. Har bir hamkorlik ariza, ko'rib chiqish va kutilmalarni birgalikda tushunib olishdan boshlanadi.</p>
+      <div class="su-actions">
+        <a href="/partners/apply" class="btn btn-primary"><span>Hamkor bo'lish uchun ariza berish</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="#process" class="btn btn-ghost">Jarayon bilan tanishish</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="su-sec" aria-labelledby="ppWhy">
+    <div class="container">
+      <p class="su-k">Nega UzLeeder bilan hamkorlik?</p>
+      <h2 class="su-h" id="ppWhy">Real ish, aniq kutilmalar, mehnat bilan qozonilgan ishonch.</h2>
+      <ul class="pp-cards">
+        <li><b>01</b><h3>Tanlangan loyihalar</h3><p>Tanlangan loyihalarda hamkorlik qilish imkoniyati.</p></li>
+        <li><b>02</b><h3>Nimaga qodirligingizni ko'rsating</h3><p>Mahoratingiz va ishonchliligingizni ko'rsatishning tizimli yo'li.</p></li>
+        <li><b>03</b><h3>Aniq mas'uliyat</h3><p>Belgilangan loyiha doirasi, vazifalar va kutilmalar.</p></li>
+        <li><b>04</b><h3>Texnologiya yarating</h3><p>Texnologiya va mahsulot ishlab chiqishga hissa qo'shish imkoniyati.</p></li>
+        <li><b>05</b><h3>Natija bilan o'sing</h3><p>Ko'rsatilgan natijalarga asoslangan uzoq muddatli hamkorlik imkoniyati.</p></li>
+        <li><b>06</b><h3>Faqat zarur kirish</h3><p>Sizga berilgan ruxsatlarga muvofiq tasdiqlangan loyiha resurslariga kirish.</p></li>
+      </ul>
+      <p class="pp-honest" role="note">Hamkorlik ishga joylashish, daromad, moliyalashtirish, investitsiya, ulush (equity), loyiha topshiriqlari, ommaviy e'tirof yoki martaba o'sishini kafolatlamaydi. Bunday kelishuvlar alohida, yozma ravishda tuziladi.</p>
+    </div>
+  </section>
+
+  <!-- WHO -->
+  <section class="su-sec" aria-labelledby="ppWho">
+    <div class="container">
+      <p class="su-k">Kimlar ariza bera oladi?</p>
+      <h2 class="su-h" id="ppWho">Hissa qo'sha oladigan insonlar va jamoalar.</h2>
+      <ul class="pp-chips">
+        <li>Mustaqil dasturchilar</li><li>Dizaynerlar va mahsulot mutaxassislari</li><li>AI va avtomatlashtirish mutaxassislari</li><li>Tadbirkorlar va startap asoschilari</li>
+        <li>Tadqiqotchilar va texnik ishtirokchilar</li><li>Biznes va o'sish mutaxassislari</li><li>Jamoalar yoki tashkilotlar</li><li>Boshqa tegishli hamkorlar</li>
+      </ul>
+      <p class="su-intro">Faqat toifani tanlash yetarli emas — arizangizda nimaga hissa qo'sha olishingizni yozing va oldingi ishlaringizdan dalil keltiring.</p>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="su-sec" aria-labelledby="ppPrinciples">
+    <div class="container">
+      <p class="su-k">Hamkorlik tamoyillari</p>
+      <h2 class="su-h" id="ppPrinciples">Qanday birga ishlaymiz.</h2>
+      <ol class="pp-principles">
+        <li><b>01</b>Halollik va to'g'ri ma'lumot berilgan arizalar.</li>
+        <li><b>02</b>Maxfiylikni hurmat qilish.</li>
+        <li><b>03</b>Ma'lumotlar va kirish ma'lumotlari bilan mas'uliyatli munosabat.</li>
+        <li><b>04</b>Intellektual mulk huquqlarini hurmat qilish.</li>
+        <li><b>05</b>Professional muloqot.</li>
+        <li><b>06</b>Ishonchli topshirish va javobgarlik.</li>
+        <li><b>07</b>Kelishilgan loyiha doirasi va muddatlariga rioya qilish.</li>
+        <li><b>08</b>Amaldagi qonunlar va loyiha siyosatlariga rioya qilish.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="su-sec" id="process" aria-labelledby="ppProcess">
+    <div class="container">
+      <p class="su-k">Qanday ishlaydi</p>
+      <h2 class="su-h" id="ppProcess">Olti qadam, har biri qayd etiladi.</h2>
+      <ol class="pp-steps">
+        <li><span class="pp-step-n">1</span><div><h3>Ariza bering</h3><p>Ma'lumotingiz, ko'nikmalaringiz, tajribangiz, portfoliongiz, qiziqishlaringiz va qo'shmoqchi bo'lgan hissangizni yuboring.</p></div></li>
+        <li><span class="pp-step-n">2</span><div><h3>Siyosat bilan tanishing</h3><p><a href="/partners/policy">Hamkorlik dasturi siyosati</a>, maxfiylik bildirishnomasi va malaka shartlarini o'qing hamda malaka bosqichidan oldin ularni tasdiqlang.</p></div></li>
+        <li><span class="pp-step-n">3</span><div><h3>Malaka loyihasini tanlang yoki oling</h3><p><b>A yo'l — UzLeeder tayinlagan loyiha:</b> natijalar, qabul mezonlari, muddat, resurslar, haq to'lash va IP shartlari belgilangan topshiriq. <b>B yo'l — mustaqil loyiha:</b> nimaga qodirligingizni ko'rsatadigan loyihani o'zingiz taklif qilasiz va qurasiz.</p></div></li>
+        <li><span class="pp-step-n">4</span><div><h3>Qobiliyatingizni ko'rsating</h3><p>Sifat, muammo yechish, qo'llab-quvvatlash qulayligi, xavfsizlik, mahsulot tafakkuri, muloqot va ishonchlilik — mezonlar ish boshlanishidan oldin ma'lum qilinadi.</p></div></li>
+        <li><span class="pp-step-n">5</span><div><h3>Qaror oling</h3><p>Tasdiqlash, qo'shimcha ma'lumot so'rash, yana bir malaka imkoniyati yoki rad etish. Malakadan o'tishning o'zi huquqiy hamkorlik emas.</p></div></li>
+        <li><span class="pp-step-n">6</span><div><h3>Hamkorlikni rasmiylashtiring</h3><p>Tanlangan nomzodlar yozma shartnoma va ishga kirishish (onboarding) bosqichlarini oladi. Hamkorlik faqat shu shartnoma asosida kuchga kiradi.</p></div></li>
+      </ol>
+      <p class="su-intro">Jarayon rol va loyihaga qarab farq qilishi mumkin. Avtomatik tasdiqlash ham, qabul qilishning qat'iy muddati ham yo'q. To'liq qoidalar: <a href="/partners/policy">Hamkorlik dasturi siyosati, 1.0-versiya</a>.</p>
+    </div>
+  </section>
+
+  <!-- CTA + APPLICATION -->
+  <section class="su-sec" id="apply" aria-labelledby="ppApply">
+    <div class="container">
+      <div class="pp-cta pp-cta2">
+        <div class="pp-cta-main">
+          <p class="pp-cta-k">Hamkorlik dasturi</p>
+          <h2 id="ppApply">Nimaga hissa qo'sha olishingizni ko'rsatishga tayyormisiz?</h2>
+          <p class="pp-cta-note"><span class="pp-cta-note-i" aria-hidden="true">!</span><span>Ariza yuborish qabul qilinishni kafolatlamaydi. Iltimos, parollar, moliyaviy kirish ma'lumotlari, shaxsni tasdiqlovchi raqamlar, uy manzili yoki boshqa keraksiz maxfiy ma'lumotlarni kiritmang.</span></p>
+          <nav class="pp-cta-links" aria-label="Ariza berishdan oldin o'qing"><a href="/partners/policy">Hamkorlik dasturi siyosati</a><a href="#conditions">Hamkorlik shartlari</a><a href="#privacy">Maxfiylik bildirishnomasi</a></nav>
+        </div>
+        <div class="pp-cta-side">
+          <p id="application" class="pp-avail" aria-live="polite"></p>
+          <a class="btn btn-primary pp-cta-go" href="/partners/apply" id="ppStart"><span>Arizani boshlash</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost pp-cta-track" href="/workspace/partners">Ariza berganmisiz? Kuzatib boring</a>
+          <ul class="pp-cta-facts"><li><b>5</b><span>qadam</span></li><li><b>~10</b><span>daqiqa</span></li><li><b>0</b><span>avtomatik tasdiqlash</span></li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONDITIONS & PRIVACY -->
+  <section class="su-sec" id="notices" aria-labelledby="ppNotices">
+    <div class="container pp-notices-wrap">
+      <p class="su-k">Shartlar va maxfiylik</p>
+      <h2 class="su-h" id="ppNotices">Ariza berishdan oldin o'qing.</h2>
+      <div id="noticesBody"><p class="pp-muted">Amaldagi shartlar va maxfiylik bildirishnomasi yuklanmoqda…</p></div>
+    </div>
+  </section>
+</template>
 
 <footer class="su-foot pp-foot">
   <div class="container">
     <a href="/" class="logo" aria-label="UzLeeder — home"><svg class="logo-mark" width="28" height="26" aria-hidden="true"><use href="#brand-mark"/></svg><span class="logo-text"><span class="logo-word"><span class="uz">Uz</span><span class="lee">Leeder</span></span></span></a>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/startups">Startups</a><a href="https://code.uzleeder.uz/">Max’s Code</a><a href="/partners" aria-current="page">Partners</a><a href="/partners/policy">Policy</a><a href="/partners/apply">Apply</a><a href="/workspace/partners">Track application</a><a href="/#contact">Contact</a></nav>
-    <small>SALAAM NEW ERA. · © 2026 UzLeeder · Tashkent</small>
+    <nav aria-label="Footer"><a href="/" data-i18n="foot_home">Home</a><a href="/startups" data-i18n="nav_startups">Startups</a><a href="https://code.uzleeder.uz/">Max’s Code</a><a href="/partners" aria-current="page" data-i18n="nav_partners">Partners</a><a href="/partners/policy" data-i18n="foot_policy">Policy</a><a href="/partners/apply" data-i18n="foot_apply">Apply</a><a href="/workspace/partners" data-i18n="nav_track">Track application</a><a href="/#contact" data-i18n="nav_contact">Contact</a></nav>
+    <small data-i18n="foot_small">SALAAM NEW ERA. · © 2026 UzLeeder · Tashkent</small>
   </div>
 </footer>
 </body>

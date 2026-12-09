@@ -68,6 +68,22 @@
       "destination": "/vision.html"
     },
     {
+      "source": "/work",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/work/",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/team",
+      "destination": "/team.html"
+    },
+    {
+      "source": "/team/",
+      "destination": "/team.html"
+    },
+    {
       "source": "/card",
       "destination": "/card/index.html"
     },

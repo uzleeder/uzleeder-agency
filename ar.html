@@ -114,10 +114,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=CAIBERLearn2.0%20&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&text=T-PORT2.0%20&display=swap" rel="stylesheet"/>
 <link rel="preload" as="image" href="projects/markethub-cover.png"/>
-<link rel="stylesheet" href="style.css?v=12.9"/>
+<link rel="stylesheet" href="style.css?v=12.11"/>
 
 <!-- Apply saved theme before first paint (no flash); mark JS as available -->
 <script>
@@ -208,9 +209,10 @@
   </a>
   <nav class="nav-menu" id="navMenu" aria-label="Primary">
     <a href="#services" data-i18n="nav_services">Services</a>
-    <a href="#work" data-i18n="nav_work">Work</a>
+    <a href="/work" data-i18n="nav_work">Work</a>
+    <a href="/team" data-i18n="nav_team">Team</a>
     <a href="/startups" data-i18n="nav_startups">Startups</a>
-    <a href="https://code.uzleeder.uz/" class="nav-mc"><svg class="nav-mc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>Max’s Code</a>
+    <a href="https://code.uzleeder.uz/" class="nav-mc"><svg class="nav-mc-mark" viewBox="31 34 165 122" width="20" height="15" aria-hidden="true" focusable="false"><g class="nav-mc-mark-main" fill="#DCE9B1"><path d="M 35 110 L 72 60 L 105 93 L 155 43 C 160 38, 166 38, 170 42 L 174 46 L 105 115 L 72 82 L 52 109 L 66 123 L 55 134 Z"/><path d="M 140 96 L 118 118 L 152 152 L 192 112 L 175 95 L 175 115 L 152 132 L 138 118 L 140 116 Z"/></g><g fill="#A8C85A"><path d="M 55 134 L 68 147 C 82 138, 86 122, 80 109 L 66 123 Z"/><path d="M 140 96 L 175 61 L 186 72 L 175 83 L 175 95 L 168 88 L 140 116 Z"/></g></svg>Max’s Code</a>
     <a href="/partners" data-i18n="nav_partners">Partners</a>
     <a href="#process" data-i18n="nav_how">How it works</a>
     <a href="#about" data-i18n="nav_about">About</a>
@@ -291,7 +293,7 @@
     <h2 class="proof-k" id="proofTitle" data-i18n="pf_k">Product &amp; capability data from shipped projects</h2>
     <ul class="proof">
       <!-- counted from the real project list (built-in + Control Center); see updateProof() in script.js -->
-      <li class="reveal"><a class="proof-a" href="#work"><b data-count="2" id="pfShipped">2</b><span id="pfShippedTxt">products shipped — 1 live, 1 ready to deploy</span></a></li>
+      <li class="reveal"><a class="proof-a" href="/work"><b data-count="2" id="pfShipped">2</b><span id="pfShippedTxt">products shipped — 1 live, 1 ready to deploy</span></a></li>
       <li class="reveal"><a class="proof-a" href="/startups"><b data-count="2" id="pfVentures">2</b><span id="pfVenturesTxt">startup projects &amp; research directions — see Startups →</span></a></li>
       <li class="reveal"><b data-count="5653">5,653</b><span data-i18n="pf2">auto-graded exercises in Shokirov Math Academy</span></li>
       <li class="reveal"><b data-count="31">31</b><span data-i18n="pf3">DTM-book topics structured for exam practice</span></li>
@@ -411,127 +413,6 @@
       <li class="reveal"><div><h3 data-i18n="svc7_title">Email Writing</h3><p data-i18n="svc7">Persuasive outreach and sales emails.</p></div><span class="svc-price" data-i18n="from10b">from $10</span></li>
       </ul>
     </details>
-  </div>
-</section>
-
-<!-- ============ 02 · SELECTED WORK ============ -->
-<section class="section" id="work" aria-labelledby="workTitle">
-  <span id="portfolio" class="anchor-alias" aria-hidden="true"></span>
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="sec-kicker"><span class="sec-num">02</span><span data-i18n="work_kicker">Selected work</span></p>
-      <h2 id="workTitle" data-i18n="work_title">Real products. Real engineering.</h2>
-      <p class="sec-sub" data-i18n="port_sub">Selected projects and the systems behind them.</p>
-    </header>
-
-    <div class="work-list" id="workList">
-      <article class="work-item reveal" data-case="shokirov" data-ship="live">
-        <div class="work-media">
-          <a class="media-frame" href="https://shokirov-academy.vercel.app" target="_blank" rel="noopener" aria-label="Shokirov Math Academy — open the live site">
-            <img id="shokirovThumb" src="projects/shokirov-academy-dark.png" data-dark="projects/shokirov-academy-dark.png" data-light="projects/shokirov-academy-light.png" alt="Shokirov Math Academy platform — landing page" loading="lazy" decoding="async" width="2560" height="1600"/>
-          </a>
-          <span class="work-num" aria-hidden="true">01</span>
-        </div>
-        <div class="work-body">
-          <div class="work-tags"><span class="pill pill-live" data-i18n="st_live_client">Live client project</span><span class="pill"><span data-i18n="own_client">Client project</span> · Shokirov Math Academy</span></div>
-          <h3 class="work-title">Shokirov Math Academy</h3>
-          <p class="work-lead" data-i18n="w1_lead">A full-stack education platform for a real math academy — student, teacher and director dashboards behind role-based auth, with online admissions, attendance, payments, grades and homework.</p>
-          <dl class="work-meta">
-            <div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w1_cat">Education platform</dd></div>
-            <div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w1_role">Full-stack: product, UI, API, database</dd></div>
-            <div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">React · Node.js · Express · PostgreSQL · JWT</dd></div>
-            <div><dt data-i18n="m_value">Project value</dt><dd data-project-field="value">$800</dd></div>
-          </dl>
-          <p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w1_why">One system runs admissions, teaching and payments for the whole academy — and gives students 5,653 auto-graded exercises across 31 DTM-book topics.</span></p>
-          <div class="work-actions">
-            <button class="btn btn-primary" type="button" data-open-case="shokirov"><span data-i18n="cs_open">View case study</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <a class="btn btn-ghost" href="https://shokirov-academy.vercel.app" target="_blank" rel="noopener"><span data-i18n="proj_view">View site</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="btn-link" href="contract-shokirov.html" target="_blank" rel="noopener" data-i18n="proj_contract">View contract</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-item reverse reveal" data-case="markethub" data-ship="ready">
-        <div class="work-media">
-          <div class="media-frame">
-            <video class="lazy-video" data-src="projects/markethub-cover.mp4" poster="projects/markethub-cover.png" muted loop playsinline preload="none" aria-label="MarketHub product walkthrough (silent)"></video>
-          </div>
-          <span class="work-num" aria-hidden="true">02</span>
-        </div>
-        <div class="work-body">
-          <div class="work-tags"><span class="pill pill-sale" data-i18n="st_product">Product available for deployment</span><span class="pill" data-i18n="own_uzleeder">UzLeeder product</span></div>
-          <h3 class="work-title">MarketHub — B2B Travel Portal</h3>
-          <p class="work-lead" data-i18n="w2_lead">A ready-to-deploy B2B booking portal for travel consolidators. Agencies submit requests from private areas; the team prices each order against discount rules, captures the airline PNR and sends a branded PDF invoice automatically.</p>
-          <dl class="work-meta">
-            <div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w2_cat">B2B SaaS · Travel</dd></div>
-            <div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w2_role">Sole author: product, backend, security, UI</dd></div>
-            <div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">Python · Flask · SQLite · 2FA · Docker</dd></div>
-            <div><dt data-i18n="m_value">Project value</dt><dd data-project-field="value">$2500+ <small data-i18n="proj_negotiable">or let's talk</small></dd></div>
-          </dl>
-          <p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w2_why">Multi-company SaaS with role-based access, 2FA and a full audit log — plus a GDS itinerary reader that recognises 1,100+ airlines from raw PNR text.</span></p>
-          <div class="work-actions">
-            <button class="btn btn-primary" type="button" data-open-case="markethub"><span data-i18n="cs_open">View case study</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <a class="btn btn-ghost" href="https://t.me/si_leeder" target="_blank" rel="noopener"><span data-i18n="proj_buy">Inquire</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="btn-link" href="certificate-markethub.html" target="_blank" rel="noopener" data-i18n="proj_certificate">View certificate</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-item reveal" data-case="spacezero" data-ship="live">
-        <div class="work-media">
-          <div class="media-frame spacezero-animation"><iframe src="projects/spacezero-intro/index.html" title="SpaceZero Workspace — globe and flight intro animation" loading="lazy"></iframe></div>
-          <span class="work-num" aria-hidden="true">03</span>
-        </div>
-        <div class="work-body">
-          <div class="work-tags"><span class="pill" data-i18n="own_partner">Partnership project</span><span class="pill">SpaceZero LLC</span></div>
-          <div class="sz-logo"><img class="szl-l" src="/projects/spacezero-logo.svg#light" width="1590" height="300" alt="SpaceZero — Celebrate your success"/><img class="szl-d" src="/projects/spacezero-logo.svg" width="1590" height="300" alt="SpaceZero — Celebrate your success"/></div>
-          <h3 class="work-title">SpaceZero Workspace</h3>
-          <p class="work-lead" data-i18n="w_space_lead">The web platform of the SpaceZero ecosystem: employee onboarding, training, call practice, skills tracking and office operations in one place.</p>
-          <dl class="work-meta"><div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w_space_cat">Internal workspace</dd></div><div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">Node.js · Express · EJS · Prisma · PostgreSQL</dd></div><div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w_space_role">Full-stack development</dd></div><div class="wm-wide"><dt data-i18n="m_timeline">Timeline</dt><dd data-i18n="w_space_time">Sep 10 – Nov 20, 2026</dd></div></dl><p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w_space_why">Connects onboarding, training, practice and operational records in one role-based workspace.</span></p>
-          <div class="work-actions">
-            <button class="btn btn-primary" type="button" data-open-case="spacezero"><span data-i18n="cs_open">View case study</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <a class="btn btn-ghost" href="https://workspace.spacezero.uz/" target="_blank" rel="noopener"><span data-i18n="proj_view">View site</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="btn-link" href="/contract-spacezero.html" target="_blank" rel="noopener" data-i18n="proj_contract">View contract</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="work-item reverse reveal" data-case="academy" data-ship="live">
-        <div class="work-media">
-          <div class="media-frame"><img src="projects/uzleeder-academy-cover.png" alt="UzLeeder Academy — Personal Learning OS" width="1920" height="1080" loading="lazy" decoding="async"/></div>
-          <span class="work-num" aria-hidden="true">04</span>
-        </div>
-        <div class="work-body">
-          <div class="work-tags"><span class="pill" data-i18n="own_uzleeder">UzLeeder product</span><span class="pill" data-i18n="w_private">Private application</span></div>
-          <h3 class="work-title">UzLeeder Academy</h3>
-          <p class="work-lead" data-i18n="w_academy_lead">A private learning OS for Python and English, with daily study plans, browser-based coding practice, quizzes, a mistake bank and spaced reviews.</p>
-          <dl class="work-meta">
-            <div><dt data-i18n="m_category">Category</dt><dd data-project-field="cat" data-i18n="w_academy_cat">Learning platform</dd></div>
-            <div><dt data-i18n="m_role">Role</dt><dd data-project-field="role" data-i18n="w_academy_role">Product design and full-stack development</dd></div>
-            <div><dt data-i18n="m_tech">Technology</dt><dd data-project-field="tech">JavaScript · PWA · Service Worker · IndexedDB · Pyodide</dd></div>
-            <div><dt data-i18n="w_product_price">Product price</dt><dd data-project-field="value"><bdi>US$7,999</bdi></dd></div>
-          </dl>
-          <p class="work-why"><b data-i18n="m_why">Why it matters</b><span data-i18n="w_academy_why">It turns mistakes from lessons and quizzes into material to revisit, alongside a daily study plan.</span></p>
-          <div class="work-actions">
-            <button class="btn btn-primary" type="button" data-open-case="academy"><span data-i18n="cs_open">View case study</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <a class="btn btn-ghost" href="https://academy.uzleeder.uz/" target="_blank" rel="noopener"><span data-i18n="proj_view">View site</span><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="btn-link" href="/certificate-uzleeder-academy.html" target="_blank" rel="noopener" data-i18n="proj_certificate">View certificate</a>
-          </div>
-        </div>
-      </article>
-    </div>
-
-    <!-- client reviews: published from the Control Center; stays hidden until real reviews exist -->
-    <div class="reviews" id="reviews" hidden>
-      <h3 class="reviews-h"><span data-i18n="rv_title">What clients say</span><em data-i18n="rv_sub">Published with each client's permission.</em></h3>
-      <ul class="reviews-list" id="reviewsList"></ul>
-    </div>
-
-    <a class="work-next reveal" href="#contact" data-source="project_page">
-      <span class="work-next-k" data-i18n="next_k">05 — Next</span>
-      <span class="work-next-t" data-i18n="next_t">Your product could be the next case study.</span>
-      <span class="work-next-a" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
-    </a>
   </div>
 </section>
 
@@ -773,57 +654,6 @@
   </div>
 </section>
 
-<!-- ============ 06 · TEAM ============ -->
-<section class="section section-alt" id="team" aria-labelledby="teamTitle">
-  <div class="container">
-    <header class="sec-head reveal">
-      <p class="sec-kicker"><span class="sec-num">07</span><span data-i18n="team_kicker">Team</span></p>
-      <h2 id="teamTitle" data-i18n="team_title">Max's team.</h2>
-      <p class="sec-sub" data-i18n="team_sub">One human founder. An AI crew where every model has a job — and nobody takes a day off.</p>
-      <p class="team-count" data-i18n="team_count">1 human · 12 AI teammates</p>
-    </header>
-
-    <h3 class="team-k reveal"><span data-i18n="team_human_k">Human team</span><em data-i18n="team_human_n">Decision-maker</em></h3>
-    <div class="team-lead">
-      <article class="tm-card tm-founder reveal">
-        <span class="tm-avatar tm-avatar-brand"><svg viewBox="0 0 48 44" width="46" height="42" aria-hidden="true"><use href="#brand-mark"/></svg></span>
-        <div class="tm-body">
-          <span class="tm-badge tm-badge-human" data-i18n="team_human">Human</span>
-          <h3>Max</h3>
-          <p class="tm-role" data-i18n="tm_max_r">Founder &amp; CEO · UzLeeder</p>
-          <p class="tm-rule" data-i18n="tm_max_rule">AI assists. Max directs. Max validates.</p>
-          <p class="tm-desc" data-i18n="tm_max_d">Sets the direction, designs the systems and makes the final call — and answers for every release.</p>
-        </div>
-      </article>
-    </div>
-
-    <h3 class="team-k reveal"><span data-i18n="team_ai_k">AI team</span><em data-i18n="team_ai_n">Assists inside the workflow</em></h3>
-    <ul class="team-grid" id="aiTeam">
-      <li class="tm-card tm-architect reveal">
-        <span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg" alt="" width="46" height="46" loading="lazy" decoding="async"/></span>
-        <div class="tm-body">
-          <h3>ChatGPT</h3>
-          <p class="tm-role" data-i18n="tm_chatgpt_r">Chief Architect</p>
-          <p class="tm-desc" data-i18n="tm_chatgpt_d">Thinks through systems with me, challenges plans and writes the heavy code.</p>
-          <span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span>
-        </div>
-      </li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claudecode-color.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Claude Code</h3><p class="tm-role" data-i18n="tm_claudecode_r">Senior Engineer</p><p class="tm-desc" data-i18n="tm_claudecode_d">Ships large coding tasks straight from the terminal.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/codex-color.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Codex</h3><p class="tm-role" data-i18n="tm_codex_r">AI Coding Engineer</p><p class="tm-desc" data-i18n="tm_codex_d">A second pair of hands on code — refactors, tests and reviews.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/claude-color.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Claude</h3><p class="tm-role" data-i18n="tm_claude_r">Writer & Adviser</p><p class="tm-desc" data-i18n="tm_claude_d">Drafts copy, emails and ideas — and gives a second opinion.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/gemini-color.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Gemini</h3><p class="tm-role" data-i18n="tm_gemini_r">Research Analyst</p><p class="tm-desc" data-i18n="tm_gemini_d">Researches, summarises and analyses information fast.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/perplexity-color.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Perplexity</h3><p class="tm-role" data-i18n="tm_perplexity_r">Fact-Checker</p><p class="tm-desc" data-i18n="tm_perplexity_d">Checks claims against live, cited sources.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/cursor.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Cursor</h3><p class="tm-role" data-i18n="tm_cursor_r">Pair Programmer</p><p class="tm-desc" data-i18n="tm_cursor_d">Codes alongside me inside the editor.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://www.google.com/s2/favicons?domain=higgsfield.ai&sz=128" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Higgsfield</h3><p class="tm-role" data-i18n="tm_higgsfield_r">Creative Director · Video</p><p class="tm-desc" data-i18n="tm_higgsfield_d">Cinematic camera moves and AI video effects.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/midjourney.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>Midjourney</h3><p class="tm-role" data-i18n="tm_midjourney_r">Visual Designer</p><p class="tm-desc" data-i18n="tm_midjourney_d">Concept art, visuals and brand imagery.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/elevenlabs.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>ElevenLabs</h3><p class="tm-role" data-i18n="tm_elevenlabs_r">Voice Artist</p><p class="tm-desc" data-i18n="tm_elevenlabs_d">Realistic voiceovers in any language.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://www.google.com/s2/favicons?domain=notebooklm.google&sz=128" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>NotebookLM</h3><p class="tm-role" data-i18n="tm_notebooklm_r">Knowledge Librarian</p><p class="tm-desc" data-i18n="tm_notebooklm_d">Turns documents into notes and audio overviews.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-      <li class="tm-card reveal"><span class="tm-avatar"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/n8n-color.svg" alt="" width="40" height="40" loading="lazy" decoding="async"/></span><div class="tm-body"><h3>n8n</h3><p class="tm-role" data-i18n="tm_n8n_r">Operations Manager</p><p class="tm-desc" data-i18n="tm_n8n_d">Runs the automations that connect everything.</p><span class="tm-status"><i aria-hidden="true"></i><span data-i18n="team_ai">AI</span> · <span data-i18n="team_online">online</span></span></div></li>
-    </ul>
-    <p class="team-note reveal" data-i18n="team_note">Roles describe how Max actually uses each tool. Final decisions — and responsibility for every release — stay human.</p>
-  </div>
-</section>
-
 <!-- ============ 07 · TECHNOLOGY ============ -->
 <section class="section section-alt" id="stack" aria-labelledby="stackTitle">
   <span id="tools" class="anchor-alias" aria-hidden="true"></span><span id="platforms" class="anchor-alias" aria-hidden="true"></span>
@@ -1049,7 +879,8 @@
       <div class="fcol">
         <p class="fcol-h" data-i18n="foot_explore">Explore</p>
         <a href="#services" data-i18n="nav_services">Services</a>
-        <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="/work" data-i18n="nav_work">Work</a>
+        <a href="/team" data-i18n="nav_team">Team</a>
         <a href="/startups" data-i18n="nav_startups">Startups</a>
         <a href="https://code.uzleeder.uz/">Max’s Code</a>
         <a href="/vision" data-i18n="nav_vision">Vision</a>
@@ -1116,8 +947,9 @@
 <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
 
 <script src="uzla.js?v=1" defer></script>
-<script src="startups-render.js?v=9" defer></script>
+<script src="startups-render.js?v=10" defer></script>
 <script src="intro-music.js?v=2" defer></script>
-<script src="script.js?v=11.0" defer></script>
+<script src="script.js?v=11.1" defer></script>
+<script src="team-stage.js?v=6" defer></script>
 </body>
 </html>

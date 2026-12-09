@@ -162,6 +162,22 @@
   to = "/vision.html"
   status = 200
 [[redirects]]
+  from = "/work"
+  to = "/work.html"
+  status = 200
+[[redirects]]
+  from = "/work/"
+  to = "/work.html"
+  status = 200
+[[redirects]]
+  from = "/team"
+  to = "/team.html"
+  status = 200
+[[redirects]]
+  from = "/team/"
+  to = "/team.html"
+  status = 200
+[[redirects]]
   from = "/card"
   to = "/card/index.html"
   status = 200

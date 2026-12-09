@@ -77,7 +77,9 @@
     // parts are separated by a space unless a part is glued to the previous one (T + -PORT → T-PORT)
     var word = parts.map(function (p, i) { return (i && !p.glue ? " " : "") + '<span style="color:' + (col[p.c] || col.fg) + '">' + esc(p.t) + "</span>"; }).join("");
     var bg = hex(b.bg) || "#10141c", glow = hex(b.bg2);
-    return '<div class="su-brand" data-font="' + (FONTS.indexOf(b.font) >= 0 ? b.font : "site") + '" style="background:' + (glow ? "radial-gradient(120% 140% at 18% 0%," + glow + " 0%," + bg + " 58%)," : "") + bg + ";color:" + col.fg + '">' +
+    // Uzbek naqsh ornament (girih lattice, rosette, tile border) on every venture banner; a brand can opt out with pattern: "none"
+    var naqsh = b.pattern !== "none";
+    return '<div class="su-brand' + (naqsh ? " su-naqsh" : "") + '" data-font="' + (FONTS.indexOf(b.font) >= 0 ? b.font : "site") + '" style="background:' + (glow ? "radial-gradient(120% 140% at 18% 0%," + glow + " 0%," + bg + " 58%)," : "") + bg + ";color:" + col.fg + '">' +
       (logo ? '<img class="su-brand-mark" src="' + esc(logo) + '" alt="" width="44" height="44" loading="lazy" decoding="async"/>' : "") +
       '<div class="su-brand-txt">' + (tx(b.eyebrow, lang) ? '<p class="su-brand-k" style="color:' + col.a1 + '">' + esc(tx(b.eyebrow, lang)) + "</p>" : "") +
       "<" + tag + ' class="su-word">' + (o.href ? '<a class="su-name-link" href="' + esc(o.href) + '" data-su-link="">' + word + "</a>" : word) + "</" + tag + "></div></div>";
@@ -129,8 +131,42 @@
   }
 
   /* ---- the venture's own page: /startups/<slug> ---- */
-  function sec(id, title, inner) { return inner ? '<section class="su-d-sec" aria-labelledby="sd-' + id + '"><h2 id="sd-' + id + '">' + esc(title) + "</h2>" + inner + "</section>" : ""; }
-  function bullets(s) { var ls = lines(s); if (!ls.length) return ""; return ls.length === 1 ? "<p>" + esc(ls[0]) + "</p>" : '<ul class="su-list">' + ls.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
+  // section icons (24px stroke drawings, decorative)
+  var SEC_ICON = {
+    overview: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    status: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+    problem: '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',
+    solution: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    features: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',
+    approach: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    team: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.5 8-6.5s7 2.3 8 6.5"/>',
+    tech: '<path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/>',
+    roadmap: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'
+  };
+  function sec(id, title, inner) {
+    if (!inner) return "";
+    var ic = SEC_ICON[id] ? '<span class="su-d-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + SEC_ICON[id] + "</svg></span>" : "";
+    return '<section class="su-d-sec su-d-' + id + '" aria-labelledby="sd-' + id + '"><h2 id="sd-' + id + '">' + ic + "<span>" + esc(title) + "</span></h2>" + inner + "</section>";
+  }
+  // one line of a list: "Lead — text" or "Lead: text" gets a bold lead; a trailing "(planned)" / "(in progress)" becomes a small tag
+  var TAG_NOW = /^(in progress|jarayonda|в процессе|в работе)$/i, TAG_PLAN = /^(planned|reja|rejada|план|планируется|запланировано)$/i;
+  function richLine(x) {
+    var tag = "", m = /\s*\(([^()]{2,30})\)\.?$/.exec(x);
+    if (m && (TAG_NOW.test(m[1]) || TAG_PLAN.test(m[1]))) { tag = ' <span class="su-flag su-flag-' + (TAG_NOW.test(m[1]) ? "now" : "plan") + '">' + esc(m[1]) + "</span>"; x = x.slice(0, m.index).replace(/[;,]\s*$/, ""); }
+    var d = /^(.{2,90}?) [—–] (.+)$/.exec(x), sep = " — ";
+    if (!d) { d = /^([^:]{2,70}): (.+)$/.exec(x); sep = ": "; }
+    return d ? '<b class="su-li-lead">' + esc(d[1]) + '</b><span class="su-li-sep">' + sep + '</span><span class="su-li-text">' + esc(d[2]) + "</span>" + tag : esc(x) + tag;
+  }
+  function bullets(s) { var ls = lines(s); if (!ls.length) return ""; return ls.length === 1 ? "<p>" + richLine(ls[0]) + "</p>" : '<ul class="su-list">' + ls.map(function (x) { return "<li>" + richLine(x) + "</li>"; }).join("") + "</ul>"; }
+  // team photo: a member's own photo (https:// or site-relative) if the record has one; the founder (Max) always gets his portrait
+  var FOUNDER_PHOTO = "/projects/max-founder.jpg";
+  function avatar(m) {
+    var ph = safeUrl(m.photo) || (/(^|[\s(])max([\s)]|$)|mehriddin/i.test(String(m.name || "")) ? FOUNDER_PHOTO : "");
+    return ph ? '<span class="su-avatar su-avatar-ph" aria-hidden="true"><img src="' + esc(ph) + '" alt="" width="46" height="46" loading="lazy" decoding="async"/>'
+      : '<span class="su-avatar" aria-hidden="true">' + esc(initials(m.name));
+  }
+  function initials(name) { var w = String(name || "").replace(/\(.*?\)/g, " ").trim().split(/\s+/).filter(Boolean); return ((w[0] || "?")[0] + (w.length > 1 ? w[w.length - 1][0] : "")).toUpperCase(); }
   function detail(v, lang) {
     var cat = CATEGORY.indexOf(v.category) >= 0 ? v.category : "experimental";
     var tech = (v.technologies || []).filter(Boolean), team = (v.team || []).filter(function (m) { return m && m.name; });
@@ -150,7 +186,7 @@
       sec("features", t("d_features", lang), bullets(tx(v.features, lang))) +
       sec("users", t("d_users", lang), bullets(tx(v.users, lang))) +
       sec("approach", t("d_approach", lang), bullets(tx(v.approach, lang))) +
-      sec("team", t("d_team", lang), team.length ? '<ul class="su-team">' + team.map(function (m) { return "<li><b>" + esc(m.name) + "</b>" + (tx(m.role, lang) ? "<span>" + esc(tx(m.role, lang)) + "</span>" : "") + "</li>"; }).join("") + "</ul>" : "") +
+      sec("team", t("d_team", lang), team.length ? '<ul class="su-team">' + team.map(function (m) { return '<li>' + avatar(m) + "</span><div><b>" + esc(m.name) + "</b>" + (tx(m.role, lang) ? "<span>" + esc(tx(m.role, lang)) + "</span>" : "") + "</div></li>"; }).join("") + "</ul>" : "") +
       sec("tech", t("d_tech", lang), tech.length ? '<ul class="su-chips">' + tech.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
       sec("roadmap", t("d_roadmap", lang), rm.length ? '<ol class="su-road">' + rm.map(function (r) {
         var st = ["done", "now", "next", "later"].indexOf(r.state) >= 0 ? r.state : "later";

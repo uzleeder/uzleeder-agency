@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="style.css?v=12.7"/>
+<link rel="stylesheet" href="style.css?v=12.11"/>
 <script>
   (function () {
     var d = document.documentElement, t, ds;
@@ -121,7 +121,7 @@
 <header class="a-top">
   <a href="/" class="logo" aria-label="UzLeeder — home"><svg aria-hidden="true"><use href="#brand-mark"/></svg><span>UzLeeder</span><small>SI</small></a>
   <nav class="a-nav" aria-label="Primary">
-    <a href="/#services" data-t="n_svc">Services</a><a href="/#work" data-t="n_work">Work</a><a href="/startups" data-t="n_su">Startups</a>
+    <a href="/#services" data-t="n_svc">Services</a><a href="/work" data-t="n_work">Work</a><a href="/team" data-t="n_team">Team</a><a href="/startups" data-t="n_su">Startups</a>
     <a href="https://code.uzleeder.uz/">Max’s Code</a><a href="/vision" aria-current="page" data-t="n_vis">Vision</a><a href="/partners" data-t="n_par">Partners</a><a href="/#contact" data-t="n_con">Contact</a>
   </nav>
   <div class="a-tools">
@@ -167,7 +167,7 @@
         <li data-t="pr_l1">None of this is general intelligence, and none of it makes important decisions on its own.</li>
         <li data-t="pr_l2">We build with AI-assisted tools such as Claude Code and Cursor; architecture, review, security and testing stay human-owned.</li>
       </ul>
-      <p><a class="a-more" href="/#work" data-t="pr_link">See the real projects →</a></p>
+      <p><a class="a-more" href="/work" data-t="pr_link">See the real projects →</a></p>
     </div>
   </section>
 
@@ -246,7 +246,7 @@
       <h2 data-t="cta_h">Build what comes next.</h2>
       <div class="row">
         <a href="/#contact" class="btn btn-primary"><span data-t="btn_start">Start a project</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="/#work" class="btn btn-ghost" data-t="btn_view">View projects</a>
+        <a href="/work" class="btn btn-ghost" data-t="btn_view">View projects</a>
       </div>
     </div>
   </section>
@@ -259,7 +259,7 @@
   // Draft translations (UZ/RU/FA/AR) — native review pending, same as the main site. Every language has every key.
   var T = {
     uz: {
-      n_svc: "Xizmatlar", n_work: "Ishlar", n_su: "Startaplar", n_vis: "Vizyon", n_par: "Hamkorlar", n_con: "Aloqa", skip: "Kontentga o‘tish", back: "← Asosiy sayt", era: "UZLEEDER / SUPERINTELLEKT DAVRI",
+      n_svc: "Xizmatlar", n_work: "Ishlar", n_team: "Jamoa", n_su: "Startaplar", n_vis: "Vizyon", n_par: "Hamkorlar", n_con: "Aloqa", skip: "Kontentga o‘tish", back: "← Asosiy sayt", era: "UZLEEDER / SUPERINTELLEKT DAVRI",
       h1: "AI’dan tashqari. <em>Superintellekt sari.</em>",
       lead: "Superintellekt — UzLeeder’ning uzoq muddatli vizyoni: mahsulot ham, da’vo ham emas. Bu sahifa uch narsani ajratib ko‘rsatadi: bugun nima quramiz, tadqiqotchilar hali nimani aniqlamoqda va qayerda hissa qo‘shishni xohlaymiz.",
       lg_now: "Bugun amalda", lg_v: "Vizyon", lg_f: "Tadqiqot va ochiq savollar",
@@ -294,7 +294,7 @@
       cta_h: "Keyingi bosqichni birga quraylik.", btn_start: "Loyihani boshlash", btn_view: "Loyihalarni ko‘rish", foot: "Intellektni loyihalaymiz. Ertangi kunni quramiz."
     },
     ru: {
-      n_svc: "Услуги", n_work: "Работы", n_su: "Стартапы", n_vis: "Видение", n_par: "Партнёры", n_con: "Контакты", skip: "Перейти к содержанию", back: "← Основной сайт", era: "UZLEEDER / ЭРА СУПЕРИНТЕЛЛЕКТА",
+      n_svc: "Услуги", n_work: "Работы", n_team: "Команда", n_su: "Стартапы", n_vis: "Видение", n_par: "Партнёры", n_con: "Контакты", skip: "Перейти к содержанию", back: "← Основной сайт", era: "UZLEEDER / ЭРА СУПЕРИНТЕЛЛЕКТА",
       h1: "За пределами AI. <em>К суперинтеллекту.</em>",
       lead: "Суперинтеллект — долгосрочное видение UzLeeder: не продукт и не заявление. Эта страница разделяет три вещи: что мы создаём сегодня, что исследователи ещё выясняют и где мы надеемся внести вклад.",
       lg_now: "Сделано сегодня", lg_v: "Видение", lg_f: "Исследования и открытые вопросы",
@@ -329,7 +329,7 @@
       cta_h: "Создадим то, что будет дальше.", btn_start: "Начать проект", btn_view: "Смотреть проекты", foot: "Проектируем интеллект. Строим будущее."
     },
     fa: {
-      n_svc: "خدمات", n_work: "نمونه‌کارها", n_su: "استارتاپ‌ها", n_vis: "چشم‌انداز", n_par: "شرکا", n_con: "تماس", skip: "رفتن به محتوا", back: "← سایت اصلی", era: "UZLEEDER / عصر ابرهوش",
+      n_svc: "خدمات", n_work: "نمونه‌کارها", n_team: "تیم", n_su: "استارتاپ‌ها", n_vis: "چشم‌انداز", n_par: "شرکا", n_con: "تماس", skip: "رفتن به محتوا", back: "← سایت اصلی", era: "UZLEEDER / عصر ابرهوش",
       h1: "فراتر از AI. <em>به سوی ابرهوش.</em>",
       lead: "ابرهوش چشم‌انداز بلندمدت UzLeeder است — نه یک محصول و نه یک ادعا. این صفحه سه چیز را از هم جدا می‌کند: آنچه امروز می‌سازیم، آنچه پژوهشگران هنوز در حال روشن‌کردن آن هستند، و جایی که امیدواریم در آن سهمی داشته باشیم.",
       lg_now: "ساخته‌شده امروز", lg_v: "چشم‌انداز", lg_f: "پژوهش و پرسش‌های باز",
@@ -364,7 +364,7 @@
       cta_h: "آنچه در راه است را با هم بسازیم.", btn_start: "شروع پروژه", btn_view: "دیدن پروژه‌ها", foot: "مهندسی هوش. ساختن فردا."
     },
     ar: {
-      n_svc: "الخدمات", n_work: "الأعمال", n_su: "الشركات الناشئة", n_vis: "الرؤية", n_par: "الشركاء", n_con: "تواصل", skip: "انتقل إلى المحتوى", back: "← الموقع الرئيسي", era: "UZLEEDER / عصر الذكاء الفائق",
+      n_svc: "الخدمات", n_work: "الأعمال", n_team: "الفريق", n_su: "الشركات الناشئة", n_vis: "الرؤية", n_par: "الشركاء", n_con: "تواصل", skip: "انتقل إلى المحتوى", back: "← الموقع الرئيسي", era: "UZLEEDER / عصر الذكاء الفائق",
       h1: "ما بعد AI. <em>نحو الذكاء الفائق.</em>",
       lead: "الذكاء الفائق رؤية UzLeeder بعيدة المدى — ليس منتجاً ولا ادعاءً. تفصل هذه الصفحة بين ثلاثة أمور: ما نبنيه اليوم، وما لا يزال الباحثون يحاولون فهمه، وأين نأمل أن نسهم.",
       lg_now: "مُنجز اليوم", lg_v: "رؤية", lg_f: "بحث وأسئلة مفتوحة",

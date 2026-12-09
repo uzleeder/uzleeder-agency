@@ -1,7 +1,7 @@
 // Built-in ventures for the homepage Startups section (#startups) — the starting content. Once the Control Center imports them, the canonical
 // records live in the shared store (api/_lib/startups.js) and this file is only the first-run / offline fallback.
 // ACCURACY RULE: only verified facts; plans are written as plans.
-// Sources: "T-Port 2.0" investor deck (Nov 2026 edition) and "CAIBER Learn 2.0" pitch (UzLeeder, 2026); "UzPort Pitch" (the LLC fact).
+// Sources: "T-Port 2.0" investor deck (Nov 2026 edition) and "CAIBER Learn 2.0" pitch (UzLeeder, 2026); company registration: UzLeeder LLC, in progress (owner, Dec 2026).
 // Not shown on purpose: prices, revenue scenarios, break-even numbers, valuations — the decks call them hypotheses.
 // Exception (owner's decision, Nov 2026): T-Port shows the deck's market estimates and the pre-seed round, each labelled as such.
 // Text fields are { en, uz, ru }; missing languages fall back to English.
@@ -18,7 +18,7 @@ module.exports = [
     pitch: "/projects/pitches/t-port-2.0-nov26.html",
     // T-Port 2.0 identity (investor deck, November 2026): blue T mark with the Uzbekistan flag ribbon, T-PORT wordmark, cyan accent on deep navy
     brand: { font: "michroma", bg: "#071533", bg2: "#0B2A5E", fg: "#F2F6FF", a1: "#22B8FF", eyebrow: { en: "The Global Transit Gateway", uz: "Global tranzit darvozasi", ru: "Глобальный транзитный шлюз" }, parts: [{ t: "T", c: "a1" }, { t: "-PORT", c: "fg", glue: true }] },
-    team: [{ name: "Mehriddin Muhammad Al-Akbar (Max)", role: { en: "Founder & lead architect", uz: "Asoschi va bosh arxitektor", ru: "Основатель и ведущий архитектор" } }],
+    team: [{ name: "Mehriddin Abdualim (Max)", role: { en: "Founder & lead architect", uz: "Asoschi va bosh arxitektor", ru: "Основатель и ведущий архитектор" } }],
     tagline: {
       en: "One destination. Every way to get there.",
       uz: "Bitta manzil. Unga yetishning barcha yo'llari.",
@@ -30,9 +30,9 @@ module.exports = [
       ru: "Мультимодальная платформа маршрутов на базе AI для Узбекистана и Центральной Азии: спросите простыми словами — T-Port соберёт одну поездку «от двери до двери» на поезде, самолёте, автобусе и проверенном общем транспорте, с прозрачными ценами и документами для поездки в одном потоке."
     },
     stageNote: {
-      en: "Public beta at t-port-uz.vercel.app: journey search (train, bus, flight, taxi and multimodal with up to 2 changes), the T-AI planner, trips and profiles — on demonstration data. Pre-seed round open · $30K–50K — to finish T-AI, connect the first transport feeds and get licensed to operate; target: 3 carrier APIs live and 10,000 routes a month within 6 months. The company is registered in Uzbekistan as an LLC under the project's earlier name, UzPort.",
-      uz: "Ochiq beta: t-port-uz.vercel.app — sayohat qidiruvi (poyezd, avtobus, samolyot, taksi va 2 tagacha almashinuvli multimodal), T-AI rejalashtiruvchisi, sayohatlar va profillar — namoyish ma'lumotlarida. Pre-seed raund ochiq · $30K–50K — T-AI'ni yakunlash, birinchi transport ma'lumot oqimlarini ulash va faoliyat uchun litsenziya olish uchun; maqsad: 6 oy ichida 3 ta tashuvchi API va oyiga 10 000 ta marshrut. Kompaniya O'zbekistonda loyihaning avvalgi nomi — UzPort ostida MChJ sifatida ro'yxatdan o'tgan.",
-      ru: "Открытая бета: t-port-uz.vercel.app — поиск поездок (поезд, автобус, самолёт, такси и мультимодальные маршруты до 2 пересадок), планировщик T-AI, поездки и профили — на демонстрационных данных. Открыт pre-seed раунд · $30K–50K — чтобы завершить T-AI, подключить первые транспортные потоки данных и получить лицензию на работу; цель: 3 API перевозчиков и 10 000 маршрутов в месяц за 6 месяцев. Компания зарегистрирована в Узбекистане как ООО под прежним названием проекта — UzPort."
+      en: "Public beta at t-port-uz.vercel.app: journey search (train, bus, flight, taxi and multimodal with up to 2 changes), the T-AI planner, trips and profiles — on demonstration data. Pre-seed round open · $30K–50K — to finish T-AI, connect the first transport feeds and get licensed to operate; target: 3 carrier APIs live and 10,000 routes a month within 6 months. Registration of UzLeeder LLC in Uzbekistan is in progress.",
+      uz: "Ochiq beta: t-port-uz.vercel.app — sayohat qidiruvi (poyezd, avtobus, samolyot, taksi va 2 tagacha almashinuvli multimodal), T-AI rejalashtiruvchisi, sayohatlar va profillar — namoyish ma'lumotlarida. Pre-seed raund ochiq · $30K–50K — T-AI'ni yakunlash, birinchi transport ma'lumot oqimlarini ulash va faoliyat uchun litsenziya olish uchun; maqsad: 6 oy ichida 3 ta tashuvchi API va oyiga 10 000 ta marshrut. UzLeeder LLC O'zbekistonda ro'yxatdan o'tkazilmoqda.",
+      ru: "Открытая бета: t-port-uz.vercel.app — поиск поездок (поезд, автобус, самолёт, такси и мультимодальные маршруты до 2 пересадок), планировщик T-AI, поездки и профили — на демонстрационных данных. Открыт pre-seed раунд · $30K–50K — чтобы завершить T-AI, подключить первые транспортные потоки данных и получить лицензию на работу; цель: 3 API перевозчиков и 10 000 маршрутов в месяц за 6 месяцев. Регистрация UzLeeder LLC в Узбекистане в процессе."
     },
     notice: {
       en: "The beta runs on demonstration data: schedules, fares and operators are simulated, not real travel information, and T-Port does not sell tickets yet — it is pre-revenue. Market estimates from the investor deck: TAM ~$1.8B (Central Asia intercity logistics, ticketing and inbound travel), SAM $280M+ (Uzbekistan domestic intercity transit and tourism ticketing), SOM $15M over 3 years (5% of digital intercity bookings in Uzbekistan). These are estimates, not results.",
@@ -61,9 +61,9 @@ module.exports = [
     },
     technologies: ["Python", "FastAPI", "LangChain"],
     roadmap: [
-      { state: "done", title: { en: "Company registered", uz: "Kompaniya ro'yxatdan o'tgan", ru: "Компания зарегистрирована" }, text: { en: "LLC in Uzbekistan, registered under the earlier name UzPort.", uz: "O'zbekistonda MChJ, avvalgi nom — UzPort ostida.", ru: "ООО в Узбекистане под прежним названием UzPort." } },
       { state: "done", title: { en: "T-Port 2.0 investor deck", uz: "T-Port 2.0 investor taqdimoti", ru: "Презентация T-Port 2.0 для инвесторов" }, text: { en: "Product, architecture, market and pre-seed plan (November 2026).", uz: "Mahsulot, arxitektura, bozor va pre-seed rejasi (2026-yil noyabr).", ru: "Продукт, архитектура, рынок и план pre-seed (ноябрь 2026)." } },
       { state: "done", title: { en: "Public beta", uz: "Ochiq beta", ru: "Открытая бета" }, text: { en: "Search, the T-AI planner, trips and profiles on demonstration data — t-port-uz.vercel.app.", uz: "Qidiruv, T-AI rejalashtiruvchisi, sayohatlar va profillar namoyish ma'lumotlarida — t-port-uz.vercel.app.", ru: "Поиск, планировщик T-AI, поездки и профили на демонстрационных данных — t-port-uz.vercel.app." } },
+      { state: "now", title: { en: "Company registration · UzLeeder LLC", uz: "Kompaniyani ro'yxatdan o'tkazish · UzLeeder LLC", ru: "Регистрация компании · UzLeeder LLC" }, text: { en: "UzLeeder LLC in Uzbekistan — registration is in progress.", uz: "O'zbekistonda UzLeeder LLC — ro'yxatdan o'tkazish jarayonda.", ru: "UzLeeder LLC в Узбекистане — регистрация в процессе." } },
       { state: "now", title: { en: "Phase 0 · T-AI reasoning core", uz: "0-bosqich · T-AI fikrlash yadrosi", ru: "Этап 0 · ядро рассуждений T-AI" }, text: { en: "Intent parsing, graph route compilation and offline heuristic pricing — Python, FastAPI, LangChain.", uz: "So'rovni tahlil qilish, graf asosida marshrut tuzish va oflayn evristik narxlash — Python, FastAPI, LangChain.", ru: "Разбор запроса, построение маршрута по графу и офлайн-эвристика цен — Python, FastAPI, LangChain." } },
       { state: "next", title: { en: "Phase 1 · Carrier API ingestion", uz: "1-bosqich · Tashuvchi API'larini ulash", ru: "Этап 1 · подключение API перевозчиков" }, text: { en: "Direct rail, air and intercity bus APIs, plus fallback regional schedule sources.", uz: "Temir yo'l, aviatsiya va shaharlararo avtobus API'lari hamda zaxira viloyat jadval manbalari.", ru: "Прямые API железной дороги, авиации и междугородних автобусов плюс запасные источники региональных расписаний." } },
       { state: "later", title: { en: "Phase 2 · Contextual tourism", uz: "2-bosqich · Kontekstli turizm", ru: "Этап 2 · контекстный туризм" }, text: { en: "Heritage stops in Samarkand, Bukhara and Khiva built into long layovers.", uz: "Uzoq kutishlarga Samarqand, Buxoro va Xivadagi tarixiy joylarni qo'shish.", ru: "Исторические остановки в Самарканде, Бухаре и Хиве при долгих пересадках." } },
@@ -84,7 +84,7 @@ module.exports = [
     // the wordmark from the CAIBER Learn 2.0 pitch cover (Space Grotesk 700, violet Learn, amber 2.0)
     brand: { font: "grotesk", bg: "#14182B", fg: "#F3F2EE", a1: "#8E90FF", a2: "#FFB547", eyebrow: { en: "President AI Award 2027", uz: "President AI Award 2027", ru: "President AI Award 2027" }, parts: [{ t: "CAIBER", c: "fg" }, { t: "Learn", c: "a1" }, { t: "2.0", c: "a2" }] },
     team: [
-      { name: "Max", role: { en: "Founder & Lead Architect", uz: "Asoschi va bosh arxitektor", ru: "Основатель и ведущий архитектор" } },
+      { name: "Mehriddin Abdualim (Max)", role: { en: "Founder & Lead Architect", uz: "Asoschi va bosh arxitektor", ru: "Основатель и ведущий архитектор" } },
       { name: "Jack", role: { en: "Project & Ecosystem Manager", uz: "Loyiha va ekotizim menejeri", ru: "Менеджер проекта и экосистемы" } }
     ],
     tagline: {

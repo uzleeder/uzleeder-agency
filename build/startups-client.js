@@ -11,7 +11,7 @@
 
   // page texts (venture texts come from the data); textContent only, except the marked headline
   var P = {
-    en: { skip: "Skip to content", nav_services: "Services", nav_work: "Work", nav_startups: "Startups", nav_how: "How it works", nav_about: "About", nav_contact: "Contact", btn_discuss: "Discuss your project",
+    en: { skip: "Skip to content", nav_services: "Services", nav_work: "Work", nav_team: "Team", nav_startups: "Startups", nav_how: "How it works", nav_about: "About", nav_contact: "Contact", btn_discuss: "Discuss your project",
       eyebrow: "UzLeeder Ventures", h1: "Building What <em>Comes Next.</em>", lead: "We build and explore technology ventures designed to solve real problems, create useful digital products, and open new possibilities for the AI era.",
       cta1: "Explore Startups", cta2: "Discuss a Venture", v_k: "Founder's vision", v_h: "Ideas become products. Products become possibilities.",
       v_p: "Every venture begins with a problem worth solving. Our approach is to explore the opportunity, design a practical solution, build the product, and improve it through real-world feedback.",
@@ -20,7 +20,7 @@
       d_p: "Explore the products and initiatives we are developing, researching, and bringing to life.", note: "“Research” means there is no public product yet. Figures in the decks are hypotheses, not results.",
       f_home: "Home", title: "UzLeeder — Startups & Ventures",
       desc: "Explore UzLeeder ventures, emerging technology initiatives, and digital products being developed for the AI era.", preview: "Preview — unpublished drafts", preview_err: "Preview unavailable — sign in to the Control Center first", filter: "Filter by category" },
-    uz: { skip: "Kontentga o'tish", nav_services: "Xizmatlar", nav_work: "Ishlar", nav_startups: "Startaplar", nav_how: "Qanday ishlaymiz", nav_about: "Haqida", nav_contact: "Aloqa", btn_discuss: "Loyihani muhokama qilish",
+    uz: { skip: "Kontentga o'tish", nav_services: "Xizmatlar", nav_work: "Ishlar", nav_team: "Jamoa", nav_startups: "Startaplar", nav_how: "Qanday ishlaymiz", nav_about: "Haqida", nav_contact: "Aloqa", btn_discuss: "Loyihani muhokama qilish",
       eyebrow: "UzLeeder Ventures", h1: "Keyingi bosqichni <em>quramiz.</em>", lead: "Real muammolarni hal qiladigan, foydali raqamli mahsulotlar yaratadigan va AI davrida yangi imkoniyatlar ochadigan texnologik loyihalarni quramiz va o'rganamiz.",
       cta1: "Startaplarni ko'rish", cta2: "Loyihani muhokama qilish", v_k: "Asoschi qarashi", v_h: "G'oyalar mahsulotga, mahsulotlar imkoniyatga aylanadi.",
       v_p: "Har bir loyiha hal qilishga arziydigan muammodan boshlanadi. Biz imkoniyatni o'rganamiz, amaliy yechimni loyihalaymiz, mahsulotni quramiz va real foydalanuvchilar fikri asosida yaxshilaymiz.",
@@ -29,7 +29,7 @@
       d_p: "Ishlab chiqayotgan, o'rganayotgan va hayotga tatbiq etayotgan mahsulot va tashabbuslarimiz.", note: "“Tadqiqot” — hali ochiq mahsulot yo'q degani. Taqdimotlardagi raqamlar natija emas, faraz.",
       f_home: "Bosh sahifa", title: "UzLeeder — Startaplar va loyihalar",
       desc: "UzLeeder loyihalari, yangi texnologik tashabbuslar va AI davri uchun ishlab chiqilayotgan raqamli mahsulotlar.", preview: "Ko'rib chiqish — e'lon qilinmagan qoralamalar", preview_err: "Ko'rib chiqish ishlamadi — avval Control Center'ga kiring", filter: "Kategoriya bo'yicha saralash" },
-    ru: { skip: "К содержимому", nav_services: "Услуги", nav_work: "Работы", nav_startups: "Стартапы", nav_how: "Как мы работаем", nav_about: "О нас", nav_contact: "Контакты", btn_discuss: "Обсудить проект",
+    ru: { skip: "К содержимому", nav_services: "Услуги", nav_work: "Работы", nav_team: "Команда", nav_startups: "Стартапы", nav_how: "Как мы работаем", nav_about: "О нас", nav_contact: "Контакты", btn_discuss: "Обсудить проект",
       eyebrow: "UzLeeder Ventures", h1: "Строим то, что <em>будет дальше.</em>", lead: "Мы создаём и исследуем технологические проекты, которые решают реальные задачи, дают полезные цифровые продукты и открывают новые возможности эпохи AI.",
       cta1: "Смотреть стартапы", cta2: "Обсудить проект", v_k: "Взгляд основателя", v_h: "Идеи становятся продуктами. Продукты — возможностями.",
       v_p: "Каждый проект начинается с проблемы, которую стоит решить. Мы изучаем возможность, проектируем практичное решение, строим продукт и улучшаем его по реальной обратной связи.",
@@ -44,7 +44,7 @@
     var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1], s;
     try { s = localStorage.getItem("uzleeder_lang"); } catch (e) {}
     var l = q || s || "en";
-    return SU.LANGS.indexOf(l) >= 0 ? l : "en";        // FA/AR visitors see English here
+    return ["en", "uz"].indexOf(l) >= 0 ? l : "en";    // this page is English and Uzbek only: RU/FA/AR visitors see English
   })();
   var p = function (k) { return (P[lang] && P[lang][k]) || P.en[k] || ""; };
 

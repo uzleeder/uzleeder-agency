@@ -37,6 +37,8 @@ const TYPES = {
   completion: { prefix: "PCR", required: ["ventureName", "milestone", "completedOn"] }
 };
 const TYPE_KEYS = Object.keys(TYPES);
+// documents keep the founder's document name; the website shows the short form (owner, Dec 2026)
+const DOC_NAMES = { "Mehriddin Abdualim (Max)": "Mehriddin Muhammad Al-Akbar (Max)" };
 const FIELDS = ["ventureName", "representative", "stage", "market", "registration", "member", "memberRole", "milestone", "completedOn"];
 const OPTIONAL = ["market", "registration"];                   // printed only once their evidence is Verified
 const STAGES = ["concept", "research", "prototype", "development", "beta", "launched", "paused"];
@@ -163,7 +165,7 @@ async function create(p, who) {
   const t = await template(type); need(t.enabled !== false, "This document type is switched off in the templates.");
   const s = await su.getRec(p.startupId);
   const d = s.draft || {}, lead = (d.team || [])[0] || {};
-  const pre = { ventureName: d.name, repRole: "founder", representative: lead.name || "", stage: d.status === "exploring" ? "concept" : d.status };
+  const pre = { ventureName: d.name, repRole: "founder", representative: DOC_NAMES[lead.name] || lead.name || "", stage: d.status === "exploring" ? "concept" : d.status };
   const fields = cleanFields(Object.assign(pre, p.fields || {}), type);
   const r = {
     type, startupId: s.id, slug: s.slug, lang: pick(p.lang, LANGS, t.lang || "en"), status: "draft", fields, claims: blankClaims(type, fields),

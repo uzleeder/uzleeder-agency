@@ -216,7 +216,7 @@ const i18n = {
   "max_kicker": "Founder",
   "max_roles": "Prompt Engineer · AI-Assisted Developer · Founder, UzLeeder",
   "max_quote": "“I don't want to simply use AI tools. I build products around them.”",
-  "about_p1": "I'm Max (Mekhriddin Abdualim), founder of UzLeeder, based in Tashkent, Uzbekistan. I work with an engineer's mindset: understand the problem, design the system, then use AI to move faster without cutting corners.",
+  "about_p1": "I'm Mehriddin Abdualim (Max), founder of UzLeeder, based in Tashkent, Uzbekistan. I work with an engineer's mindset: understand the problem, design the system, then use AI to move faster without cutting corners.",
   "about_p2": "My work sits where product building meets AI workflows — full-stack platforms, automation and AI-assisted development. I learn by shipping: every project is an experiment that ends as working software.",
   "about_p3": "I'm certified in AI prompt engineering through the Five Million AI Leaders programme and in generative AI through Google Cloud — and I keep learning with every build.",
   "pr1": "Engineering mindset",
@@ -442,31 +442,31 @@ const i18n = {
   "team_online": "online",
   "team_note": "AI systems are used as part of Max's AI-assisted engineering workflow. They are not employees or owners — Max makes the decisions and is responsible for every release.",
   "tm_max_r": "Founder &amp; CEO · UzLeeder",
-  "tm_max_d": "The human decision-maker. Sets the direction, designs the systems and owns every final product decision.",
+  "tm_max_d": "The only human on the team. He sets the direction, designs the systems and products, reviews what the AI produces and makes every final call — and he answers for every release.",
   "tm_claude_r": "Writer & Adviser",
-  "tm_claude_d": "Drafts copy, emails and ideas — and gives a second opinion.",
+  "tm_claude_d": "Drafts copy, emails, documents and ideas in several languages, and gives an honest second opinion on plans, wording and decisions.",
   "tm_claudecode_r": "Senior Engineer",
-  "tm_claudecode_d": "Ships large coding tasks straight from the terminal.",
+  "tm_claudecode_d": "Takes large, multi-file coding tasks straight from the terminal — builds features, fixes bugs, runs the tests and checks the result in the browser before handing it back for review.",
   "tm_codex_r": "AI Coding Engineer",
-  "tm_codex_d": "A second pair of hands on code — refactors, tests and reviews.",
+  "tm_codex_d": "A second pair of hands on the code: refactors, writes tests and reviews changes, so every piece of work gets another careful look before it ships.",
   "tm_chatgpt_r": "Chief Architect",
-  "tm_chatgpt_d": "Within the AI-assisted workflow: architecture exploration, system design support, technical reasoning and implementation guidance.",
+  "tm_chatgpt_d": "Thinks through the architecture with Max before any code is written: weighs the options, maps data flows and risks, and challenges the plan until the design holds up.",
   "tm_gemini_r": "Research Analyst",
-  "tm_gemini_d": "Researches, summarises and analyses information fast.",
+  "tm_gemini_d": "Researches fast — reads long sources, compares options and sums up what matters, so decisions start from facts instead of guesses.",
   "tm_perplexity_r": "Fact-Checker",
-  "tm_perplexity_d": "Checks claims against live, cited sources.",
+  "tm_perplexity_d": "Checks claims, numbers and news against live, cited sources before anything is published or decided.",
   "tm_cursor_r": "Pair Programmer",
-  "tm_cursor_d": "Codes alongside me inside the editor.",
+  "tm_cursor_d": "Works beside Max inside the code editor — completes code, explains unfamiliar parts and makes quick, focused edits.",
   "tm_higgsfield_r": "Creative Director · Video",
-  "tm_higgsfield_d": "Cinematic camera moves and AI video effects.",
+  "tm_higgsfield_d": "Turns ideas into short cinematic videos — camera moves, motion and AI effects for launches, intros and social media.",
   "tm_midjourney_r": "Visual Designer",
-  "tm_midjourney_d": "Concept art, visuals and brand imagery.",
+  "tm_midjourney_d": "Creates concept art, moodboards and brand visuals that set the look of a product before the design work starts.",
   "tm_elevenlabs_r": "Voice Artist",
-  "tm_elevenlabs_d": "Realistic voiceovers in any language.",
+  "tm_elevenlabs_d": "Gives products and videos a voice — natural voiceovers and narration in many languages.",
   "tm_notebooklm_r": "Knowledge Librarian",
-  "tm_notebooklm_d": "Turns documents into notes and audio overviews.",
+  "tm_notebooklm_d": "Keeps documents, notes and study material in one place and turns them into summaries, Q&A and audio overviews.",
   "tm_n8n_r": "Operations Manager",
-  "tm_n8n_d": "Runs the automations that connect everything.",
+  "tm_n8n_d": "Runs the automations behind the scenes — forms, notifications, reports and the workflows that connect every service.",
   "nav_max": "Max",
   "nav_admin": "Admin",
   "nav_build": "Build with UzLeeder",
@@ -651,7 +651,7 @@ const i18n = {
   "brief_privacy": "Your details are used only to reply to this request.",
   "form_dup": "This brief was already received — no need to send it again.",
   "form_rate": "Too many attempts. Please wait a few minutes or write directly.",
-  "foot_founder": "Founded and led by Max (Mekhriddin Abdualim)",
+  "foot_founder": "Founded and led by Mehriddin Abdualim (Max)",
   "cs_status": "Status",
   "cs_cta": "Discuss a similar project",
   "cs_status_shokirov": "Live client project — in daily use by the academy at shokirov-academy.vercel.app.",
@@ -929,7 +929,7 @@ const i18n = {
   "max_kicker": "Asoschi",
   "max_roles": "Prompt Engineer · AI yordamida dasturchi · UzLeeder asoschisi",
   "max_quote": "“Men AI vositalaridan shunchaki foydalanishni istamayman. Ularning atrofida mahsulot quraman.”",
-  "about_p1": "Men Max (Mekhriddin Abdualim), UzLeeder asoschisiman, Toshkentda yashayman. Muhandis kabi fikrlayman: avval muammoni tushunaman, keyin tizimni loyihalayman, so'ng sifatdan voz kechmay tezroq harakatlanish uchun AI'dan foydalanaman.",
+  "about_p1": "Men Mehriddin Abdualim (Max), UzLeeder asoschisiman, Toshkentda yashayman. Muhandis kabi fikrlayman: avval muammoni tushunaman, keyin tizimni loyihalayman, so'ng sifatdan voz kechmay tezroq harakatlanish uchun AI'dan foydalanaman.",
   "about_p2": "Ishim mahsulot qurish va AI workflow'lari kesishgan joyda — full-stack platformalar, avtomatlashtirish va AI yordamida dasturlash. Topshirish orqali o'rganaman: har bir loyiha ishlaydigan dastur bilan tugaydigan tajriba.",
   "about_p3": "\"Besh million AI yetakchilari\" dasturi orqali AI prompt engineering va Google Cloud orqali generativ AI bo'yicha sertifikatlarim bor — va har bir loyiha bilan o'rganishda davom etaman.",
   "pr1": "Muhandislik fikrlashi",
@@ -1155,31 +1155,31 @@ const i18n = {
   "team_online": "onlayn",
   "team_note": "AI tizimlari Max'ning AI yordamidagi muhandislik jarayonining bir qismi sifatida ishlatiladi. Ular xodim yoki egalar emas — qarorlarni Max qabul qiladi va har bir reliz uchun javob beradi.",
   "tm_max_r": "Asoschi va CEO · UzLeeder",
-  "tm_max_d": "Qaror qabul qiluvchi inson. Yo'nalishni belgilaydi, tizimlarni loyihalaydi va har bir yakuniy mahsulot qarori uchun javob beradi.",
+  "tm_max_d": "Jamoadagi yagona inson. Yo'nalishni belgilaydi, tizim va mahsulotlarni loyihalaydi, AI natijalarini tekshiradi va har bir yakuniy qarorni o'zi qabul qiladi — har bir reliz uchun javobgar ham u.",
   "tm_claude_r": "Yozuvchi va maslahatchi",
-  "tm_claude_d": "Matn, email va g'oyalar qoralamasini yozadi — va ikkinchi fikr beradi.",
+  "tm_claude_d": "Bir necha tilda matn, xat, hujjat va g'oyalar qoralamasini yozadi, rejalar, so'zlar va qarorlar bo'yicha halol ikkinchi fikr bildiradi.",
   "tm_claudecode_r": "Senior muhandis",
-  "tm_claudecode_d": "Katta dasturlash vazifalarini to'g'ridan-to'g'ri terminaldan bajaradi.",
+  "tm_claudecode_d": "Katta, ko'p faylli dasturlash vazifalarini to'g'ridan-to'g'ri terminaldan bajaradi — funksiyalar quradi, xatolarni tuzatadi, testlarni ishga tushiradi va natijani brauzerda tekshirib, ko'rib chiqishga topshiradi.",
   "tm_codex_r": "AI dasturchi muhandis",
-  "tm_codex_d": "Koddagi ikkinchi qo'l — refaktoring, testlar va review.",
+  "tm_codex_d": "Koddagi ikkinchi qo'l: refaktoring qiladi, testlar yozadi va o'zgarishlarni ko'rib chiqadi — har bir ish chiqishidan oldin yana bir bor diqqat bilan tekshiriladi.",
   "tm_chatgpt_r": "Bosh arxitektor",
-  "tm_chatgpt_d": "AI yordamidagi ish jarayonida: arxitekturani o'rganish, tizim dizayniga yordam, texnik mulohaza va amalga oshirish bo'yicha yo'l-yo'riq.",
+  "tm_chatgpt_d": "Kod yozilishidan oldin arxitekturani Max bilan birga o'ylab chiqadi: variantlarni solishtiradi, ma'lumot oqimlari va xatarlarni aniqlaydi, loyiha mustahkam bo'lguncha rejani sinovdan o'tkazadi.",
   "tm_gemini_r": "Tadqiqot tahlilchisi",
-  "tm_gemini_d": "Ma'lumotni tez izlaydi, qisqartiradi va tahlil qiladi.",
+  "tm_gemini_d": "Mavzularni tez o'rganadi — uzun manbalarni o'qiydi, variantlarni solishtiradi va eng muhimini qisqa bayon qiladi, shunda qarorlar taxmindan emas, faktlardan boshlanadi.",
   "tm_perplexity_r": "Fakt-tekshiruvchi",
-  "tm_perplexity_d": "Da'volarni jonli, manbali ma'lumotlar bilan tekshiradi.",
+  "tm_perplexity_d": "Biror narsa e'lon qilinishi yoki qaror qabul qilinishidan oldin da'volar, raqamlar va yangiliklarni manbali jonli ma'lumotlar bilan tekshiradi.",
   "tm_cursor_r": "Juftlikda dasturchi",
-  "tm_cursor_d": "Muharrir ichida men bilan birga kod yozadi.",
+  "tm_cursor_d": "Kod muharririda Max bilan yonma-yon ishlaydi — kodni to'ldiradi, notanish qismlarni tushuntiradi va tez, aniq tahrirlar qiladi.",
   "tm_higgsfield_r": "Kreativ direktor · Video",
-  "tm_higgsfield_d": "Kinematik kamera harakatlari va AI video effektlar.",
+  "tm_higgsfield_d": "G'oyalarni qisqa kinematografik videolarga aylantiradi — taqdimotlar, intro va ijtimoiy tarmoqlar uchun kamera harakatlari, animatsiya va AI effektlari.",
   "tm_midjourney_r": "Vizual dizayner",
-  "tm_midjourney_d": "Konsept-art, vizuallar va brend tasvirlari.",
+  "tm_midjourney_d": "Dizayn ishi boshlanishidan oldin mahsulot qiyofasini belgilaydigan konsept-art, moodboard va brend vizuallarini yaratadi.",
   "tm_elevenlabs_r": "Ovoz artisti",
-  "tm_elevenlabs_d": "Istalgan tilda tabiiy ovozlashtirish.",
+  "tm_elevenlabs_d": "Mahsulot va videolarga ovoz beradi — ko'plab tillarda tabiiy ovoz berish va hikoya qilish.",
   "tm_notebooklm_r": "Bilim kutubxonachisi",
-  "tm_notebooklm_d": "Hujjatlarni qaydlar va audio sharhlarga aylantiradi.",
+  "tm_notebooklm_d": "Hujjatlar, eslatmalar va o'quv materiallarini bir joyda saqlaydi va ulardan qisqa bayon, savol-javob va audio sharhlar tayyorlaydi.",
   "tm_n8n_r": "Operatsiyalar menejeri",
-  "tm_n8n_d": "Hammasini bog'lab turuvchi avtomatlashtirishlarni boshqaradi.",
+  "tm_n8n_d": "Ortda ishlaydigan avtomatlashtirishlarni boshqaradi — formalar, bildirishnomalar, hisobotlar va barcha xizmatlarni bog'laydigan jarayonlar.",
   "nav_max": "Max",
   "nav_admin": "Admin",
   "nav_build": "UzLeeder bilan quring",
@@ -1364,7 +1364,7 @@ const i18n = {
   "brief_privacy": "Ma'lumotlaringiz faqat shu so'rovga javob berish uchun ishlatiladi.",
   "form_dup": "Bu brif allaqachon qabul qilingan — qayta yuborish shart emas.",
   "form_rate": "Juda ko'p urinish. Bir necha daqiqa kuting yoki to'g'ridan-to'g'ri yozing.",
-  "foot_founder": "Asoschisi va rahbari — Max (Mekhriddin Abdualim)",
+  "foot_founder": "Asoschisi va rahbari — Mehriddin Abdualim (Max)",
   "cs_status": "Holat",
   "cs_cta": "Shunga o'xshash loyihani muhokama qilish",
   "cs_status_shokirov": "Ishlayotgan mijoz loyihasi — akademiya har kuni shokirov-academy.vercel.app manzilida foydalanadi.",
@@ -1868,31 +1868,31 @@ const i18n = {
   "team_online": "онлайн",
   "team_note": "AI-системы используются в процессе AI-ассистированной разработки Макса. Это не сотрудники и не владельцы — решения принимает Макс, и он отвечает за каждый релиз.",
   "tm_max_r": "Основатель и CEO · UzLeeder",
-  "tm_max_d": "Человек, принимающий решения. Задаёт направление, проектирует системы и отвечает за каждое финальное решение о продукте.",
+  "tm_max_d": "Единственный человек в команде. Задаёт направление, проектирует системы и продукты, проверяет работу AI и принимает каждое финальное решение — и отвечает за каждый релиз.",
   "tm_claude_r": "Автор и советник",
-  "tm_claude_d": "Пишет черновики текстов, писем и идей — и даёт второе мнение.",
+  "tm_claude_d": "Пишет черновики текстов, писем, документов и идей на нескольких языках и даёт честное второе мнение о планах, формулировках и решениях.",
   "tm_claudecode_r": "Senior-инженер",
-  "tm_claudecode_d": "Делает крупные задачи по коду прямо из терминала.",
+  "tm_claudecode_d": "Берёт крупные задачи по коду прямо из терминала — делает функции, исправляет ошибки, запускает тесты и проверяет результат в браузере, прежде чем отдать на ревью.",
   "tm_codex_r": "AI-инженер по коду",
-  "tm_codex_d": "Вторая пара рук в коде — рефакторинг, тесты и ревью.",
+  "tm_codex_d": "Вторые руки в коде: рефакторинг, тесты и ревью изменений — каждая работа получает ещё один внимательный взгляд перед релизом.",
   "tm_chatgpt_r": "Главный архитектор",
-  "tm_chatgpt_d": "В рамках AI-ассистированного процесса: исследование архитектуры, помощь в проектировании систем, техническое рассуждение и рекомендации по реализации.",
+  "tm_chatgpt_d": "Продумывает архитектуру вместе с Максом до первой строки кода: сравнивает варианты, прорабатывает потоки данных и риски и проверяет план на прочность.",
   "tm_gemini_r": "Аналитик-исследователь",
-  "tm_gemini_d": "Быстро ищет, сжимает и анализирует информацию.",
+  "tm_gemini_d": "Быстро изучает темы — читает длинные источники, сравнивает варианты и выделяет главное, чтобы решения опирались на факты, а не на догадки.",
   "tm_perplexity_r": "Фактчекер",
-  "tm_perplexity_d": "Проверяет утверждения по живым источникам с цитатами.",
+  "tm_perplexity_d": "Проверяет утверждения, цифры и новости по актуальным источникам со ссылками — до публикации или решения.",
   "tm_cursor_r": "Парный программист",
-  "tm_cursor_d": "Пишет код вместе со мной прямо в редакторе.",
+  "tm_cursor_d": "Работает рядом с Максом прямо в редакторе кода — дописывает код, объясняет незнакомые места и делает быстрые точечные правки.",
   "tm_higgsfield_r": "Креативный директор · Видео",
-  "tm_higgsfield_d": "Кинематографичные движения камеры и AI-видеоэффекты.",
+  "tm_higgsfield_d": "Превращает идеи в короткие кинематографичные видео — движения камеры, анимация и AI-эффекты для запусков, интро и соцсетей.",
   "tm_midjourney_r": "Визуальный дизайнер",
-  "tm_midjourney_d": "Концепт-арт, визуалы и изображения для бренда.",
+  "tm_midjourney_d": "Создаёт концепт-арт, мудборды и визуалы бренда, которые задают облик продукта ещё до начала дизайна.",
   "tm_elevenlabs_r": "Голосовой артист",
-  "tm_elevenlabs_d": "Реалистичная озвучка на любом языке.",
+  "tm_elevenlabs_d": "Даёт продуктам и видео голос — естественная озвучка и дикторский текст на многих языках.",
   "tm_notebooklm_r": "Библиотекарь знаний",
-  "tm_notebooklm_d": "Превращает документы в заметки и аудиообзоры.",
+  "tm_notebooklm_d": "Держит документы, заметки и учебные материалы в одном месте и превращает их в конспекты, вопросы-ответы и аудиообзоры.",
   "tm_n8n_r": "Операционный менеджер",
-  "tm_n8n_d": "Управляет автоматизациями, которые связывают всё вместе.",
+  "tm_n8n_d": "Запускает автоматизации за кулисами — формы, уведомления, отчёты и процессы, которые связывают все сервисы.",
   "nav_max": "Макс",
   "nav_admin": "Админ",
   "nav_build": "Создать с UzLeeder",
@@ -2459,31 +2459,31 @@ const i18n = {
   "team_online": "آنلاین",
   "team_note": "سیستم‌های AI بخشی از روند مهندسی مکس با کمک AI هستند. آن‌ها کارمند یا مالک نیستند — تصمیم‌ها را مکس می‌گیرد و مسئول هر انتشار است.",
   "tm_max_r": "بنیان‌گذار و مدیرعامل · UzLeeder",
-  "tm_max_d": "تصمیم‌گیرندهٔ انسانی. مسیر را تعیین می‌کند، سیستم‌ها را طراحی می‌کند و مسئول هر تصمیم نهایی محصول است.",
+  "tm_max_d": "تنها انسانِ تیم. مسیر را تعیین می‌کند، سیستم‌ها و محصولات را طراحی می‌کند، خروجی AI را بررسی می‌کند و هر تصمیم نهایی را خودش می‌گیرد — و پاسخگوی هر انتشار است.",
   "tm_claude_r": "نویسنده و مشاور",
-  "tm_claude_d": "پیش‌نویس متن، ایمیل و ایده می‌نویسد — و نظر دوم می‌دهد.",
+  "tm_claude_d": "پیش‌نویس متن، ایمیل، اسناد و ایده‌ها را به چند زبان می‌نویسد و درباره برنامه‌ها، واژه‌ها و تصمیم‌ها نظر دوم صادقانه می‌دهد.",
   "tm_claudecode_r": "مهندس ارشد",
-  "tm_claudecode_d": "کارهای بزرگ کدنویسی را مستقیم از ترمینال انجام می‌دهد.",
+  "tm_claudecode_d": "کارهای بزرگ و چندفایلی کدنویسی را مستقیم از ترمینال انجام می‌دهد — قابلیت می‌سازد، خطا رفع می‌کند، تست‌ها را اجرا می‌کند و نتیجه را پیش از بازبینی در مرورگر بررسی می‌کند.",
   "tm_codex_r": "مهندس کدنویسی AI",
-  "tm_codex_d": "دست دوم در کد — بازسازی، تست و بازبینی.",
+  "tm_codex_d": "دستِ دوم روی کد: بازآرایی، نوشتن تست و بازبینی تغییرات — تا هر کار پیش از انتشار یک بار دیگر با دقت دیده شود.",
   "tm_chatgpt_r": "معمار ارشد",
-  "tm_chatgpt_d": "درون گردش کار مبتنی بر AI: کاوش معماری، پشتیبانی طراحی سیستم، استدلال فنی و راهنمایی پیاده‌سازی.",
+  "tm_chatgpt_d": "پیش از نوشتن هر خط کد، معماری را همراه مکس می‌سنجد: گزینه‌ها را مقایسه می‌کند، جریان داده‌ها و ریسک‌ها را مشخص می‌کند و برنامه را تا محکم شدن طرح به چالش می‌کشد.",
   "tm_gemini_r": "تحلیلگر پژوهش",
-  "tm_gemini_d": "اطلاعات را سریع جست‌وجو، خلاصه و تحلیل می‌کند.",
+  "tm_gemini_d": "موضوع‌ها را سریع پژوهش می‌کند — منابع طولانی را می‌خواند، گزینه‌ها را مقایسه و نکات مهم را خلاصه می‌کند تا تصمیم‌ها بر پایه واقعیت باشند نه حدس.",
   "tm_perplexity_r": "راستی‌آزما",
-  "tm_perplexity_d": "ادعاها را با منابع زنده و مستند بررسی می‌کند.",
+  "tm_perplexity_d": "ادعاها، اعداد و خبرها را پیش از انتشار یا تصمیم‌گیری با منابع زنده و مستند بررسی می‌کند.",
   "tm_cursor_r": "برنامه‌نویس جفت",
-  "tm_cursor_d": "درون ویرایشگر کنار من کد می‌نویسد.",
+  "tm_cursor_d": "درون ویرایشگر کد کنار مکس کار می‌کند — کد را کامل می‌کند، بخش‌های ناآشنا را توضیح می‌دهد و ویرایش‌های سریع و دقیق انجام می‌دهد.",
   "tm_higgsfield_r": "مدیر خلاق · ویدیو",
-  "tm_higgsfield_d": "حرکات سینمایی دوربین و افکت‌های ویدیویی AI.",
+  "tm_higgsfield_d": "ایده‌ها را به ویدیوهای کوتاه سینمایی تبدیل می‌کند — حرکت دوربین، انیمیشن و جلوه‌های AI برای معرفی محصول، اینترو و شبکه‌های اجتماعی.",
   "tm_midjourney_r": "طراح بصری",
-  "tm_midjourney_d": "کانسپت‌آرت، تصاویر و تصویرسازی برند.",
+  "tm_midjourney_d": "کانسپت‌آرت، مودبورد و تصاویر برند می‌سازد که پیش از شروع طراحی، چهره محصول را مشخص می‌کنند.",
   "tm_elevenlabs_r": "هنرمند صدا",
-  "tm_elevenlabs_d": "صداگذاری طبیعی به هر زبانی.",
+  "tm_elevenlabs_d": "به محصولات و ویدیوها صدا می‌دهد — صداگذاری و روایت طبیعی به زبان‌های بسیار.",
   "tm_notebooklm_r": "کتابدار دانش",
-  "tm_notebooklm_d": "اسناد را به یادداشت و خلاصهٔ صوتی تبدیل می‌کند.",
+  "tm_notebooklm_d": "اسناد، یادداشت‌ها و مطالب آموزشی را یک‌جا نگه می‌دارد و از آن‌ها خلاصه، پرسش‌وپاسخ و مرور صوتی می‌سازد.",
   "tm_n8n_r": "مدیر عملیات",
-  "tm_n8n_d": "اتوماسیون‌هایی را اداره می‌کند که همه‌چیز را به هم وصل می‌کنند.",
+  "tm_n8n_d": "اتوماسیون‌های پشت صحنه را اجرا می‌کند — فرم‌ها، اعلان‌ها، گزارش‌ها و جریان‌هایی که همه سرویس‌ها را به هم وصل می‌کنند.",
   "cases": {
    "shokirov": {
     "cat": "پلتفرم آموزشی · فعال",
@@ -3172,31 +3172,31 @@ const i18n = {
   "team_online": "متصل",
   "team_note": "تُستخدم أنظمة الذكاء الاصطناعي ضمن سير عمل ماكس الهندسي بمساعدة AI. إنها ليست موظفين ولا مالكين — ماكس يتخذ القرارات ويتحمل مسؤولية كل إصدار.",
   "tm_max_r": "المؤسس والرئيس التنفيذي · UzLeeder",
-  "tm_max_d": "صاحب القرار البشري. يحدد الاتجاه ويصمم الأنظمة ويتحمل مسؤولية كل قرار نهائي للمنتج.",
+  "tm_max_d": "الإنسان الوحيد في الفريق. يحدد الاتجاه، ويصمم الأنظمة والمنتجات، ويراجع ما ينتجه الذكاء الاصطناعي، ويتخذ كل قرار نهائي — ويتحمّل مسؤولية كل إصدار.",
   "tm_claude_r": "كاتب ومستشار",
-  "tm_claude_d": "يكتب مسودات النصوص والرسائل والأفكار — ويقدّم رأيًا ثانيًا.",
+  "tm_claude_d": "يكتب مسودات النصوص والرسائل والمستندات والأفكار بعدة لغات، ويقدّم رأيًا ثانيًا صريحًا في الخطط والصياغة والقرارات.",
   "tm_claudecode_r": "مهندس أول",
-  "tm_claudecode_d": "ينجز مهام البرمجة الكبيرة مباشرة من الطرفية.",
+  "tm_claudecode_d": "ينفّذ مهام برمجية كبيرة متعددة الملفات مباشرة من الطرفية — يبني الميزات، ويصلح الأخطاء، ويشغّل الاختبارات، ويتحقق من النتيجة في المتصفح قبل تسليمها للمراجعة.",
   "tm_codex_r": "مهندس برمجة AI",
-  "tm_codex_d": "يد ثانية في الكود — إعادة هيكلة واختبارات ومراجعات.",
+  "tm_codex_d": "يدٌ ثانية على الكود: إعادة هيكلة، وكتابة اختبارات، ومراجعة التغييرات — ليحظى كل عمل بنظرة دقيقة أخرى قبل إطلاقه.",
   "tm_chatgpt_r": "كبير المعماريين",
-  "tm_chatgpt_d": "داخل سير العمل بمساعدة AI: استكشاف المعمارية ودعم تصميم الأنظمة والاستدلال التقني وإرشاد التنفيذ.",
+  "tm_chatgpt_d": "يفكّر مع ماكس في البنية قبل كتابة أي سطر برمجي: يقارن الخيارات، ويرسم تدفق البيانات والمخاطر، ويختبر الخطة حتى يصمد التصميم.",
   "tm_gemini_r": "محلل أبحاث",
-  "tm_gemini_d": "يبحث ويلخّص ويحلّل المعلومات بسرعة.",
+  "tm_gemini_d": "يبحث في المواضيع بسرعة — يقرأ المصادر الطويلة، ويقارن الخيارات، ويلخّص المهم، لتبدأ القرارات من الحقائق لا من التخمين.",
   "tm_perplexity_r": "مدقق حقائق",
-  "tm_perplexity_d": "يتحقق من الادعاءات بمصادر حية وموثّقة.",
+  "tm_perplexity_d": "يتحقق من الادعاءات والأرقام والأخبار عبر مصادر حية موثّقة قبل أي نشر أو قرار.",
   "tm_cursor_r": "مبرمج ثنائي",
-  "tm_cursor_d": "يكتب الكود بجانبي داخل المحرر.",
+  "tm_cursor_d": "يعمل إلى جانب ماكس داخل محرر الكود — يُكمل الكود، ويشرح الأجزاء غير المألوفة، ويُجري تعديلات سريعة ودقيقة.",
   "tm_higgsfield_r": "مدير إبداعي · فيديو",
-  "tm_higgsfield_d": "حركات كاميرا سينمائية ومؤثرات فيديو بالذكاء الاصطناعي.",
+  "tm_higgsfield_d": "يحوّل الأفكار إلى مقاطع فيديو سينمائية قصيرة — حركات كاميرا ورسوم متحركة ومؤثرات ذكاء اصطناعي للإطلاقات والمقدمات ووسائل التواصل.",
   "tm_midjourney_r": "مصمم بصري",
-  "tm_midjourney_d": "فن تصوّري ومرئيات وصور للعلامة.",
+  "tm_midjourney_d": "يصنع الفن المفاهيمي ولوحات الإلهام وصور العلامة التي تحدد مظهر المنتج قبل بدء التصميم.",
   "tm_elevenlabs_r": "فنان صوت",
-  "tm_elevenlabs_d": "تعليق صوتي طبيعي بأي لغة.",
+  "tm_elevenlabs_d": "يمنح المنتجات والفيديوهات صوتًا — تعليق صوتي وسرد طبيعي بلغات كثيرة.",
   "tm_notebooklm_r": "أمين المعرفة",
-  "tm_notebooklm_d": "يحوّل المستندات إلى ملاحظات وملخصات صوتية.",
+  "tm_notebooklm_d": "يجمع المستندات والملاحظات والمواد الدراسية في مكان واحد، ويحوّلها إلى ملخصات وأسئلة وأجوبة ومراجعات صوتية.",
   "tm_n8n_r": "مدير العمليات",
-  "tm_n8n_d": "يدير الأتمتة التي تربط كل شيء ببعضه.",
+  "tm_n8n_d": "يشغّل الأتمتة خلف الكواليس — النماذج والإشعارات والتقارير وسير العمل الذي يربط كل الخدمات.",
   "cases": {
    "shokirov": {
     "cat": "منصة تعليمية · مباشر",
@@ -3595,7 +3595,7 @@ document.addEventListener("click", e => {
   const a = e.target.closest("a, button");
   if (!a) return;
   if (a.matches(".btn-primary, .nav-cta, [data-source]") && a.getAttribute("href") === "#contact") track("cta_click", { source: a.dataset.source || "contact" });
-  else if (a.matches('a[href="#work"]')) track("cta_click", { source: "see_projects" });
+  else if (a.matches('a[href="#work"], a[href="/work"]')) track("cta_click", { source: "see_projects" });
   else if (a.matches('a[target="_blank"]') && !/t\.me|wa\.me|mailto:/.test(a.href)) { try { track("outbound", { source: new URL(a.href).hostname.replace(/^www\./, "") }); } catch (err) {} }
   if (a.matches(".lang-opt")) track("lang_change", { source: a.dataset.lang });
   if (a.matches("#themeToggle")) track("theme_change", { source: root.getAttribute("data-theme") === "dark" ? "light" : "dark" });
@@ -3782,6 +3782,7 @@ function typeLoop() {
 }
 function restartTyping() {
   clearTimeout(typeTimer);
+  if (!typedEl) return;            // /work and /team have no hero
   const roles = t("roles");
   if (reduceMotion) { typedEl.textContent = Array.isArray(roles) ? roles.join(" · ") : ""; return; }
   rIdx = 0; cIdx = 0; deleting = false; typedEl.textContent = "";
@@ -3939,9 +3940,13 @@ function setCount(el, n) {
   el.dataset.count = n;
   el.textContent = fmt(n) + (el.dataset.suffix || "");      // right number at once; the count-up still plays when it scrolls into view
 }
+// the built-in projects on /work (the homepage counter still counts them; the Control Center can hide them)
+const BUILTIN_SHIP = { shokirov: "live", markethub: "ready", spacezero: "live", academy: "live" };
+let projHide = {};
 function updateProof() {
   let live = 0, ready = 0;
-  $$("#workList [data-case]").forEach(a => { if (!a.hidden) { if (a.dataset.ship === "live") live++; else if (a.dataset.ship === "ready") ready++; } });
+  if ($("#workList")) $$("#workList [data-case]").forEach(a => { if (!a.hidden) { if (a.dataset.ship === "live") live++; else if (a.dataset.ship === "ready") ready++; } });
+  else Object.keys(BUILTIN_SHIP).forEach(k => { if (!projHide[k]) { if (BUILTIN_SHIP[k] === "live") live++; else ready++; } });
   (window.__cmsProjects || []).forEach(p => { const s = SHIP[p.tag]; if (s === "live") live++; else if (s === "ready") ready++; });
   setCount($("#pfShipped"), live + ready);
   const txt = $("#pfShippedTxt"); if (txt) txt.textContent = t("pf1x").replace("{live}", live).replace("{ready}", ready);
@@ -4368,8 +4373,12 @@ function translateProjects() {
 // projects added in the Control Center appear after them
 function renderProjects(list, hide) {
   const wrap = $("#workList");
-  if (!wrap) return;
-  hide = hide || {};
+  hide = projHide = hide || {};
+  if (!wrap) {           // homepage: no cards here (they live on /work), but the counter still needs the list
+    window.__cmsProjects = (list || []).filter(p => p && !p.archived && !(caseFor(p) && BUILTIN_SHIP[caseFor(p)]));
+    updateProof();
+    return;
+  }
   $$("[data-case]", wrap).forEach(a => { a.hidden = !!hide[a.dataset.case]; });
   $$("[data-cmsproj]", wrap).forEach(a => a.remove());
   list = (list || []).filter(p => p && !p.archived && !(caseFor(p) && $('[data-case="' + caseFor(p) + '"]', wrap)));
@@ -4704,6 +4713,9 @@ async function loadRemoteContent() {
   // older shared links (/#startup-t-port) now live on the venture's own page
   const sm = location.hash.match(/^#startup-([a-z0-9-]+)$/);
   if (sm) location.replace("/startups/" + sm[1]);
+  // Work and Team became their own pages (2026-12): older /#work, /#portfolio and /#team links follow them
+  const pm = location.hash.match(/^#(work|portfolio|team)$/);
+  if (pm && !document.getElementById(pm[1])) location.replace(pm[1] === "team" ? "/team" : "/work");
 
   loadRemoteContent();
   loadVentureCount();

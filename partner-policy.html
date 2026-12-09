@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/style.css?v=12.7"/>
+<link rel="stylesheet" href="/style.css?v=12.11"/>
 <link rel="stylesheet" href="/partner.css?v=7"/>
 <script>
   // same pre-paint step as the other pages: saved theme, no colour flash
@@ -119,7 +119,7 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
 </defs></svg>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
 <header class="nav" id="navbar">
   <a href="/" class="logo" aria-label="UzLeeder — home">
@@ -127,18 +127,19 @@
     <span class="logo-text"><span class="logo-word"><span class="uz">Uz</span><span class="lee">Leeder</span></span><span class="logo-tag">For Leaders</span></span>
   </a>
   <nav class="nav-menu" id="navMenu" aria-label="Primary">
-    <a href="/#services">Services</a>
-    <a href="/#work">Work</a>
-    <a href="/startups">Startups</a>
-    <a href="https://code.uzleeder.uz/" class="nav-mc"><svg class="nav-mc-i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>Max’s Code</a>
-    <a href="/partners" class="active" aria-current="page">Partners</a>
-    <a href="/#about">About</a>
-    <a href="/#contact">Contact</a>
-    <a href="/workspace/partners">Track application</a>
-    <a href="/partners/apply" class="nav-cta">Apply now</a>
+    <a href="/#services" data-i18n="nav_services">Services</a>
+    <a href="/work" data-i18n="nav_work">Work</a>
+    <a href="/team" data-i18n="nav_team">Team</a>
+    <a href="/startups" data-i18n="nav_startups">Startups</a>
+    <a href="https://code.uzleeder.uz/" class="nav-mc"><svg class="nav-mc-mark" viewBox="31 34 165 122" width="20" height="15" aria-hidden="true" focusable="false"><g class="nav-mc-mark-main" fill="#DCE9B1"><path d="M 35 110 L 72 60 L 105 93 L 155 43 C 160 38, 166 38, 170 42 L 174 46 L 105 115 L 72 82 L 52 109 L 66 123 L 55 134 Z"/><path d="M 140 96 L 118 118 L 152 152 L 192 112 L 175 95 L 175 115 L 152 132 L 138 118 L 140 116 Z"/></g><g fill="#A8C85A"><path d="M 55 134 L 68 147 C 82 138, 86 122, 80 109 L 66 123 Z"/><path d="M 140 96 L 175 61 L 186 72 L 175 83 L 175 95 L 168 88 L 140 116 Z"/></g></svg>Max’s Code</a>
+    <a href="/partners" class="active" aria-current="page" data-i18n="nav_partners">Partners</a>
+    <a href="/#about" data-i18n="nav_about">About</a>
+    <a href="/#contact" data-i18n="nav_contact">Contact</a>
+    <a href="/workspace/partners" data-i18n="nav_track">Track application</a>
+    <a href="/partners/apply" class="nav-cta" data-i18n="nav_apply">Apply now</a>
   </nav>
   <div class="nav-tools">
-    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark and light theme"><svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark and light theme" data-i18n-label="theme"><svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="navMenu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -488,12 +489,359 @@
   </section>
   <div class="pol-cta"><a class="btn btn-primary" href="/partners/apply">Apply for Partnership</a><button class="btn btn-ghost" type="button" data-print>Print this policy</button></div>
 </main>
+<!-- Uzbek version of <main> (old spelling; /uz-latin.js shows the new alphabet). Swapped in by /partner-lang.js. -->
+<template id="pl-uz" data-title="UzLeeder — Hamkorlik dasturi siyosati" data-desc="UzLeeder hamkorlik dasturi siyosati, 1.0-versiya (ko'rib chiqish uchun loyiha): malaka yo'llari, baholash, maxfiylik, intellektual mulk, haq to'lash shaffofligi, maxfiylik va xulq-atvor.">
+  <p class="pol-brand">UZLEEDER</p>
+  <h1>Hamkorlik dasturi siyosati</h1>
+  <p class="pol-chips"><span class="pol-chip is-draft"><i aria-hidden="true"></i>1.0-versiya · Ko'rib chiqish uchun loyiha</span><span class="pol-chip">24 bo'lim</span><span class="pol-chip">Qisqacha bayon + to'liq siyosat</span></p>
+  <dl class="pol-meta">
+    <div><dt>Versiya</dt><dd>1.0 — Ko'rib chiqish uchun loyiha</dd></div>
+    <div><dt>Dastur</dt><dd>UzLeeder hamkorlik malaka dasturi</dd></div>
+    <div><dt>Siyosat egasi</dt><dd>UzLeeder</dd></div>
+    <div><dt>Kuchga kirish sanasi</dt><dd>Loyiha — siyosat tasdiqlanganda belgilanadi</dd></div>
+    <div><dt>Rasmiy aloqa</dt><dd><a href="mailto:uzleeder@gmail.com">uzleeder@gmail.com</a></dd></div>
+    <div><dt>Veb-sayt</dt><dd><a href="https://uzleeder.uz">uzleeder.uz</a></dd></div>
+  </dl>
+  <p class="callout">Bu siyosatning o'zbekcha tarjimasi. Inglizcha va o'zbekcha matnlar o'rtasida farq bo'lsa, inglizcha asl matn ustun turadi.</p>
+
+  <nav class="pol-toc" aria-label="Mundarija"><b>Mundarija</b>
+    <ol>
+      <li><a href="#p1">Hamkorlik dasturi</a></li><li><a href="#p2">Dastur qanday ishlaydi</a></li><li><a href="#p3">Hamkorlardan nimani kutamiz</a></li>
+      <li><a href="#p4">Arizachilar nimani kutishi mumkin</a></li><li><a href="#p5">Hamkor bo'lish uchun ariza berish</a></li><li><a href="#p6">Maqsad va qamrov</a></li>
+      <li><a href="#p7">Atamalar</a></li><li><a href="#p8">Talablar va ariza</a></li><li><a href="#p9">Qabul va tasdiqlash</a></li>
+      <li><a href="#p10">Malaka yo'llari</a></li><li><a href="#p11">Loyiha halolligi va adolatli baholash</a></li><li><a href="#p12">Fikr-mulohaza, qayta baholash, qarorlar</a></li>
+      <li><a href="#p13">Hamkorlikni tasdiqlash va onboarding</a></li><li><a href="#p14">Maxfiylik</a></li><li><a href="#p15">Intellektual mulk</a></li>
+      <li><a href="#p16">Haq to'lash va shaffoflik</a></li><li><a href="#p17">Shaxsiy ma'lumotlar</a></li><li><a href="#p18">Xavfsizlik va tizimga kirish</a></li>
+      <li><a href="#p19">Professional xulq-atvor</a></li><li><a href="#p20">Ommaviy vakillik va brend</a></li><li><a href="#p21">To'xtatish, chiqish, tugatish</a></li>
+      <li><a href="#p22">Siyosatdagi o'zgarishlar</a></li><li><a href="#p23">Savollar va shikoyatlar</a></li><li><a href="#p24">Huquqiy maqom va cheklovlar</a></li>
+    </ol>
+  </nav>
+
+  <!-- I QISM -->
+  <h2 id="p1"><small>I qism — Ommaviy hamkorlik sahifasi</small>1. Hamkorlik dasturi</h2>
+  <p class="lead">Salohiyatingizni isbotlang. Kelajakni quring.</p>
+  <p>UzLeeder'da biz mazmunli hamkorlik qobiliyat, javobgarlik, ishonch va umumiy intilish orqali quriladi, deb hisoblaymiz.</p>
+  <p>G'oyalarni ishlaydigan yechimlarga aylantira oladigan, real muammolarni hal qiladigan va texnologiya hamda raqamli mahsulotlar rivojiga hissa qo'sha oladigan insonlarni qadrlaymiz.</p>
+  <p>Hamkorlik dasturimiz UzLeeder bilan hamkorlik qilishni istagan dasturchilar, AI muhandislari, dizaynerlar, mahsulot yaratuvchilar, tadqiqotchilar, texnik mutaxassislar va boshqa malakali shaxslar yoki tashkilotlar uchun mo'ljallangan.</p>
+  <p>Biz hamkorlarni faqat va'dalarga qarab tanlamaymiz. Ular amalda nimani ko'rsata olishini baholaymiz.</p>
+  <p>Arizachilar o'z ko'nikmalari, ish standartlari, muloqoti va UzLeeder ekotizimiga qo'shishi mumkin bo'lgan hissasini ko'rsatish uchun tizimli malaka jarayonidan o'tadi.</p>
+  <p class="callout">Ariza yuborish qabul qilinishni kafolatlamaydi.</p>
+  <h3>Kimlar ariza bera oladi?</h3>
+  <p>Tegishli ko'nikma, tajriba yoki ularni rivojlantirish bo'yicha ishonchli rejaga ega shaxslar, mustaqil mutaxassislar, jamoalar va mos tashkilotlarning arizalarini qabul qilamiz.</p>
+  <p>Hamkorlikning mumkin bo'lgan yo'nalishlari:</p>
+  <ul>
+    <li>Veb va mobil ilovalar ishlab chiqish.</li><li>SaaS mahsulotlar va raqamli platformalar.</li><li>AI asosidagi ilovalar va avtomatlashtirish.</li>
+    <li>Dasturiy ta'minot arxitekturasi va muhandisligi.</li><li>UI/UX dizayn va mahsulot ishlab chiqish.</li><li>Kiberxavfsizlik va mas'uliyatli texnologiya amaliyotlari.</li>
+    <li>Tadqiqot, biznes tahlil va mahsulot strategiyasi.</li><li>Marketing, o'sish va boshqa tegishli biznes vazifalari.</li>
+  </ul>
+  <p>Arizachilar rol, loyiha va hamkorlik imkoniyatiga qarab baholanadi. Yuqoridagi barcha ko'nikmalarni ko'rsatish shart emas.</p>
+
+  <h2 id="p2">2. Dastur qanday ishlaydi</h2>
+  <h3>1-qadam — Ariza bering</h3>
+  <p>Ma'lumotingiz, ko'nikmalaringiz, tajribangiz, portfoliongiz, qiziqishlaringiz va qo'shmoqchi bo'lgan hissangiz haqidagi tegishli ma'lumotlar bilan ariza yuboring.</p>
+  <h3>2-qadam — Siyosat bilan tanishing</h3>
+  <p>Hamkorlik dasturi siyosati, amaldagi maxfiylik va xavfsizlik talablari, maxfiylik bildirishnomasi va malaka shartlarini o'qing.</p>
+  <p>Malaka bosqichiga o'tishdan oldin tegishli shartlarni tasdiqlang.</p>
+  <h3>3-qadam — Malaka loyihasini tanlang yoki oling</h3>
+  <p>Rol va UzLeeder ehtiyojlariga qarab ikki yo'ldan biri bo'yicha borishingiz mumkin.</p>
+  <h4>A yo'l: UzLeeder tayinlagan loyiha</h4>
+  <p>UzLeeder real tashkiliy yoki mahsulot ehtiyojiga asoslangan aniq loyiha topshirig'ini beradi. Topshiriqda kutilayotgan natijalar, qabul mezonlari, muddat, mavjud resurslar hamda tegishli haq to'lash va intellektual mulk shartlari ko'rsatiladi.</p>
+  <h4>B yo'l: Mustaqil loyiha taklifi</h4>
+  <p>Siz g'oya taklif qilasiz va qobiliyatingizni ko'rsatadigan loyihani ishlab chiqasiz. Muammo, mo'ljallangan foydalanuvchilar, yechim, amalga oshirish, texnik qarorlar va ishning mumkin bo'lgan qiymatini tushuntirasiz.</p>
+  <p>Loyihangiz ilova, platforma, prototip yoki boshqa tegishli natija bo'lishi mumkin.</p>
+  <p>UzLeeder taklif qilgan g'oyangizni tasdiqlashi, unga o'zgartirish kiritishni so'rashi yoki uning o'rniga tayinlangan loyihani tavsiya qilishi mumkin.</p>
+  <h3>4-qadam — Qobiliyatingizni ko'rsating</h3>
+  <p>Rolga qarab ishingiz quyidagilar bo'yicha baholanishi mumkin:</p>
+  <ul>
+    <li>Natijaning funksionalligi va sifati.</li><li>Texnik malaka va muammo yechish.</li><li>Arxitektura, qo'llab-quvvatlash qulayligi va hujjatlar.</li>
+    <li>Xavfsizlik, maxfiylik va mas'uliyatli ishlab chiqish.</li><li>Ijodkorlik va mahsulot tafakkuri.</li><li>Muloqot va hamkorlik.</li>
+    <li>Ishonchlilik, mas'uliyatni o'z zimmasiga olish va fikr-mulohazaga munosabat.</li>
+  </ul>
+  <p>Baholash mezonlari tegishli sinov boshlanishidan oldin ma'lum qilinadi.</p>
+  <h3>5-qadam — Qaror oling</h3>
+  <p>Dalillarni ko'rib chiqqach, UzLeeder arizachini tasdiqlashi, qo'shimcha ma'lumot so'rashi, yana bir malaka imkoniyatini taklif qilishi, arizani rad etishi yoki zarur bo'lsa uni kutish holatida qoldirishi mumkin.</p>
+  <p>Malakadan muvaffaqiyatli o'tishning o'zi huquqiy hamkorlik, mehnat munosabati, ulushga egalik yoki kafolatlangan tijoriy imkoniyatni yuzaga keltirmaydi.</p>
+  <h3>6-qadam — Hamkorlikni rasmiylashtiring</h3>
+  <p>Hamkorlikka tanlangan arizachilar tegishli yozma shartnoma va ishga kirishish (onboarding) ko'rsatmalarini oladi.</p>
+  <p>Shartnoma haqiqiy munosabatni, mas'uliyatlarni, ruxsatlarni, tegishli bo'lsa haq to'lash yoki ulush kelishuvlarini, intellektual mulk shartlarini, maxfiylik majburiyatlarini va tugatish shartlarini belgilaydi.</p>
+  <p>Hamkorlik faqat tegishli shartnoma va uni qabul qilish talablariga muvofiq kuchga kiradi.</p>
+
+  <h2 id="p3">3. Hamkorlardan nimani kutamiz</h2>
+  <p>Biz quyidagi insonlarni qadrlaymiz:</p>
+  <ul>
+    <li>Ko'nikma va tajribasini halol ko'rsatadiganlar.</li><li>Ishni kelishilgan talablarga muvofiq topshiradiganlar.</li><li>Aniq va professional muloqot qiladiganlar.</li>
+    <li>Maxfiy ma'lumot va intellektual mulkni hurmat qiladiganlar.</li><li>Kelishilgan xavfsizlik va maxfiylik amaliyotlariga rioya qiladiganlar.</li><li>Konstruktiv fikr-mulohazani qabul qiladiganlar.</li>
+    <li>O'z qarorlari va majburiyatlari uchun javobgarlikni o'z zimmasiga oladiganlar.</li><li>Boshqa ishtirokchilarni hurmat qiladigan va vijdonan hamkorlik qiladiganlar.</li>
+    <li>Cheklovlar, xavflar va muammolarni yashirmasdan ochiq aytadiganlar.</li>
+  </ul>
+  <p>Biz va'dalar, obro' yoki asossiz da'volarni emas, real hissa va tegishli dalillarni baholaymiz.</p>
+
+  <h2 id="p4">4. Arizachilar UzLeeder'dan nimani kutishi mumkin</h2>
+  <p>UzLeeder quyidagilarni ta'minlashga intiladi:</p>
+  <ul>
+    <li>Aniq tavsiflangan malaka jarayoni.</li><li>Ish boshlanishidan oldin tegishli talablar va baholash mezonlari.</li><li>Jarayon va qarorlar haqida o'z vaqtidagi muloqot.</li>
+    <li>Ruxsat etilgan loyiha uchun zarur resurslarga mos kirish.</li><li>Haq to'lash, egalik va topshirilgan ishdan foydalanish bo'yicha aniq yozma shartlar.</li>
+    <li>Hurmatli munosabat va ariza ma'lumotlarining himoyasi.</li><li>Imkon qadar fikr-mulohaza.</li><li>Malakadan rasmiy hamkorlikka o'tishning belgilangan tartibi.</li>
+  </ul>
+  <p>Aniq imkoniyatlar, resurslar, haq to'lash, ustozlik va kelgusi loyihalar yozma shartlar va real imkoniyatlarga bog'liq. Ular faqat ariza berilgani uchun kafolatlanmaydi.</p>
+
+  <h2 id="p5">5. Hamkor bo'lish uchun ariza berish</h2>
+  <p>Agar qobiliyatingizni ko'rsatishga va mazmunli texnologik loyihalarga hissa qo'shishga tayyor bo'lsangiz, UzLeeder hamkorlik dasturi orqali ariza yuboring.</p>
+  <p>Arizangiz tegishli talablar va imkoniyatlarga muvofiq ko'rib chiqiladi.</p>
+  <div class="pol-cta"><a class="btn btn-primary" href="/partners/apply">Hamkorlikka ariza berish</a><a class="btn btn-ghost" href="/partners">Hamkorlik dasturiga qaytish</a></div>
+  <p class="callout">Salohiyatingiz suhbatni boshlaydi. Ishingiz qobiliyatingizni ko'rsatadi. Ishonch va umumiy mas'uliyat hamkorlikni quradi.</p>
+
+  <!-- II QISM -->
+  <h2 id="p6"><small>II qism — Hamkorlik dasturining rasmiy siyosati</small>6. Maqsad va qamrov</h2>
+  <p>Ushbu siyosat UzLeeder hamkorlik dasturidagi tamoyillar, talablar, malaka tartiblari, baholash standartlari va umumiy xulq-atvor qoidalarini belgilaydi.</p>
+  <p>U dasturga ariza beruvchilar va ishtirokchilarga, jumladan tegishli hollarda shaxslar, jamoalar va tashkilotlarga nisbatan qo'llaniladi.</p>
+  <p>Muayyan loyihalar, shartnomalar, ma'lumotlarga kirish, dasturiy repozitoriylar, mijozlar bilan ishlash yoki tijoriy munosabatlarga qo'shimcha shartlar qo'llanilishi mumkin.</p>
+  <p>Imzolangan loyiha yoki hamkorlik shartnomasida ushbu umumiy siyosatdan farq qiladigan maxsus shartlar bo'lsa, hujjatlar o'rtasidagi munosabat tegishli shartnoma va amaldagi qonun asosida belgilanadi.</p>
+  <p>Ushbu siyosat shaffof hamkorlikni qo'llab-quvvatlash uchun mo'ljallangan. U zarur bo'lgan hollarda alohida shartnomaning o'rnini bosmaydi.</p>
+
+  <h2 id="p7">7. Atamalar</h2>
+  <dl class="defs">
+    <dt>Arizachi</dt><dd>Hamkorlik uchun ariza yuborgan shaxs yoki tashkilot.</dd>
+    <dt>Malaka ishtirokchisi</dt><dd>Malaka bosqichiga qabul qilingan arizachi.</dd>
+    <dt>Malaka loyihasi</dt><dd>Arizachining qobiliyatini baholash uchun foydalaniladigan aniq faoliyat yoki natija.</dd>
+    <dt>Tayinlangan loyiha</dt><dd>UzLeeder taklif qilgan malaka loyihasi.</dd>
+    <dt>Mustaqil loyiha</dt><dd>Arizachi o'z qobiliyati va mumkin bo'lgan hissasini ko'rsatish uchun taklif qilgan loyiha.</dd>
+    <dt>Ko'rib chiquvchi</dt><dd>Ariza, loyiha yoki topshirilgan ishni baholash uchun mas'ul vakolatli shaxs.</dd>
+    <dt>Hamkor</dt><dd>UzLeeder bilan munosabati tegishli yozma shartnomaga muvofiq rasman tasdiqlangan va o'rnatilgan shaxs yoki tashkilot.</dd>
+    <dt>Maxfiy ma'lumot</dt><dd>Maxfiy deb belgilangan yoki vaziyatdan kelib chiqib maxfiy deb tushunilishi lozim bo'lgan, ommaga oshkor qilinmagan ma'lumot.</dd>
+    <dt>Ish natijasi</dt><dd>Loyiha davomida yaratilgan yoki topshirilgan kod, dizaynlar, hujjatlar, ixtirolar, tadqiqotlar, kontent yoki boshqa materiallar.</dd>
+    <dt>Ish maydoni (Workspace)</dt><dd>Ruxsat etilgan arizalar, loyihalar, topshiriqlar, ko'rib chiqishlar va hamkorlik jarayonlarini muvofiqlashtirish uchun ishlatiladigan UzLeeder'ning yopiq muhiti.</dd>
+  </dl>
+
+  <h2 id="p8">8. Talablar va arizaga qo'yiladigan shartlar</h2>
+  <p>Arizachilar:</p>
+  <ol>
+    <li>O'z shaxsi, ma'lumoti, malakasi va tegishli tajribasi haqida aniq ma'lumot berishi;</li>
+    <li>Qo'shmoqchi bo'lgan hissasi va izlayotgan hamkorlik turini tavsiflashi;</li>
+    <li>Mavjud bo'lsa yoki rol uchun talab qilinsa, ish namunalari yoki boshqa tegishli dalillarni taqdim etishi;</li>
+    <li>Malaka bosqichiga o'tishdan oldin dasturning tegishli shartlarini tasdiqlashi;</li>
+    <li>Amaldagi qonunlar, platforma qoidalari, maxfiylik talablari va xavfsizlik ko'rsatmalariga rioya qilishi;</li>
+    <li>Tegishli shartnoma va faoliyat uchun zarur huquqiy layoqat yoki vakolatga ega bo'lishi kerak.</li>
+  </ol>
+  <p>Arizachilar yakka tartibda yoki mos jamoa yoki tashkilot tarkibida ariza berishi mumkin.</p>
+  <p>Arizani baholash uchun zarur bo'lganda UzLeeder asosli qo'shimcha ma'lumot so'rashi mumkin. Arizachilardan keraksiz maxfiy shaxsiy ma'lumotlar, parollar, yopiq kalitlar yoki aloqasi yo'q shaxsiy yozuvlar so'ralmasligi kerak.</p>
+  <p>To'liq bo'lmagan arizalar qo'shimcha ma'lumot uchun qaytarilishi yoki oqilona ogohlantirishdan so'ng yopilishi mumkin.</p>
+
+  <h2 id="p9">9. Dasturga qabul va siyosatni tasdiqlash</h2>
+  <p>Malaka bosqichiga qabul qilinish arizaning dastlabki ko'rib chiqilishini va siyosatning tegishli versiyasi tasdiqlanishini talab qiladi.</p>
+  <p>Ariza tizimi quyidagilarni qayd etishi kerak:</p>
+  <ul>
+    <li>Ariza raqami.</li><li>Arizachi hisobi yoki vakolatli vakil.</li><li>Tasdiqlangan siyosat versiyasi.</li><li>Tasdiqlash sanasi va vaqti.</li>
+    <li>Tanlangan bo'lsa, malaka yo'li.</li><li>Tegishli rozilik yozuvlari.</li><li>Ariza va ko'rib chiqish holati.</li>
+  </ul>
+  <p>Tasdiqlash arizachi ko'rsatilgan shartlar bilan tanishib chiqqanini bildiradi. U avtomatik ravishda hamkorlik shartnomasini yuzaga keltirmaydi va hech qanday ishga egalikni o'tkazmaydi.</p>
+  <p>Alohida shartnoma talab qilinsa, u ushbu shartnoma qamrab oladigan faoliyat boshlanishidan oldin rasmiylashtirilishi kerak.</p>
+
+  <h2 id="p10">10. Malaka yo'llari</h2>
+  <h3>10.1 A yo'l — UzLeeder tayinlagan loyiha</h3>
+  <p>Mos loyiha, texnik ehtiyoj yoki aniq belgilangan baholash maqsadi bo'lganda UzLeeder malaka loyihasini tayinlashi mumkin.</p>
+  <p>Ishtirokchi ishni boshlashidan oldin UzLeeder tegishli hollarda quyidagilarni o'z ichiga olgan loyiha topshirig'ini berishi kerak:</p>
+  <ul>
+    <li>Loyiha maqsadi va konteksti.</li><li>Doira va kutilayotgan natijalar.</li><li>Majburiy va ixtiyoriy funksiyalar.</li><li>Texnik cheklovlar va ruxsat etilgan vositalar.</li>
+    <li>Qabul mezonlari.</li><li>Bosqichlar va topshirish muddati.</li><li>Muloqot va ko'rib chiqish tartibi.</li><li>Mavjud resurslar va kirish ruxsatlari.</li>
+    <li>Xavfsizlik, maxfiylik va test talablari.</li><li>Tegishli bo'lsa, haq to'lash yoki haq to'lanmaydigan sinov shartlari.</li><li>Ishga egalik va undan ruxsat etilgan foydalanish.</li><li>Maxfiylik va oshkor qilish talablari.</li>
+  </ul>
+  <p>Ishtirokchi topshiriqni qabul qilishdan oldin asosli aniqlashtiruvchi savollar bera olishi kerak.</p>
+  <p>Ishtirokchidan haq to'lash yoki egalik shartlari noaniq bo'lgan holda UzLeeder yoki uning mijozlari uchun jiddiy ishlab chiqarish ishini bajarish kutilmasligi kerak. Agar topshiriq biznes uchun foydalanish mumkin bo'lgan natija yaratsa, tegishli tijoriy shartlar ish boshlanishidan oldin oshkor qilinishi va yozma ravishda kelishilishi kerak.</p>
+  <h3>10.2 B yo'l — Mustaqil loyiha taklifi</h3>
+  <p>Arizachilar o'z qobiliyatini ko'rsatish uchun o'z loyihasini taklif qilishi va qurishi mumkin.</p>
+  <p>Taklifda tegishli hollarda quyidagilar tushuntirilishi kerak:</p>
+  <ul>
+    <li>Hal qilinayotgan muammo.</li><li>Mo'ljallangan foydalanuvchilar yoki foyda oluvchilar.</li><li>Taklif qilinayotgan yechim.</li><li>Arizachining roli va hissasi.</li>
+    <li>Amalga oshirish yondashuvi.</li><li>Loyihaning hozirgi holati va cheklovlari.</li><li>Ishlashini tasdiqlovchi dalil, masalan, namoyish yoki repozitoriy.</li>
+    <li>Xavfsizlik va maxfiylik masalalari.</li><li>UzLeeder uchun mumkin bo'lgan ahamiyati.</li><li>Foydalanilgan har qanday uchinchi tomon resurslari, hamkorlar yoki intellektual mulk.</li>
+  </ul>
+  <p>Arizachi katta hajmdagi loyihaga kirishishdan oldin UzLeeder yozma taklif so'rashi mumkin.</p>
+  <p>Tegishli ko'nikmalarni ko'rsatish uchun mustaqil loyiha UzLeeder mahsulotiga aylanishi shart emas.</p>
+  <p>Alohida, haqiqiy yozma shartnomada boshqacha belgilanmagan bo'lsa, arizachi o'z mustaqil ishiga egaligini saqlab qoladi. Ishni baholash uchun topshirishning o'zi UzLeeder'ga egalik yoki ishdan cheklovsiz foydalanish litsenziyasini bermaydi.</p>
+  <p>Arizachilar taqdim etgan barcha materiallarni topshirish huquqiga ega bo'lishi va tegishli uchinchi tomon aktivlari, bog'liqliklar, litsenziyalar va boshqalarning hissasini oshkor qilishi kerak.</p>
+  <h3>10.3 Yo'lni tanlash</h3>
+  <p>Yo'lni vakolatli ko'rib chiquvchi quyidagilarga asoslanib tanlashi mumkin:</p>
+  <ul>
+    <li>Arizachining roli va ko'nikmalari.</li><li>UzLeeder'dagi mavjud loyihalar.</li><li>Arizachi taklif qilgan g'oyaning dolzarbligi.</li>
+    <li>Baholashning murakkabligi va xarajati.</li><li>Tegishli lavozim uchun talab qilinadigan dalillar.</li>
+  </ul>
+  <p>Arizachilar o'zlari afzal ko'rgan yo'lni bildirishi mumkin. UzLeeder boshqa yo'lni tavsiya qilishi va buning sababini tushuntirishi mumkin.</p>
+  <p>Yo'l bo'yicha qaror qabul qilinish kafolati sifatida taqdim etilmasligi kerak.</p>
+
+  <h2 id="p11">11. Loyiha halolligi va adolatli baholash</h2>
+  <p>Har bir malaka loyihasining aniq maqsadi va mutanosib doirasi bo'lishi kerak.</p>
+  <p>Baholash mezonlari rolga mos bo'lishi va loyiha boshlanishidan oldin ma'lum qilinishi kerak.</p>
+  <p>Ko'rib chiquvchilar quyidagilarni baholashi mumkin:</p>
+  <ul>
+    <li>Belgilangan talablarning bajarilishi.</li><li>Sifat va funksionallik.</li><li>Texnik mulohaza va qo'llab-quvvatlash qulayligi.</li><li>Tegishli testlar va hujjatlar.</li>
+    <li>Xavfsizlik va maxfiylik amaliyotlari.</li><li>O'ziga xoslik va manbalarning to'g'ri ko'rsatilishi.</li><li>Muloqot va tezkorlik.</li>
+    <li>Qarorlarni tushuntira olish va fikr-mulohazaga ko'ra tuzatish kiritish.</li><li>Kelishilgan loyiha shartlariga rioya qilish.</li>
+  </ul>
+  <p>Har bir rol dasturlashni talab qilmaydi. Baholash arizachi taklif qilgan hissaga mos bo'lishi kerak.</p>
+  <p>Imkon qadar ko'rib chiquvchi majburiy talablarni ixtiyoriy yaxshilanishlardan ajratishi kerak.</p>
+  <p>UzLeeder topshirilgan ish bo'yicha namoyish, kod tahlili, dizayn bo'yicha tushuntirish, taqdimot yoki asosli aniqlashtirish so'rashi mumkin.</p>
+  <p>Arizachilar boshqa shaxsning ishini o'zinikidek ko'rsatmasligi kerak. AI yordamchi vositalaridan foydalanishga faqat loyiha topshirig'i va tegishli oshkor qilish talablariga muvofiq ruxsat beriladi. Topshirilgan ish, jumladan uning aniqligi, litsenziyasi, xavfsizligi va ishlashi uchun arizachilar javobgar bo'lib qoladi.</p>
+  <p>Firibgarlik, plagiat, ruxsatsiz kirish, jiddiy nuqsonlarni qasddan yashirish yoki boshqa jiddiy qoidabuzarlik malaka jarayonining rad etilishi yoki to'xtatilishiga olib kelishi mumkin.</p>
+
+  <h2 id="p12">12. Fikr-mulohaza, qayta baholash va qarorlar</h2>
+  <p>Baholashdan so'ng ariza quyidagi natijalardan birini olishi mumkin:</p>
+  <ul>
+    <li><b>Malakali:</b> Dalillar tegishli malaka talablariga javob beradi.</li>
+    <li><b>Qo'shimcha ma'lumot kerak:</b> Qo'shimcha aniqlashtirish yoki dalil zarur.</li>
+    <li><b>Tuzatish so'raldi:</b> Muayyan yaxshilanishlar talab qilinadi.</li>
+    <li><b>Qo'shimcha baholash:</b> Yana bir asosli baholash taklif qilinadi.</li>
+    <li><b>Malakali emas:</b> Talablar bajarilmadi.</li>
+    <li><b>Qaytarib olindi:</b> Arizachi arizasini qaytarib oldi.</li>
+    <li><b>Yopildi:</b> Jarayon hamkorliksiz yakunlandi.</li>
+  </ul>
+  <p>Imkon qadar UzLeeder qaror yoki so'ralgan o'zgarishlarni tushuntiradigan qisqa va tegishli fikr-mulohaza berishi kerak.</p>
+  <p>Jiddiy faktik xato, manfaatlar to'qnashuvi yoki belgilangan mezonlarning nomuvofiq qo'llanilishi haqida asosli xavotir bo'lsa, arizachilar aniqlashtirish yoki boshqa vakolatli ko'rib chiquvchi tomonidan qayta ko'rib chiqishni so'rashi mumkin.</p>
+  <p>Qayta baholash natijani o'zgartirishi kafolatlanmaydi.</p>
+  <p>Arizachi belgilangan oqilona muddat ichida javob bermasa, berilgan ogohlantirishni hisobga olgan holda UzLeeder arizani yopishi mumkin.</p>
+
+  <h2 id="p13">13. Hamkorlikni tasdiqlash va onboarding</h2>
+  <p>Malakadan muvaffaqiyatli o'tish hamkorlik haqidagi qarorning bir qismidir.</p>
+  <p>Rasmiy hamkorlik boshlanishidan oldin UzLeeder ko'zlangan munosabatni aniqlashi va hujjatlashtirishi kerak.</p>
+  <p>Kelishuvga qarab, tegishli shartnomada quyidagilar ko'rsatilishi kerak:</p>
+  <ul>
+    <li>Tomonlar va ularning vakolatli vakillari.</li><li>Hamkorlik maqsadi va doirasi.</li><li>Rollar, mas'uliyatlar va qaror qabul qilish vakolati.</li>
+    <li>Agar bo'lsa, haq to'lash, to'lov shartlari, daromadni taqsimlash yoki ulush.</li><li>Mavjud va yangi yaratilgan ishlarga egalik va litsenziyalash.</li><li>Maxfiylik va ma'lumotlarni himoya qilish majburiyatlari.</li>
+    <li>Tizimlar, repozitoriylar, mijozlar ma'lumotlari va boshqa resurslarga kirish.</li><li>Xavfsizlik talablari va hodisalar haqida xabar berish.</li>
+    <li>Nomlar, logotiplar, portfolio materiallari va hamkorlik haqidagi bayonotlardan ommaviy foydalanish.</li><li>Muddat, qayta ko'rib chiqish, to'xtatish va tugatish shartlari.</li><li>Amaldagi qonun va nizolarni hal qilish qoidalari.</li>
+  </ul>
+  <p>Munosabat tegishli tartibda tasdiqlanib o'rnatilmaguncha hech bir arizachi o'zini UzLeeder'ning rasmiy hamkori deb da'vo qila olmaydi.</p>
+  <p>Tasdiqlash avtomatik ravishda ishga joylashish, ulush, eksklyuzivlik, mijozlarga kirish, imzo qo'yish vakolati yoki kelgusi loyihalarga huquq bermaydi.</p>
+  <p>Onboarding zarur hollarda shaxs yoki vakolatni tekshirish, siyosatni tasdiqlash, rol belgilash, kirish huquqlarini berish, muloqotni sozlash va dastlabki ish rejasini o'z ichiga olishi mumkin.</p>
+
+  <h2 id="p14">14. Maxfiylik</h2>
+  <p>Arizachilar va hamkorlar dastur orqali olingan maxfiy ma'lumotlarni himoya qilishi kerak.</p>
+  <p>Ular bunday ma'lumotlarni tegishli ruxsatsiz, ruxsat etilgan maqsaddan tashqarida oshkor qilmasligi, tarqatmasligi, e'lon qilmasligi, sotmasligi yoki ishlatmasligi kerak; qonun bo'yicha oshkor qilish talab qilingan hollar bundan mustasno.</p>
+  <p>Maxfiy ma'lumotlarga quyidagilar kirishi mumkin:</p>
+  <ul>
+    <li>Ommaga oshkor qilinmagan mahsulot rejalari va yo'l xaritalari.</li><li>Ichki hujjatlar va texnik loyihalar.</li><li>Manba kodi va kirish ma'lumotlari.</li><li>Mijozlar va biznes haqidagi ma'lumotlar.</li>
+    <li>Yopiq muhokamalar, takliflar va loyiha materiallari.</li><li>Ommaga oshkor qilinmagan xavfsizlik ma'lumotlari.</li><li>Maxfiy deb aniq belgilangan ma'lumotlar.</li>
+  </ul>
+  <p>Kirish faqat ruxsat etilgan maqsad uchun ma'lumotga muhtoj shaxslar bilan cheklanishi kerak.</p>
+  <p>Qabul qiluvchi ma'lumot unga avvaldan qonuniy ma'lum bo'lganini, qoidabuzarliksiz ommaga oshkor bo'lganini, maxfiy ma'lumotdan foydalanmasdan mustaqil ishlab chiqilganini yoki vakolatli uchinchi tomondan qonuniy olinganini isbotlay olsa, maxfiylik majburiyatlari bunday ma'lumotga avtomatik ravishda tatbiq etilmaydi.</p>
+  <p>Qonun talab qilgan har qanday oshkor qilish zarur bo'lgan hajm bilan cheklanishi va qonun ruxsat bergan hollarda UzLeeder'ga oldindan xabar berilishi kerak.</p>
+  <p>Maxfiylik majburiyatlarining muddati va ijro etilishi tegishli shartnomada belgilanishi va amaldagi qonun asosida ko'rib chiqilishi kerak.</p>
+
+  <h2 id="p15">15. Intellektual mulk va ishga egalik</h2>
+  <p>UzLeeder arizachilar, hamkorlar, mijozlar va uchinchi tomon ijodkorlarining huquqlarini hurmat qiladi.</p>
+  <p>Loyiha ishiga egalik ish boshlanishidan oldin aniq bo'lishi kerak.</p>
+  <p>Tegishli yozma shartlar quyidagilarni ajratib ko'rsatishi kerak:</p>
+  <ol>
+    <li><b>Avvaldan mavjud intellektual mulk:</b> loyihadan oldin tomonga tegishli bo'lgan yoki uning nazoratidagi materiallar, kod, dizaynlar, vositalar va bilimlar.</li>
+    <li><b>Yangi loyiha ishi:</b> aynan loyiha davomida yaratilgan materiallar.</li>
+    <li><b>Uchinchi tomon materiallari:</b> kutubxonalar, ochiq kodli komponentlar, stok aktivlar, ma'lumotlar to'plamlari va uchinchi tomon shartlariga bo'ysunuvchi boshqa materiallar.</li>
+    <li><b>Mustaqil malaka ishi:</b> arizachi o'z loyihasi sifatida ishlab chiqqan ish.</li>
+  </ol>
+  <p>Alohida haqiqiy yozma shartnomada boshqacha ko'rsatilmagan bo'lsa, mustaqil loyihani baholash uchun topshirish egalikni UzLeeder'ga o'tkazmaydi.</p>
+  <p>Tayinlangan loyiha uchun egalik, litsenziyalash, qayta foydalanishga ruxsat, to'lov va har qanday o'tkazish talablari ish boshlanishidan oldin yozma ravishda kelishilishi kerak.</p>
+  <p>Arizachilar mijozlarning maxfiy ishlari, ruxsatsiz kod yoki ulashish huquqi bo'lmagan materiallarni topshirmasligi kerak.</p>
+  <p>Hech bir tomon g'oya, repozitoriy, prototip yoki hujjat dastur davomida muhokama qilingan yoki baholangani uchungina UzLeeder mulkiga aylanadi, deb hisoblamasligi kerak.</p>
+
+  <h2 id="p16">16. Haq to'lash va tijoriy shaffoflik</h2>
+  <p>Hamkorlik dasturi turli kelishuvlarni o'z ichiga olishi mumkin, jumladan:</p>
+  <ul>
+    <li>Haq to'lanmaydigan cheklangan baholash.</li><li>Haq to'lanadigan malaka topshirig'i.</li><li>Tijoriy loyiha shartnomasi.</li><li>Daromadni taqsimlash kelishuvi.</li>
+    <li>Alohida shartnoma asosidagi ulush bilan bog'liq kelishuv.</li><li>Notijorat hamkorlik loyihasi.</li>
+  </ul>
+  <p>Har bir faoliyatga tegishli shartlar arizachi ishni o'z zimmasiga olishidan oldin oshkor qilinishi kerak.</p>
+  <p>Baholash uchun haq to'lanmasa, uning doirasi cheklangan va oqilona bo'lishi, arizachiga esa ushbu baholash uchun haq to'lanmasligi aniq aytilishi kerak.</p>
+  <p>Haq to'lanmaydigan baholash ishi katta hajmdagi ishlab chiqarish ishini yashirish uchun ishlatilmasligi kerak.</p>
+  <p>Haq to'lash, xarajatlar, to'lov bosqichlari, daromad ulushi, ulush (equity) va tegishli shartlar hech qachon vakolatli yozma majburiyatsiz nazarda tutilmasligi yoki va'da qilinmasligi kerak.</p>
+  <p>Dasturda ishtirok etish daromad, ishga joylashish, investitsiya, tushum, ulush yoki loyihalarning uzluksiz oqimini kafolatlamaydi.</p>
+
+  <h2 id="p17">17. Shaxsiy ma'lumotlar va maxfiylik</h2>
+  <p>UzLeeder faqat Hamkorlik dasturini yuritish uchun oqilona zarur bo'lgan ma'lumotlarni yig'ishi kerak.</p>
+  <p>Arizaga qarab, bularga quyidagilar kirishi mumkin:</p>
+  <ul>
+    <li>Aloqa ma'lumotlari va arizachining shaxsiga oid ma'lumotlar.</li><li>Kasbiy ma'lumot, ko'nikmalar va portfolio havolalari.</li><li>Ariza javoblari va loyiha topshiriqlari.</li>
+    <li>Ko'rib chiquvchilar bilan yozishmalar.</li><li>Siyosat tasdiqlari va rozilik yozuvlari.</li><li>Baholash natijalari va ariza holati.</li><li>Xizmatni himoya qilish uchun zarur xavfsizlik va audit yozuvlari.</li>
+  </ul>
+  <p>Ma'lumotlardan quyidagi maqsadlarda foydalanilishi mumkin:</p>
+  <ul>
+    <li>Arizalarni ko'rib chiqish va qayta ishlash.</li><li>Arizachilar bilan muloqot qilish.</li><li>Malaka loyihalarini boshqarish.</li><li>Topshirilgan ishlarni baholash.</li>
+    <li>Dastur yozuvlarini yuritish.</li><li>Tizimlarni himoya qilish va suiiste'molning oldini olish.</li><li>Tasdiqlangan hamkorliklarni o'rnatish va boshqarish.</li><li>Amaldagi qonuniy majburiyatlarni bajarish.</li>
+  </ul>
+  <p>Shaxsiy ma'lumotlarga kirish faqat belgilangan maqsad uchun unga muhtoj vakolatli xodimlar va xizmat ko'rsatuvchilar bilan cheklanishi kerak.</p>
+  <p>Dasturni ishga tushirishdan oldin UzLeeder haqiqiy ma'lumotlar nazoratchisi yoki mas'ul tashkilotni, aloqa ma'lumotlarini, tegishli xizmat ko'rsatuvchilarni, har qanday xalqaro uzatishlarni, saqlash muddatlarini va amaldagi maxfiylik huquqlarini belgilashi va oshkor qilishi kerak.</p>
+  <p>Shaxsiy ma'lumotlar tegishli sababsiz cheksiz saqlanmasligi kerak. Saqlash va o'chirish tartiblari qonuniy majburiyatlar, qonuniy hisob yuritish ehtiyojlari va amaldagi ma'lumotlarni himoya qilish talablarini aks ettirishi kerak.</p>
+  <p>Arizachilar savol berish yoki tegishli huquqlaridan foydalanish uchun belgilangan maxfiylik bo'yicha aloqaga murojaat qila olishi kerak.</p>
+  <p>Ommaviy maxfiylik bildirishnomasi tizimning haqiqiy ishlashini aniq tavsiflashi kerak. Unda tekshirilmagan xavfsizlik sertifikatlari, qonunga muvofiqlik yoki ma'lumotlar bilan ishlash amaliyotlari da'vo qilinmasligi kerak. Amaldagi maxfiylik bildirishnomasi <a href="/partners#privacy">Hamkorlik dasturi sahifasida</a> e'lon qilingan.</p>
+
+  <h2 id="p18">18. Xavfsizlik va tizimga kirish</h2>
+  <p>Barcha arizachilar va hamkorlar o'z loyihasiga tegishli xavfsizlik ko'rsatmalariga rioya qilishi kerak.</p>
+  <p>Ular quyidagilarni qilmasligi kerak:</p>
+  <ul>
+    <li>Ruxsatsiz hisoblar, repozitoriylar, ma'lumotlar bazalari yoki tizimlarga kirish.</li><li>Parollar, yopiq kalitlar, kirish tokenlari yoki boshqa kirish ma'lumotlarini ulashish.</li><li>Kirish nazoratini chetlab o'tish.</li>
+    <li>Maxfiy ma'lumotlarni tasdiqlangan doiradan tashqari nusxalash yoki eksport qilish.</li><li>Zararli kod kiritish yoki tizimlarga qasddan zarar yetkazish.</li>
+    <li>Production yoki mijozlar ma'lumotlaridan ruxsatsiz foydalanish.</li><li>Xavfsizlik choralarini tasdiqlangan doiradan tashqarida sinash.</li>
+  </ul>
+  <p>UzLeeder faqat ruxsat etilgan vazifa uchun zarur bo'lgan kirish huquqini berishi va u endi kerak bo'lmaganda bekor qilishi kerak.</p>
+  <p>Ma'lumotlar oshkor bo'lishi, kirish ma'lumotlari buzilishi, ruxsatsiz kirish yoki xavfsizlik hodisalari haqidagi shubhalar belgilangan aloqa yoki hodisalar haqida xabar berish tartibi orqali darhol xabar qilinishi kerak.</p>
+
+  <h2 id="p19">19. Professional xulq-atvor va hamkorlik</h2>
+  <p>Dastur ishtirokchilari hurmat bilan muloqot qilishi va vijdonan harakat qilishi kerak.</p>
+  <p>Ta'qib, kamsitish, tahdid, qasddan sabotaj, o'zgalar nomidan harakat qilish, o'ch olish, firibgarlik yoki kirish huquqi va ma'lumotlardan qasddan noto'g'ri foydalanishga yo'l qo'yilmaydi.</p>
+  <p>Ishtirokchilar jiddiy manfaatlar to'qnashuvini oshkor qilishi hamda kelishilgan muloqot, loyiha va hisobot tartiblarini hurmat qilishi kerak.</p>
+  <p>UzLeeder xabar qilingan qoidabuzarlikni tekshirishi, aniqlashtirish so'rashi, insonlar yoki tizimlarni himoya qilish uchun zarur bo'lganda kirishni cheklashi yoki xavotir ko'rib chiqilayotgan paytda ishtirokni to'xtatib turishi mumkin.</p>
+  <p>Har qanday qaror vaziyatga mutanosib hamda amaldagi qonun va tegishli shartnomalarga muvofiq bo'lishi kerak.</p>
+
+  <h2 id="p20">20. Ommaviy vakillik va UzLeeder brendidan foydalanish</h2>
+  <p>Arizachilar ruxsatsiz UzLeeder vakili ekanini da'vo qila olmaydi, rasmiy hamkorlikni e'lon qila olmaydi, cheklangan brend aktivlaridan foydalana olmaydi yoki UzLeeder nomidan majburiyat ola olmaydi.</p>
+  <p>Tasdiqlangan hamkorlar munosabatni faqat o'z shartnomasidagi ruxsat va shartlar doirasida ommaga tavsiflashi mumkin.</p>
+  <p>Portfolio va reklama materiallarida UzLeeder nomi, logotipi, savdo belgilari, loyiha skrinshotlari yoki maxfiy loyiha ma'lumotlaridan foydalanish tegishli brend va maxfiylik shartlariga muvofiq bo'lishi kerak.</p>
+  <p>Bitta loyihani ko'rsatishga ruxsat boshqa loyihalar yoki ichki ma'lumotlarni oshkor qilishga avtomatik ravishda ruxsat bermaydi.</p>
+
+  <h2 id="p21">21. To'xtatish, chiqish va tugatish</h2>
+  <p>Arizachilar malaka jarayonidan belgilangan kanal orqali chiqishi mumkin.</p>
+  <p>UzLeeder arizani quyidagi sabablarga ko'ra to'xtatishi yoki yopishi mumkin:</p>
+  <ul>
+    <li>To'liq bo'lmagan yoki jiddiy noto'g'ri ma'lumot.</li><li>Kelishilgan talablarning bajarilmasligi.</li><li>Takroriy javob bermaslik.</li><li>Qoidabuzarlik yoki siyosatni buzish.</li>
+    <li>Xavfsizlik yoki maxfiylik bilan bog'liq xavotirlar.</li><li>Loyihaning bekor qilinishi yoki tashkiliy ehtiyojlarning o'zgarishi.</li><li>Amaldagi qonunga mos boshqa qonuniy sabablar.</li>
+  </ul>
+  <p>Rasmiy hamkorlik faqat tegishli shartnoma va qonunga muvofiq to'xtatilishi yoki tugatilishi mumkin.</p>
+  <p>Oqilona bo'lgan hollarda tegishli tomon qaror va keyingi qadamlar haqida xabardor qilinishi kerak. Xavfsizlik, maxfiylik yoki huquqiy sabablarga ko'ra darhol himoya choralari ko'rilishi mumkin.</p>
+  <p>Tugatish amal qilishda davom etishi ko'zda tutilgan majburiyatlarni, masalan, tegishli maxfiylik, intellektual mulk, to'lov yoki ma'lumotlar bilan ishlash majburiyatlarini avtomatik ravishda bekor qilmaydi.</p>
+
+  <h2 id="p22">22. Siyosatdagi o'zgarishlar</h2>
+  <p>Dastur rivojlanishi bilan UzLeeder ushbu siyosatni qayta ko'rib chiqishi mumkin.</p>
+  <p>Har bir e'lon qilingan versiyada versiya raqami va kuchga kirish sanasi bo'lishi kerak.</p>
+  <p>Jiddiy o'zgarishlar tegishli ishtirokchilarga ma'lum qilinishi kerak. Agar o'zgarish qayta tasdiqlash yoki kelishuvni talab qilsa, yangi shartlar tegishli faoliyatga qo'llanilishidan oldin ushbu jarayon yakunlanishi kerak.</p>
+  <p>Shartnoma yoki amaldagi qonun alohida rozilikni talab qilgan hollarda siyosat yangilanishi mavjud imzolangan shartnomani jimgina o'zgartirmasligi kerak.</p>
+
+  <h2 id="p23">23. Savollar va shikoyatlar</h2>
+  <p>Arizachilar va hamkorlar savollar, shikoyatlar yoki aniqlashtirish so'rovlarini quyidagilar orqali yuborishi mumkin:</p>
+  <ul>
+    <li><b>Dastur bo'yicha aloqa:</b> <a href="mailto:uzleeder@gmail.com">uzleeder@gmail.com</a></li>
+    <li><b>Maxfiylik bo'yicha aloqa:</b> <a href="mailto:uzleeder@gmail.com">uzleeder@gmail.com</a></li>
+    <li><b>Apellyatsiya yoki qayta ko'rib chiqish:</b> ariza raqamingizni ko'rsatib dastur aloqasiga yozing; arizangizni <a href="/workspace/partners">uzleeder.uz/workspace/partners</a> sahifasida kuzatishingiz mumkin.</li>
+  </ul>
+  <p>Ish tartiblari o'rnatilgach, UzLeeder asosli murojaatlarni belgilangan ichki muddat ichida qabul qilishi va ko'rib chiqishi kerak.</p>
+
+  <h2 id="p24">24. Huquqiy maqom va cheklovlar</h2>
+  <p>Ushbu siyosat UzLeeder hamkorlik dasturining ko'zlangan ish tamoyillarini tavsiflaydi.</p>
+  <p>Uning o'zi hamkorlik, mehnat munosabati, qo'shma korxona, agentlik munosabati, ulushga egalik yoki tijoriy ish kafolatini yuzaga keltirmaydi.</p>
+  <p>Haqiqiy huquqiy munosabat tegishli faktlar, amaldagi qonun va imzolangan shartnomalarga bog'liq.</p>
+  <p>E'lon qilishdan oldin UzLeeder to'g'ri huquqiy yoki faoliyat yurituvchi tashkilotni, amaldagi yurisdiksiyani, ijro etiladigan shartnoma shartlarini, maxfiylik talablarini va aloqa ma'lumotlarini tasdiqlashi kerak.</p>
+
+  <section class="pol-close" aria-labelledby="polFinal">
+    <h3 id="polFinal" style="margin-top:0">Dasturning yakuniy tamoyili</h3>
+    <p>UzLeeder salohiyatni qadrlaydi, ko'rsatilgan qobiliyatni baholaydi, ishtirokchilarning huquqlarini himoya qiladi va hamkorlikni aniq kelishuv orqali o'rnatadi.</p>
+    <p>Dastur mazmunli hissa qo'sha oladigan, ishonchli mahsulotlar quradigan, mas'uliyat bilan hamkorlik qiladigan va UzLeeder bilan birga o'sadigan insonlarni aniqlash uchun mo'ljallangan.</p>
+    <p>Yuborilgan ariza — ishtirok etish so'rovi. Malaka loyihasi — qobiliyatni ko'rsatish imkoniyati. Baholash — hujjatlashtirilgan xulosa. Tasdiqlash — qaror. Hamkorlik — tegishli shartnoma orqali o'rnatilgan aniq munosabat.</p>
+  </section>
+  <div class="pol-cta"><a class="btn btn-primary" href="/partners/apply">Hamkorlikka ariza berish</a><button class="btn btn-ghost" type="button" data-print>Siyosatni chop etish</button></div>
+</template>
 
 <footer class="su-foot pp-foot">
   <div class="container">
     <a href="/" class="logo" aria-label="UzLeeder — home"><svg class="logo-mark" width="28" height="26" aria-hidden="true"><use href="#brand-mark"/></svg><span class="logo-text"><span class="logo-word"><span class="uz">Uz</span><span class="lee">Leeder</span></span></span></a>
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/startups">Startups</a><a href="https://code.uzleeder.uz/">Max’s Code</a><a href="/partners">Partners</a><a href="/partners/policy" aria-current="page">Policy</a><a href="/partners/apply">Apply</a></nav>
-    <small>uzleeder.uz · © 2026 UzLeeder · Tashkent</small>
+    <nav aria-label="Footer"><a href="/" data-i18n="foot_home">Home</a><a href="/startups" data-i18n="nav_startups">Startups</a><a href="https://code.uzleeder.uz/">Max’s Code</a><a href="/partners" data-i18n="nav_partners">Partners</a><a href="/partners/policy" aria-current="page" data-i18n="foot_policy">Policy</a><a href="/partners/apply" data-i18n="foot_apply">Apply</a></nav>
+    <small data-i18n="foot_small_policy">uzleeder.uz · © 2026 UzLeeder · Tashkent</small>
   </div>
 </footer>
 <script>
@@ -508,7 +856,11 @@
 </script>
 <script>
   // contents follow your reading: the section in view is highlighted (and kept visible in the sticky sidebar)
+  // (set up again when the language switch replaces the policy text: "pl:lang" from /partner-lang.js)
   (function () {
+    var io = null;
+    function init() {
+    if (io) { io.disconnect(); io = null; }
     var links = {}, toc = document.querySelector(".pol-toc");
     document.querySelectorAll('.pol-toc a[href^="#"]').forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
     var heads = Object.keys(links).map(function (id) { return document.getElementById(id); }).filter(Boolean);
@@ -519,14 +871,19 @@
       Object.keys(links).forEach(function (k) { if (k === id) links[k].setAttribute("aria-current", "true"); else links[k].removeAttribute("aria-current"); });
       var a = links[id]; if (a && toc && toc.scrollHeight > toc.clientHeight) { var r = a.offsetTop - toc.clientHeight / 2; toc.scrollTo({ top: Math.max(0, r) }); }
     }
-    var io = new IntersectionObserver(function () {
+    io = new IntersectionObserver(function () {
       var best = null;
       heads.forEach(function (h) { if (h.getBoundingClientRect().top < window.innerHeight * 0.35) best = h; });
       mark(best ? best.id : heads[0].id);
     }, { rootMargin: "0px 0px -60% 0px", threshold: [0, 1] });
     heads.forEach(function (h) { io.observe(h); });
+    }
+    init();
+    document.addEventListener("pl:lang", init);
   })();
 </script>
 <script src="/print-kit.js" defer></script>
+<script src="/uz-latin.js?v=2"></script>
+<script src="/partner-lang.js?v=2" defer></script>
 </body>
 </html>
