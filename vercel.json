@@ -84,6 +84,10 @@
       "destination": "/team.html"
     },
     {
+      "source": "/team/claude-code",
+      "destination": "/team/claude-code/index.html"
+    },
+    {
       "source": "/card",
       "destination": "/card/index.html"
     },

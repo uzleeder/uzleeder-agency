@@ -92,6 +92,7 @@ function serveStatic(req, res, url) {
   if (p === "/vision" || p === "/vision/") p = "/vision.html";
   if (p === "/work" || p === "/work/") p = "/work.html";
   if (p === "/team" || p === "/team/") p = "/team.html";
+  if (p === "/team/claude-code" || p === "/team/claude-code/") p = "/team/claude-code/index.html";
   if (p === "/card" || p === "/card/") p = "/card/index.html";
   if (p === '/partners/apply' || p === '/partners/apply/') p = '/partner-apply.html';
   if (p === '/partners/policy' || p === '/partners/policy/') p = '/partner-policy.html';
