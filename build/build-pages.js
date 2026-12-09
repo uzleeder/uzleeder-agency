@@ -8,7 +8,7 @@ const PROJECT = path.join(__dirname, "..");
 const DOMAIN = "https://uzleeder.uz";
 const PAGES = [
   { id: "work", file: "work.html", title: "Work — UzLeeder", desc: "Real products, real engineering: the platforms Mehriddin Abdualim (Max) and UzLeeder have built and shipped — education, travel SaaS, workspaces." },
-  { id: "team", file: "team.html", title: "Team — UzLeeder", desc: "UzLeeder Team: one human decision-maker and an AI crew where every model has a defined job inside the workflow." }
+  { id: "team", file: "team.html", title: "UzLeeder Team", desc: "Meet the UzLeeder team: one founder and 12 AI teammates." }
 ];
 const read = f => fs.readFileSync(path.join(PROJECT, f), "utf8");
 const attr = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -46,7 +46,11 @@ PAGES.forEach(p => {
   html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*"\/>\n?/g, "");   // the homepage's language versions
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "");    // the homepage's structured data
   if (p.id === "team") {
-    html = html.replaceAll(DOMAIN + "/og-image.png", DOMAIN + "/og-team.png");
+    html = html.replaceAll(DOMAIN + "/og-image.png", DOMAIN + "/og-team.png?v=2");
+    html = must(html, /<meta name="twitter:title" content="[^"]*"\/>/,
+      `<meta name="twitter:title" content="${attr(p.title)}"/>`);
+    html = must(html, /<meta name="twitter:description" content="[^"]*"\/>/,
+      `<meta name="twitter:description" content="${attr(p.desc)}"/>`);
     html = must(html, /<meta property="og:image:alt" content="[^"]*"\/>/,
       '<meta property="og:image:alt" content="UzLeeder Team with five robot teammates"/>');
   }
