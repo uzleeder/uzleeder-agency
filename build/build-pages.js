@@ -45,6 +45,11 @@ PAGES.forEach(p => {
   html = must(html, /<meta property="og:description" content="[^"]*"\/>/, `<meta property="og:description" content="${attr(p.desc)}"/>`);
   html = html.replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*"\/>\n?/g, "");   // the homepage's language versions
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "");    // the homepage's structured data
+  if (p.id === "team") {
+    html = html.replaceAll(DOMAIN + "/og-image.png", DOMAIN + "/og-team.png");
+    html = must(html, /<meta property="og:image:alt" content="[^"]*"\/>/,
+      '<meta property="og:image:alt" content="UzLeeder Team with five robot teammates"/>');
+  }
   // no intro animation on inner pages
   const i = html.indexOf('<div class="intro" id="intro"');
   if (i >= 0) html = html.slice(0, i) + html.slice(elementEnd(html, i, "div")).replace(/^\n/, "");
