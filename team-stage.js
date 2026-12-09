@@ -12,11 +12,11 @@
   if (!head) return;
 
   var STR = {
-    en: { next: "Meet the next teammate", prev: "Previous teammate", nextBtn: "Next teammate", label: "Team", human: "Human", tabs: "Teammates", hint: "Scroll" },
-    uz: { next: "Keyingi jamoadosh bilan tanishing", prev: "Oldingi jamoadosh", nextBtn: "Keyingi jamoadosh", label: "Jamoa", human: "Inson", tabs: "Jamoadoshlar", hint: "Aylantiring" },
-    ru: { next: "Следующий в команде", prev: "Предыдущий участник", nextBtn: "Следующий участник", label: "Команда", human: "Человек", tabs: "Участники", hint: "Листайте" },
-    fa: { next: "آشنایی با هم‌تیمی بعدی", prev: "هم‌تیمی قبلی", nextBtn: "هم‌تیمی بعدی", label: "تیم", human: "انسان", tabs: "هم‌تیمی‌ها", hint: "اسکرول" },
-    ar: { next: "تعرّف على زميل الفريق التالي", prev: "الزميل السابق", nextBtn: "الزميل التالي", label: "الفريق", human: "إنسان", tabs: "أعضاء الفريق", hint: "مرّر" }
+    en: { react: "Tap to get a reaction from", next: "Meet the next teammate", prev: "Previous teammate", nextBtn: "Next teammate", label: "Team", human: "Human", tabs: "Teammates", hint: "Scroll" },
+    uz: { react: "Reaksiyasini ko‘ring:", next: "Keyingi jamoadosh bilan tanishing", prev: "Oldingi jamoadosh", nextBtn: "Keyingi jamoadosh", label: "Jamoa", human: "Inson", tabs: "Jamoadoshlar", hint: "Aylantiring" },
+    ru: { react: "Вызвать реакцию:", next: "Следующий в команде", prev: "Предыдущий участник", nextBtn: "Следующий участник", label: "Команда", human: "Человек", tabs: "Участники", hint: "Листайте" },
+    fa: { react: "واکنش بگیرید از", next: "آشنایی با هم‌تیمی بعدی", prev: "هم‌تیمی قبلی", nextBtn: "هم‌تیمی بعدی", label: "تیم", human: "انسان", tabs: "هم‌تیمی‌ها", hint: "اسکرول" },
+    ar: { react: "استدرج رد فعل من", next: "تعرّف على زميل الفريق التالي", prev: "الزميل السابق", nextBtn: "الزميل التالي", label: "الفريق", human: "إنسان", tabs: "أعضاء الفريق", hint: "مرّر" }
   };
   var lang = function () { var l = (d.documentElement.getAttribute("lang") || "en").slice(0, 2); return STR[l] ? l : "en"; };
   var s = function (k) { return STR[lang()][k]; };
@@ -31,6 +31,12 @@
     ["midjourney", 54, 67], ["elevenlabs", 55, 65], ["notebooklm", 30.5, 38.2, 5, " earpiece"], ["n8n", 56, 65]
   ];
   var HEAD_CUTS = [59, 56, 55, 55, 53, 53, 54, 54, 58, 54, 54, 55];
+  // Eye centers in sprite pixels, in row-major tile order.
+  var EYES = [
+    [[214.5, 137.5], [258.5, 140]], [[202.5, 132], [244, 135]], [[203, 132], [245, 134.5]], [[200, 139.5], [239.5, 142]],
+    [[213, 125], [253.5, 128]], [[210.5, 122.5], [250.5, 126]], [[209, 126], [249.5, 129.5]], [[207.5, 122], [245.5, 126]],
+    [[213, 127.5], [253, 129.5]], [[208, 123], [248, 125.5]], [[207, 128], [242, 130]], [[209, 125.5], [249, 128]]
+  ];
   var FOUNDER_PHOTO = "/projects/max-founder.jpg";
   var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var txt = function (el, q) { var n = el.querySelector(q); return n ? n.textContent.trim() : ""; };
@@ -59,8 +65,12 @@
   function artwork(m) {
     var x = (m.artwork % 4) * 100 / 3, y = Math.floor(m.artwork / 4) * 50;
     var tile = ARTWORK[m.artwork];
+    var eyelids = EYES[m.artwork].map(function (eye) {
+      return '<span class="ts-eyelid" style="left:' + (eye[0] / 384 * 100).toFixed(2) +
+        "%;top:" + (eye[1] / (1024 / 3) * 100).toFixed(2) + '%"></span>';
+    }).join("");
     var logo = m.icon ? '<span class="ts-artwork-logo' + (tile[4] || "") + '" style="left:' + tile[1] + "%;top:" + tile[2] + "%;width:" + (tile[3] || 9) + '%">' + avatar(m) + "</span>" : "";
-    return '<span class="ts-artwork" aria-hidden="true" style="background-position:' + x + "% " + y + '%;--ts-head-cut:' + HEAD_CUTS[m.artwork] + '%">' + logo + "</span>";
+    return '<span class="ts-artwork" aria-hidden="true" style="background-position:' + x + "% " + y + '%;--ts-head-cut:' + HEAD_CUTS[m.artwork] + '%">' + logo + '<span class="ts-eyes">' + eyelids + '</span></span><button type="button" class="ts-react" tabindex="-1" aria-label="' + esc(s("react") + " " + m.name) + '"></button>';
   }
 
   /* ---------- markup ---------- */
@@ -162,7 +172,7 @@
     root.querySelector(".ts-count").textContent = String(i + 1).padStart(2, "0") + " / " + String(team.length).padStart(2, "0");
     stage.setAttribute("aria-label", (i + 1) + " / " + team.length + " — " + m.name);
     live.textContent = m.name + " — " + m.role;
-    slides.forEach(function (el, k) { el.setAttribute("aria-hidden", k === i ? "false" : "true"); var b = el.querySelector(".ts-next"); if (b) b.tabIndex = k === i ? 0 : -1; });
+    slides.forEach(function (el, k) { el.setAttribute("aria-hidden", k === i ? "false" : "true"); var b = el.querySelector(".ts-next"); if (b) b.tabIndex = k === i ? 0 : -1; var react = el.querySelector(".ts-react"); if (react) react.tabIndex = k === i ? 0 : -1; });
     Array.prototype.forEach.call(tabs.children, function (b, k) {
       var on = k === i;
       b.setAttribute("aria-selected", on ? "true" : "false");
@@ -228,7 +238,20 @@
   stage.addEventListener("pointercancel", resetChase);
 
   /* ---------- controls ---------- */
+  var reactionTimer, reactingArtwork;
   root.addEventListener("click", function (e) {
+    var react = e.target.closest(".ts-react");
+    if (react) {
+      if (reactingArtwork) reactingArtwork.classList.remove("ts-angry");
+      clearTimeout(reactionTimer);
+      reactingArtwork = react.previousElementSibling;
+      reactingArtwork.classList.add("ts-angry");
+      reactionTimer = setTimeout(function () {
+        reactingArtwork.classList.remove("ts-angry");
+        reactingArtwork = null;
+      }, 1250);
+      return;
+    }
     var b = e.target.closest("[data-go]");
     if (b) { go(+b.getAttribute("data-go")); return; }
     if (e.target.closest(".ts-prev")) go(cur - 1);

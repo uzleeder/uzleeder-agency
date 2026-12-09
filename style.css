@@ -1706,12 +1706,29 @@ body::before{content:"";position:fixed;inset:-12vmax;z-index:-1;pointer-events:n
   background-image:url("projects/team-mates-cutouts.png");background-position:inherit;background-size:400% 300%;background-repeat:no-repeat}
 .ts-artwork::before{clip-path:inset(calc(var(--ts-head-cut) - 2%) 0 0)}
 .ts-artwork::after{clip-path:inset(0 0 calc(100% - var(--ts-head-cut)));transform-origin:53% var(--ts-head-cut)}
+.ts-eyes{position:absolute;inset:0;z-index:2;transform-origin:53% var(--ts-head-cut)}
+.ts-eyelid{position:absolute;width:7.6%;height:9%;border-radius:25%;background:#121417;
+  opacity:0;transform:translate(-50%,-50%) scaleY(0)}
+@keyframes ts-blink{
+  0%, 57%, 65%, 100%{opacity:0;transform:translate(-50%,-50%) scaleY(0)}
+  60%, 62%{opacity:1;transform:translate(-50%,-50%) scaleY(1)}
+}
 @media (prefers-reduced-motion:no-preference){
+  .ts-slide[aria-hidden="false"] .ts-eyelid{animation:ts-blink 3.8s infinite}
   .ts-artwork{transform-origin:52% 92%;
     transform:perspective(700px) rotateY(calc(var(--ts-look-x,0) * 13deg)) rotateX(calc(var(--ts-look-y,0) * -6deg)) rotateZ(calc(var(--ts-look-x,0) * 3deg))}
-  .ts-artwork::after{transform:perspective(500px) rotateY(calc(var(--ts-look-x,0) * 18deg))
+  .ts-artwork::after,.ts-eyes{transform:perspective(500px) rotateY(calc(var(--ts-look-x,0) * 18deg))
     rotateX(calc(var(--ts-look-y,0) * -12deg)) rotateZ(calc(var(--ts-look-x,0) * 5deg))}
 }
+.ts-react{position:absolute;inset:0;z-index:3;pointer-events:auto;touch-action:manipulation;
+  padding:0;border:0;border-radius:24px;background:none;cursor:pointer}
+.ts-react:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.ts-angry .ts-eyelid{animation:none!important;opacity:1;transform:translate(-50%,-50%);
+  width:8.5%;height:10%;background:#0b0b0d}
+.ts-angry .ts-eyelid::after{content:"";position:absolute;inset:16% 9% 13%;
+  background:linear-gradient(#ff615e,#ff2229);clip-path:polygon(0 0,100% 53%,91% 100%,8% 87%);
+  filter:drop-shadow(0 0 3px #f33)}
+.ts-angry .ts-eyelid + .ts-eyelid::after{transform:scaleX(-1)}
 .ts-artwork-logo{position:absolute;z-index:1;width:9%;aspect-ratio:1;
   transform:translate(-50%,-50%) rotate(-4deg) skewY(3deg)}
 .ts-artwork-logo img{display:block;width:100%;height:100%;object-fit:contain;
