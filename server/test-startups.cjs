@@ -38,6 +38,16 @@ check("logo, pitch and PDF files exist on the site", seed.every(v => [v.logo, v.
 check("card shows the confirmed team", html.includes("Mehriddin Abdualim (Max) — Founder &amp; Lead Architect · Jack — Project &amp; Ecosystem Manager"));
 check("status readable without colour", SU.statusPill("research", "en").includes("Stage: </span>Research") && SU.statusPill("research", "en").includes("su-shape"));
 check("unknown status falls back to Exploring", SU.statusPill("hacked", "en").includes("Exploring"));
+{ // short pitch: one full-screen HTML deck with a UZ | EN switch; the button sits right after "See the pitch"
+  const en = SU.card(tp, "en"), uz = SU.card(tp, "uz"), ru = SU.card(tp, "ru");
+  check("short pitch: English opens the deck in English", /See the pitch.*?<\/a><a class="btn btn-ghost su-pitch su-short" href="\/projects\/pitches\/t-port-short-pitch\.html#en" target="_blank" rel="noopener">Short pitch/.test(en), en);
+  check("short pitch: Uzbek opens the deck in Uzbek", uz.includes('href="/projects/pitches/t-port-short-pitch.html#uz" target="_blank" rel="noopener">Qisqa pitch'), uz);
+  check("short pitch: other languages fall back to English", ru.includes("t-port-short-pitch.html#en"));
+  check("short pitch: none without the field", !SU.card(cb, "en").includes("su-short"));
+  const api = require(path.join(__dirname, "..", "api", "_lib", "startups.js"));
+  const c = api.cleanPublic({ name: "X", shortPitch: { en: "/a.html#en", uz: "/a.pdf#page=8", ru: "javascript:alert(1)", fa: "/a.pdf" } });
+  check("short pitch: the server keeps site files (with an #anchor) and drops anything else", JSON.stringify(c.shortPitch) === '{"en":"/a.html#en","uz":"/a.pdf#page=8"}', JSON.stringify(c.shortPitch));
+}
 check("languages: Uzbek labels, English fallback", SU.card(tp, "uz").includes("Pitchni ko&#39;rish") && SU.tx({ en: "E" }, "ru") === "E");
 
 const evil = { slug: "x", name: '<img src=x onerror=alert(1)>', status: "launched", category: "ai", logo: "javascript:alert(1)", pitch: "javascript:alert(2)",

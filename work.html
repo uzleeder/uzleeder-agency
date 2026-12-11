@@ -61,7 +61,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&text=CAIBERLearn2.0%20&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&text=T-PORT2.0%20&display=swap" rel="stylesheet"/>
 <link rel="preload" as="image" href="projects/markethub-cover.png"/>
-<link rel="stylesheet" href="style.css?v=12.30"/>
+<link rel="stylesheet" href="style.css?v=12.31"/>
 
 <!-- Apply saved theme before first paint (no flash); mark JS as available -->
 <script>
@@ -176,6 +176,9 @@
       <p class="sec-kicker"><span class="sec-num">02</span><span data-i18n="work_kicker">Selected work</span></p>
       <h2 id="workTitle" data-i18n="work_title">Real products. Real engineering.</h2>
       <p class="sec-sub" data-i18n="port_sub">Selected projects and the systems behind them.</p>
+      <!-- filled from the project cards below (counts and titles), so it always matches what is shown -->
+      <ul class="wk-stats" id="wkStats" aria-label="Summary"></ul>
+      <nav class="wk-index" id="wkIndex" aria-label="Projects"></nav>
     </header>
 
     <div class="work-list" id="workList">
@@ -287,6 +290,43 @@
       <span class="work-next-a" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span>
     </a>
   </div>
+  <script>
+  // Work page header: project counts and a jump index, built from the cards (the Control Center may replace them)
+  (function () {
+    var L = {
+      en: ["Projects", "Live", "Ready to deploy", "Technologies"],
+      uz: ["Loyihalar", "Ishlamoqda", "Joriy etishga tayyor", "Texnologiyalar"],
+      ru: ["Проекты", "Работают", "Готовы к запуску", "Технологии"],
+      fa: ["پروژه‌ها", "فعال", "آماده‌ی استقرار", "فناوری‌ها"],
+      ar: ["المشاريع", "تعمل الآن", "جاهزة للنشر", "التقنيات"]
+    };
+    var list = document.getElementById("workList"), stats = document.getElementById("wkStats"), index = document.getElementById("wkIndex");
+    if (!list || !stats || !index) return;
+    var busy = false;
+    function render() {
+      busy = true;
+      var items = Array.prototype.filter.call(list.querySelectorAll(".work-item"), function (a) { return !a.hidden; });
+      var tech = {};
+      items.forEach(function (a, i) {
+        if (!a.id) a.id = "project-" + (a.dataset.case || i + 1);
+        var t = a.querySelector('[data-project-field="tech"]');
+        if (t) t.textContent.split(/[·,]/).forEach(function (x) { x = x.trim().toLowerCase(); if (x) tech[x] = 1; });
+      });
+      var lang = (document.documentElement.lang || "en").slice(0, 2), w = L[lang] || L.en;
+      var n = [items.length, items.filter(function (a) { return a.dataset.ship === "live"; }).length,
+        items.filter(function (a) { return a.dataset.ship === "ready"; }).length, Object.keys(tech).length];
+      stats.innerHTML = n.map(function (v, i) { return v ? '<li><b>' + v + "</b><span>" + w[i] + "</span></li>" : ""; }).join("");
+      index.innerHTML = items.map(function (a, i) {
+        var h = a.querySelector(".work-title");
+        return '<a href="#' + a.id + '"><i>' + String(i + 1).padStart(2, "0") + "</i>" + (h ? h.textContent.replace(/[<&>]/g, "") : "") + "</a>";
+      }).join("");
+      setTimeout(function () { busy = false; }, 0);
+    }
+    render();
+    new MutationObserver(function () { if (!busy) render(); }).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "data-ship"] });
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  })();
+  </script>
 </section>
 
 <section class="section section-contact" id="contact" aria-labelledby="contactTitle">

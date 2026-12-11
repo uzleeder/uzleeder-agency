@@ -15,7 +15,7 @@
     en: {
       st_exploring: "Exploring", st_research: "Research", st_prototype: "Prototype", st_development: "In Development", st_beta: "Beta", st_launched: "Launched", st_paused: "Paused",
       cat_ai: "AI & Emerging Technology", cat_logistics: "Logistics & Mobility", cat_edtech: "Education & EdTech", cat_saas: "SaaS & Business Systems", cat_devtools: "Developer Tools", cat_experimental: "Experimental Ventures",
-      pitch: "See the pitch", pdf: "PDF", idea: "Share an idea", visit: "Visit", stage: "Stage", newtab: "opens in a new tab",
+      pitch: "See the pitch", short: "Short pitch", pdf: "PDF", idea: "Share an idea", visit: "Visit", stage: "Stage", newtab: "opens in a new tab",
       empty: "No ventures are published yet.", more: "Full overview", all: "All", cert: "Certificate", certT: "Verify the UzLeeder venture record", certNone: "Certificate: not issued yet", less: "Hide overview", view: "View venture", back: "All ventures", notfound: "This venture was not found.", by: "Led by",
       d_overview: "Overview", d_problem: "Problem being explored", d_solution: "Proposed solution", d_users: "Target users", d_approach: "Product approach", d_features: "Product features", d_team: "Team",
       d_status: "Current status", d_tech: "Confirmed technologies", d_roadmap: "Roadmap", d_links: "Pitch & links", d_note: "Honest note",
@@ -25,7 +25,7 @@
     uz: {
       st_exploring: "O'rganilmoqda", st_research: "Tadqiqot", st_prototype: "Prototip", st_development: "Ishlab chiqilmoqda", st_beta: "Beta", st_launched: "Ishga tushgan", st_paused: "To'xtatilgan",
       cat_ai: "AI va yangi texnologiyalar", cat_logistics: "Logistika va transport", cat_edtech: "Ta'lim va EdTech", cat_saas: "SaaS va biznes tizimlar", cat_devtools: "Dasturchilar uchun vositalar", cat_experimental: "Tajriba yo'nalishlari",
-      pitch: "Pitchni ko'rish", pdf: "PDF", idea: "G'oya bilan bo'lishish", visit: "Ochish", stage: "Bosqich", newtab: "yangi oynada ochiladi",
+      pitch: "Pitchni ko'rish", short: "Qisqa pitch", pdf: "PDF", idea: "G'oya bilan bo'lishish", visit: "Ochish", stage: "Bosqich", newtab: "yangi oynada ochiladi",
       empty: "Hozircha e'lon qilingan loyiha yo'q.", more: "To'liq ma'lumot", all: "Hammasi", cert: "Sertifikat", certT: "UzLeeder loyiha qaydini tekshirish", certNone: "Sertifikat: hali berilmagan", less: "Yopish", view: "Batafsil", back: "Barcha loyihalar", notfound: "Bu loyiha topilmadi.", by: "Rahbar",
       d_overview: "Umumiy ma'lumot", d_problem: "O'rganilayotgan muammo", d_solution: "Taklif etilayotgan yechim", d_users: "Kimlar uchun", d_approach: "Mahsulot yondashuvi", d_features: "Mahsulot imkoniyatlari", d_team: "Jamoa",
       d_status: "Hozirgi holat", d_tech: "Tasdiqlangan texnologiyalar", d_roadmap: "Yo'l xaritasi", d_links: "Pitch va havolalar", d_note: "Ochiq eslatma",
@@ -35,7 +35,7 @@
     ru: {
       st_exploring: "Исследуется", st_research: "Исследование", st_prototype: "Прототип", st_development: "В разработке", st_beta: "Бета", st_launched: "Запущен", st_paused: "Приостановлен",
       cat_ai: "AI и новые технологии", cat_logistics: "Логистика и транспорт", cat_edtech: "Образование и EdTech", cat_saas: "SaaS и бизнес-системы", cat_devtools: "Инструменты разработчика", cat_experimental: "Экспериментальные направления",
-      pitch: "Смотреть питч", pdf: "PDF", idea: "Предложить идею", visit: "Открыть", stage: "Этап", newtab: "откроется в новой вкладке",
+      pitch: "Смотреть питч", short: "Короткий питч", pdf: "PDF", idea: "Предложить идею", visit: "Открыть", stage: "Этап", newtab: "откроется в новой вкладке",
       empty: "Пока нет опубликованных проектов.", more: "Подробный обзор", all: "Все", cert: "Сертификат", certT: "Проверить запись о проекте UzLeeder", certNone: "Сертификат: ещё не выдан", less: "Скрыть обзор", view: "Подробнее", back: "Все проекты", notfound: "Проект не найден.", by: "Руководитель",
       d_overview: "Обзор", d_problem: "Какую проблему изучаем", d_solution: "Предлагаемое решение", d_users: "Для кого", d_approach: "Подход к продукту", d_features: "Возможности продукта", d_team: "Команда",
       d_status: "Текущий статус", d_tech: "Подтверждённые технологии", d_roadmap: "Дорожная карта", d_links: "Питч и ссылки", d_note: "Честное примечание",
@@ -101,6 +101,9 @@
     var pitch = safeUrl(v.pitch), nt = '<span class="su-sr"> (' + esc(t("newtab", lang)) + ")</span>", out = "";
     var links = (v.links || []).map(function (l) { return { url: safeUrl(l && l.url), label: tx(l && l.label, lang) }; }).filter(function (l) { return l.url && l.url !== pitch; });
     if (pitch) out += '<a class="btn btn-primary su-pitch" href="' + esc(pitch) + '"' + (ext(pitch) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(t("pitch", lang)) + '<span class="su-sr"> — ' + esc(v.name) + "</span>" + (ext(pitch) ? nt : "") + '<span aria-hidden="true"> ↗</span></a>';
+    // short pitch: one PDF with a UZ | EN switch on every slide; each language opens at its own first slide
+    var short = safeUrl(tx(v.shortPitch, lang));
+    if (short) out += '<a class="btn btn-ghost su-pitch su-short" href="' + esc(short) + '" target="_blank" rel="noopener">' + esc(t("short", lang)) + '<span class="su-sr"> — ' + esc(v.name) + "</span>" + nt + '<span aria-hidden="true"> ↗</span></a>';
     links.slice(0, o && o.allLinks ? 8 : 2).forEach(function (l) {
       var pdf = /\.pdf$/i.test(l.url);
       out += '<a class="su-link" href="' + esc(l.url) + '"' + (ext(l.url) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(pdf && !(o && o.allLinks) ? t("pdf", lang) : (l.label || t("visit", lang))) +

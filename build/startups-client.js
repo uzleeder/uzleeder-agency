@@ -102,6 +102,7 @@
     // an old address (e.g. /startups/uzport) shows the venture under its current one
     if (v && v.slug !== m[1]) { history.replaceState(null, "", "/startups/" + v.slug + location.search); }
     $("#suDirectory").hidden = !!m; $("#suDetail").hidden = !m;
+    document.body.classList.toggle("su-venture", !!m);   // a venture's own page gets its own background pattern
     if (m) {
       $("#suDetailBody").innerHTML = v ? SU.detail(v, lang)
         : '<div class="su-notfound"><a class="su-back" href="/startups" data-su-link=""><span aria-hidden="true">← </span>' + SU.esc(SU.t("back", lang)) + "</a><h1>" + SU.esc(SU.t("notfound", lang)) + "</h1></div>";

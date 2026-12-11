@@ -16,6 +16,8 @@ module.exports = [
     archived: false,
     logo: "/projects/startups/t-port-mark-2026.png",
     pitch: "/projects/pitches/t-port-2.0-nov26.html",
+    // short pitch (December 2026): a full-screen HTML deck with a UZ | EN switch on top (and its PDF inside); opens in the visitor's language
+    shortPitch: { uz: "/projects/pitches/t-port-short-pitch.html#uz", en: "/projects/pitches/t-port-short-pitch.html#en" },
     // T-Port 2.0 identity (investor deck, November 2026): blue T mark with the Uzbekistan flag ribbon, T-PORT wordmark, cyan accent on deep navy
     brand: { font: "michroma", bg: "#071533", bg2: "#0B2A5E", fg: "#F2F6FF", a1: "#22B8FF", eyebrow: { en: "The Global Transit Gateway", uz: "Global tranzit darvozasi", ru: "Глобальный транзитный шлюз" }, parts: [{ t: "T", c: "a1" }, { t: "-PORT", c: "fg", glue: true }] },
     team: [{ name: "Mehriddin Abdualim (Max)", role: { en: "Founder & lead architect", uz: "Asoschi va bosh arxitektor", ru: "Основатель и ведущий архитектор" } }],
@@ -70,7 +72,8 @@ module.exports = [
       { state: "later", title: { en: "Phase 3 · E-visa and border clearance", uz: "3-bosqich · E-viza va chegara", ru: "Этап 3 · e-visa и прохождение границы" }, text: { en: "Visa application automation, entry-requirement checks and customs advice.", uz: "Viza arizasini avtomatlashtirish, kirish talablarini tekshirish va bojxona bo'yicha maslahat.", ru: "Автоматизация визовых заявок, проверка требований для въезда и советы по таможне." } },
       { state: "later", title: { en: "Phase 4 · Central Asia", uz: "4-bosqich · Markaziy Osiyo", ru: "Этап 4 · Центральная Азия" }, text: { en: "Almaty and Shymkent, Bishkek, Dushanbe and Khujand corridors.", uz: "Olmaota va Chimkent, Bishkek, Dushanbe va Xo'jand yo'nalishlari.", ru: "Коридоры Алматы и Шымкент, Бишкек, Душанбе и Худжанд." } }
     ],
-    links: [{ label: { en: "Try the beta", uz: "Betani sinab ko'ring", ru: "Попробовать бету" }, url: "https://t-port-uz.vercel.app", kind: "demo" }, { label: { en: "Investor deck (PDF)", uz: "Investor taqdimoti (PDF)", ru: "Презентация для инвесторов (PDF)" }, url: "/projects/pitches/t-port-2.0-nov26.pdf", kind: "docs" }]
+    links: [{ label: { en: "Try the beta", uz: "Betani sinab ko'ring", ru: "Попробовать бету" }, url: "https://t-port-uz.vercel.app", kind: "demo" },
+      { label: { en: "Investor deck (PDF)", uz: "Investor taqdimoti (PDF)", ru: "Презентация для инвесторов (PDF)" }, url: "/projects/pitches/t-port-2.0-nov26.pdf", kind: "docs" }]
   },
   {
     slug: "caiber-learn",

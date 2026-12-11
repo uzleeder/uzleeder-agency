@@ -34,11 +34,13 @@ const str = (v, max) => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000B
 const pick = (v, list, d) => (list.includes(v) ? v : d);
 const slugOk = s => /^[a-z0-9][a-z0-9-]{0,48}$/.test(s || "");
 const https = u => (/^https:\/\/[^\s"'<>]+$/.test(u || "") ? String(u).slice(0, 400) : "");
-// links: https:// or a file on this site (e.g. /projects/pitches/deck.pdf)
-const linkUrl = u => (/^https:\/\/[^\s"'<>]+$/.test(u || "") || /^\/(?!\/)[\w./-]+$/.test(u || "") ? String(u).slice(0, 400) : "");
+// links: https:// or a file on this site (e.g. /projects/pitches/deck.pdf), optionally with a short #anchor (deck.html#en, deck.pdf#page=8)
+const linkUrl = u => (/^https:\/\/[^\s"'<>]+$/.test(u || "") || /^\/(?!\/)[\w./-]+(#[\w=-]{1,24})?$/.test(u || "") ? String(u).slice(0, 400) : "");
 const imageUrl = u => (/^(https:\/\/[^\s"'<>]+|\/api\/media\/[\w.-]+|\/[\w./-]+\.(png|jpe?g|webp|svg|gif))$/i.test(u || "") ? String(u).slice(0, 400) : "");
 const now = () => new Date().toISOString();
 const clone = o => JSON.parse(JSON.stringify(o));
+// a link per language, e.g. the short pitch deck { uz: "/…/short.html#uz", en: "/…/short.html#en" }
+const locUrl = v => { const o = {}; if (v && typeof v === "object") LANGS.forEach(l => { const u = linkUrl(v[l]); if (u) o[l] = u; }); return o; };
 const loc = (v, max) => { const o = {}; if (v && typeof v === "object") LANGS.forEach(l => { const s = str(v[l], max); if (s) o[l] = s; }); else if (typeof v === "string" && v.trim()) o.en = str(v, max); return o; };
 
 // wordmark for the homepage card: up to 4 text parts, each coloured fg / a1 / a2 (#rrggbb only), on bg
@@ -55,7 +57,7 @@ function cleanPublic(p) {
   p = p && typeof p === "object" ? p : {};
   const out = {
     name: str(p.name, 60), status: pick(p.status, STATUS, "exploring"), category: pick(p.category, CATEGORY, "experimental"),
-    detail: p.detail === true, logo: imageUrl(p.logo), cover: imageUrl(p.cover), pitch: linkUrl(p.pitch), brand: cleanBrand(p.brand),
+    detail: p.detail === true, logo: imageUrl(p.logo), cover: imageUrl(p.cover), pitch: linkUrl(p.pitch), shortPitch: locUrl(p.shortPitch), brand: cleanBrand(p.brand),
     tags: (Array.isArray(p.tags) ? p.tags : []).map(t => str(t, 30)).filter(Boolean).slice(0, 8),
     technologies: (Array.isArray(p.technologies) ? p.technologies : []).map(t => str(t, 40)).filter(Boolean).slice(0, 20),
     team: (Array.isArray(p.team) ? p.team : []).map(m => ({ name: str(m && m.name, 60), role: loc(m && m.role, 80) })).filter(m => m.name).slice(0, 10),

@@ -17,8 +17,8 @@ seed.forEach((v, i) => {
   slugs.add(v.slug);
   if (SU.STATUS.indexOf(v.status) < 0) throw new Error("startups-data " + v.slug + ": unknown status " + v.status);
   if (SU.CATEGORY.indexOf(v.category) < 0) throw new Error("startups-data " + v.slug + ": unknown category " + v.category);
-  [v.logo, v.pitch].concat((v.links || []).map(l => l.url)).forEach(u => {
-    if (u && u.startsWith("/") && !fs.existsSync(path.join(PROJECT, u))) throw new Error("startups-data " + v.slug + ": missing file " + u);
+  [v.logo, v.pitch].concat(Object.values(v.shortPitch || {}), (v.links || []).map(l => l.url)).forEach(u => {
+    if (u && u.startsWith("/") && !fs.existsSync(path.join(PROJECT, u.split("#")[0]))) throw new Error("startups-data " + v.slug + ": missing file " + u);
   });
 });
 
