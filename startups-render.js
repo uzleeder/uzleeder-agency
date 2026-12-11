@@ -79,7 +79,7 @@
     var bg = hex(b.bg) || "#10141c", glow = hex(b.bg2);
     // Uzbek naqsh ornament (girih lattice, rosette, tile border) on every venture banner; a brand can opt out with pattern: "none"
     var naqsh = b.pattern !== "none";
-    return '<div class="su-brand' + (naqsh ? " su-naqsh" : "") + '" data-font="' + (FONTS.indexOf(b.font) >= 0 ? b.font : "site") + '" style="background:' + (glow ? "radial-gradient(120% 140% at 18% 0%," + glow + " 0%," + bg + " 58%)," : "") + bg + ";color:" + col.fg + '">' +
+    return '<div class="su-brand' + (naqsh ? (v.slug === "t-port" ? " su-naqsh su-transit" : " su-naqsh") : "") + '" data-font="' + (FONTS.indexOf(b.font) >= 0 ? b.font : "site") + '" data-a1="' + col.a1 + '" style="background:' + (glow ? "radial-gradient(120% 140% at 18% 0%," + glow + " 0%," + bg + " 58%)," : "") + bg + ";color:" + col.fg + '">' +
       (logo ? '<img class="su-brand-mark" src="' + esc(logo) + '" alt="" width="44" height="44" loading="lazy" decoding="async"/>' : "") +
       '<div class="su-brand-txt">' + (tx(b.eyebrow, lang) ? '<p class="su-brand-k" style="color:' + col.a1 + '">' + esc(tx(b.eyebrow, lang)) + "</p>" : "") +
       "<" + tag + ' class="su-word">' + (o.href ? '<a class="su-name-link" href="' + esc(o.href) + '" data-su-link="">' + word + "</a>" : word) + "</" + tag + "></div></div>";

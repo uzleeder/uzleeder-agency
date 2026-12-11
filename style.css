@@ -1936,3 +1936,31 @@ body[data-page="work"] #work .work-next-a{width:64px;height:64px;background:var(
   .wk-stats li{padding:10px 14px}
   .wk-stats b{font-size:1.3rem}
 }
+/* LIVING VENTURE BANNERS (/startups — startups-fx.js): a dot cloth in the brand colour that follows the cursor,
+   and a little depth — the girih ornament drifts against the pointer, the logo and name with it. */
+.su-brand{--mx:0;--my:0}
+.su-brand>.su-fx{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+.su-naqsh::before{transform:translate3d(calc(var(--mx) * -22px),calc(var(--my) * -14px),0) scale(1.08)}
+.su-brand>.su-brand-mark{transform:translate3d(calc(var(--mx) * 9px),calc(var(--my) * 6px),0)}
+.su-brand>.su-brand-txt{transform:translate3d(calc(var(--mx) * 4px),calc(var(--my) * 3px),0)}
+@media (prefers-reduced-motion:reduce){.su-naqsh::before,.su-brand>.su-brand-mark,.su-brand>.su-brand-txt{transform:none}}
+
+/* T-Port transit map. Keep the rails behind the content and fade them out near the wordmark. */
+.su-transit::before{background:url("/projects/startups/t-port-network.svg") right center/auto 110% no-repeat;
+  opacity:.8;mask-image:linear-gradient(90deg,transparent 46%,#000 95%)}
+.su-transit::after{height:6px;background:repeating-linear-gradient(90deg,transparent 0 19px,#e3bb72 19px 22px,transparent 22px 34px) center/100% 4px no-repeat,
+  linear-gradient(90deg,#3182f6,#3ad4f1 62%,#bd9758) center/100% 1px no-repeat}
+@media (max-width:560px){.su-transit::before{opacity:.55;background-size:auto 112%;mask-image:linear-gradient(90deg,transparent 55%,#000)}}
+
+:root[data-theme="light"] .su-transit{
+  background-image:radial-gradient(110% 150% at 15% 0%,#fcfdff,#e8f2fd 55%,#cbdff5)!important;
+}
+:root[data-theme="light"] .su-transit .su-brand-k,
+:root[data-theme="light"] .su-transit .su-word span:first-child{color:#005b92!important}
+:root[data-theme="light"] .su-transit .su-word span:not(:first-child){color:#142b49!important}
+:root[data-theme="light"] .su-transit::before{filter:brightness(.62) saturate(.9);opacity:.7}
+:root[data-theme="light"] .su-transit>.su-fx{opacity:.55}
+:root[data-theme="light"] .su-transit::after{
+  background:repeating-linear-gradient(90deg,transparent 0 19px,#89622b 19px 22px,transparent 22px 34px) center/100% 4px no-repeat,
+    linear-gradient(90deg,#1a63af,#1485a8 62%,#89622b) center/100% 1px no-repeat;
+}
